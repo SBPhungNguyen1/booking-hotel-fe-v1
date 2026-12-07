@@ -17,6 +17,28 @@
     "update": "Update",
     "create": "Create",
     "sort": "Sort",
-    "selected": "selected"
+    "selected": "selected",
+
+    "id": "ID",
+    "name": "Name",
+    "username": "Username",
+    "email": "Email",
+    "phone": "Phone",
+    "role": "Role",
+    "created_at": "Created at",
+    "updated_at": "Updated at",
+    "status": "Status",
+    "action": "Action",
+
+    "language_english": "English",
+    "language_vietnamese": "Vietnamese",
+    "switch_language_to": "Switch language to {language}",
+    "toggle_theme": "Toggle theme",
+
+    "light_mode": "Light mode",
+    "dark_mode": "Dark mode",
+    "system_theme": "System",
+
+    "dashboard": "Dashboard"
   }
 }

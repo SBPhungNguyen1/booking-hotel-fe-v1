@@ -4,8 +4,10 @@ export default function Footer() {
   const t = useTranslations("index");
 
   return (
-    <div className="fixed bottom-0 flex h-[5vh] w-full flex-row items-center justify-center bg-gray-200 text-xs italic">
-      {t("footer.copyright", { year: new Date().getFullYear() })}
-    </div>
+    <footer className="flex min-h-10 items-center justify-center border-t bg-background px-4 py-2 text-xs text-muted-foreground">
+      {t("footer.copyright", {
+        year: 2026,
+      })}
+    </footer>
   );
 }

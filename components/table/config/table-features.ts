@@ -8,3 +8,5 @@ export const tableFeaturesConfig = tableFeatures({
   rowPaginationFeature,
   rowSelectionFeature,
 });
+
+export type DataTableFeatures = typeof tableFeaturesConfig;

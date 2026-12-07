@@ -17,6 +17,28 @@
     "update": "Cập nhật",
     "create": "Tạo",
     "sort": "Sắp xếp",
-    "selected": "đã chọn"
+    "selected": "đã chọn",
+
+    "id": "ID",
+    "name": "Tên",
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "role": "Vai trò",
+    "created_at": "Ngày tạo",
+    "updated_at": "Ngày cập nhật",
+    "status": "Trạng thái",
+    "action": "Thao tác",
+
+    "language_english": "Tiếng Anh",
+    "language_vietnamese": "Tiếng Việt",
+    "switch_language_to": "Chuyển ngôn ngữ sang {language}",
+    "toggle_theme": "Thay đổi giao diện",
+
+    "light_mode": "Giao diện sáng",
+    "dark_mode": "Giao diện tối",
+    "system_theme": "Theo hệ thống",
+
+    "dashboard": "Trang chủ"
   }
 }
