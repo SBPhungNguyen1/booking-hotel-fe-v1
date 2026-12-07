@@ -1,0 +1,22 @@
+{
+  "index": {
+    "home_page": "Trang chủ",
+    "footer": {
+      "copyright": "Bản quyền ©{year}"
+    },
+    "showing": "Hiển thị",
+    "total": "Tổng số",
+    "rows_per_page": "Số dòng mỗi trang",
+    "search_name": "Tìm theo tên",
+    "no_results": "Không có kết quả.",
+    "search": "Tìm kiếm",
+    "add": "Thêm",
+    "bulk_delete": "Xóa hàng loạt",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "update": "Cập nhật",
+    "create": "Tạo",
+    "sort": "Sắp xếp",
+    "selected": "đã chọn"
+  }
+}

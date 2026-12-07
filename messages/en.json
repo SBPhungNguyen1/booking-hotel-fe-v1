@@ -1,0 +1,22 @@
+{
+  "index": {
+    "home_page": "Home Page",
+    "footer": {
+      "copyright": "Copyright ©{year}"
+    },
+    "showing": "Showing",
+    "total": "Total",
+    "rows_per_page": "Rows per page",
+    "search_name": "Search name",
+    "no_results": "No results.",
+    "search": "Search",
+    "add": "Add",
+    "bulk_delete": "Bulk delete",
+    "delete": "Delete",
+    "edit": "Edit",
+    "update": "Update",
+    "create": "Create",
+    "sort": "Sort",
+    "selected": "selected"
+  }
+}
