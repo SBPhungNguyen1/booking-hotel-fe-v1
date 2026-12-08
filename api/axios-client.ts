@@ -63,10 +63,18 @@ axiosClient.interceptors.response.use(
     // ========================
     // 401 -> Refresh Token
     // ========================
+    const isAuthEndpoint = [
+      "/auth/login",
+      "/auth/register",
+      "/auth/refresh",
+      "/auth/google",
+    ].some((endpoint) => originalRequest?.url?.includes(endpoint));
+
     if (
       error.response.status === 401 &&
       originalRequest &&
-      !originalRequest._retry
+      !originalRequest._retry &&
+      !isAuthEndpoint
     ) {
       originalRequest._retry = true;
 
