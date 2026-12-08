@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# booking-hotel-fe-v1
+
+## Project Overview
+
+`booking-hotel-fe-v1` is the frontend application for a hotel booking system. It currently includes a dashboard layout, a sample users data table, authentication route scaffolding, API/token handling, and English/Vietnamese localization.
+
+### Main Technologies
+
+- **Next.js 16** (App Router) with React 19
+- **TypeScript** (strict mode)
+- **Tailwind CSS 4** with shadcn/ui and Base UI components
+- **TanStack Query** and **TanStack Table**
+- **React Hook Form** and **Zod**
+- **Zustand** for client state
+- **Axios** for API requests
+- **next-intl** for internationalization
+- **next-themes** for theme switching
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- **Node.js** 22 (the version used in CI)
+- **pnpm** 10.30.2 (declared in `package.json`)
+
+If pnpm is not installed, follow the official guide: https://pnpm.io/installation
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd booking-hotel-fe-v1
+pnpm i
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Installing dependencies also runs the `prepare` script, which installs the Husky Git hooks.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_API_URL=<your-api-base-url>
+```
 
-## Learn More
+### Run the Development Server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Available Scripts
 
-## Deploy on Vercel
+| Command      | Description                  |
+| ------------ | ---------------------------- |
+| `pnpm dev`   | Start the development server |
+| `pnpm build` | Create a production build    |
+| `pnpm start` | Start the production server  |
+| `pnpm lint`  | Run ESLint                   |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/                 Next.js App Router routes and layouts
+  (auth)/            Authentication route group
+  (index)/           Dashboard route group
+features/            Feature modules (currently empty)
+components/          Shared components
+  ui/                Reusable UI primitives
+  layout/            Shared app shell components
+  table/             Shared data-table components
+  providers/         App-wide providers
+hooks/               Shared custom hooks
+api/                 Axios client, query client, and API services
+stores/              Zustand stores
+lib/                 Shared helpers and error types
+utils/               Small shared utilities
+i18n/                next-intl request configuration
+messages/            English and Vietnamese translation files
+scripts/             Repository tooling and commit-message validation
+public/              Static assets
+```
+
+The `@/*` import alias maps to the project root.
+
+### Feature-based Architecture
+
+- Keep feature-specific code inside its feature directory under `features/<feature-name>/`.
+- Colocate a feature's components, hooks, API calls, types, and constants within that feature.
+- Move code to `components/`, `hooks/`, `lib/`, or `utils/` only when it is reused across features.
+- Avoid unnecessary dependencies between features.
+- The `features/` directory is reserved for feature modules and is currently empty. New feature code should be added there.
+
+## Naming Conventions
+
+| File Type             | Convention         | Example                  |
+| --------------------- | ------------------ | ------------------------ |
+| React Components      | PascalCase         | `UserProfile.tsx`        |
+| Custom Hooks          | kebab-case         | `use-users.ts`           |
+| Utilities             | kebab-case         | `format-date.ts`         |
+| Types                 | kebab-case         | `user.types.ts`          |
+| Constants             | kebab-case         | `user.constants.ts`      |
+| Next.js Special Files | Next.js convention | `page.tsx`, `layout.tsx` |
+
+## Commit Convention
+
+This project follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+
+The repository also requires a Jira issue key in the commit description. The effective format is:
+
+```text
+<type>[optional scope][!]: <JIRA-KEY> <description>
+```
+
+Allowed commit types:
+
+- `feat`: Introduce a new feature.
+- `fix`: Fix a bug.
+- `docs`: Documentation changes.
+- `style`: Code formatting without logic changes.
+- `refactor`: Code restructuring.
+- `test`: Add or update tests.
+- `chore`: Maintenance tasks.
+- `perf`: Performance improvements.
+- `build`: Build system or dependency changes.
+- `ci`: CI/CD configuration changes.
+
+The commit-message validator also accepts `revert`.
+
+Examples:
+
+```text
+feat(auth): BOOK-123 add login functionality
+fix(user): BOOK-456 handle missing user data
+docs: BOOK-789 update README
+chore: BOOK-101 update dependencies
+feat(api)!: BOOK-789 update API response
+```
+
+### Commit Validation
+
+- The Husky `commit-msg` hook runs `scripts/validate-commit-msg.mjs` on every commit.
+- The hook validates the Conventional Commits format, requires a Jira issue key in the description, and checks `BREAKING CHANGE:` footer formatting when present.
+- The GitHub Actions workflow in `.github/workflows/commit-lint.yml` validates every commit in a pull request targeting `main`.
+
+## Development Guidelines
+
+- Follow the feature-based architecture and keep code within its corresponding feature.
+- Avoid unnecessary cross-feature dependencies.
+- Reuse shared components, hooks, and utilities when appropriate.
+- Maintain TypeScript type safety and keep the project passing `pnpm lint`.
+- Use clear and consistent naming.
+- Never commit `.env` files, credentials, or sensitive information.
