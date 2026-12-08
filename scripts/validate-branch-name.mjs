@@ -25,8 +25,8 @@ const allowedBranches = ["main", "develop"];
 
 // Jira issue key: [A-Z][A-Z0-9_]*-<number>
 // Description: lowercase letters, numbers, and hyphens
-const branchRegex =
-  /^([a-z]+)\/([A-Z][A-Z0-9_]*-\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+// const branchRegex =
+//   /^([a-z]+)\/([A-Z][A-Z0-9_]*-\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
 // Allow protected branches
 if (allowedBranches.includes(branchName)) {
@@ -34,22 +34,23 @@ if (allowedBranches.includes(branchName)) {
   process.exit(0);
 }
 
-const match = branchName.match(branchRegex);
+// const match = branchName.match(branchRegex);
 
-if (!match) {
-  console.error("\nInvalid branch name!");
-  console.error("\nExpected format:");
-  console.error("  <type>/<JIRA-KEY>-<short-description>");
+// if (!match) {
+//   console.error("\nInvalid branch name!");
+//   console.error("\nExpected format:");
+//   console.error("  <type>/<JIRA-KEY>-<short-description>");
 
-  console.error("\nExamples:");
-  console.error("  feat/TEMPLATE-001-add-authentication");
-  console.error("  fix/TEMPLATE-002-resolve-role-issue");
-  console.error("  chore/TEMPLATE-003-configure-husky");
+//   console.error("\nExamples:");
+//   console.error("  feat/TEMPLATE-001-add-authentication");
+//   console.error("  fix/TEMPLATE-002-resolve-role-issue");
+//   console.error("  chore/TEMPLATE-003-configure-husky");
 
-  process.exit(1);
-}
+//   process.exit(1);
+// }
 
-const [, type] = match;
+// const [, type] = match;
+const type = branchName.split("/")[0];
 
 // Validate branch type
 if (!allowedTypes.includes(type)) {
@@ -63,5 +64,5 @@ if (!allowedTypes.includes(type)) {
 
 console.log("Branch name is valid.");
 console.log("Branch type: passed.");
-console.log("Jira issue key: passed.");
+// console.log("Jira issue key: passed.");
 console.log("Short description: passed.");

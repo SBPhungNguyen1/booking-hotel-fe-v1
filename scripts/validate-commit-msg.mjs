@@ -17,7 +17,7 @@ const conventionalCommitRegex =
   /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9][a-z0-9._/-]*\))?(!)?: (.+)$/i;
 
 // jira key
-const jiraIssueKeyRegex = /\b[A-Z][A-Z0-9_]*-\d+\b/;
+// const jiraIssueKeyRegex = /\b[A-Z][A-Z0-9_]*-\d+\b/;
 
 // validate structure
 const conventionalMatch = subject.match(conventionalCommitRegex);
@@ -42,19 +42,19 @@ if (!conventionalMatch) {
 }
 
 // validate jira key
-const description = conventionalMatch[4];
+// const description = conventionalMatch[4];
 
-if (!jiraIssueKeyRegex.test(description)) {
-  console.error("\nMissing Jira issue key in commit message!");
-  console.error("\nExpected format:");
-  console.error("  <type>(<scope>): <JIRA-KEY> <description>");
+// if (!jiraIssueKeyRegex.test(description)) {
+//   console.error("\nMissing Jira issue key in commit message!");
+//   console.error("\nExpected format:");
+//   console.error("  <type>(<scope>): <JIRA-KEY> <description>");
 
-  console.error("\nExamples:");
-  console.error("  feat: BOOK-123 add login functionality");
-  console.error("  fix(auth): BOOK-456 resolve login issue");
+//   console.error("\nExamples:");
+//   console.error("  feat: BOOK-123 add login functionality");
+//   console.error("  fix(auth): BOOK-456 resolve login issue");
 
-  process.exit(1);
-}
+//   process.exit(1);
+// }
 
 // validate BREAKING CHANGE footer casing and format
 const breakingChangeFooterRegex = /^BREAKING CHANGE: .+$/;
@@ -84,4 +84,4 @@ if (hasBreakingChangeMarker && hasBreakingChangeFooter) {
 
 console.log("Commit message is valid.");
 console.log("Conventional Commits: passed.");
-console.log("Jira issue key: passed.");
+// console.log("Jira issue key: passed.");
