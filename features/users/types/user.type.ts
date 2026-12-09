@@ -62,7 +62,7 @@ export type UserDetailResponse = DataResponse<UserItem>;
 // req
 export const UserUpdateSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(3),
+  password: z.string().optional(),
   full_name: z.string().min(1),
   phone: z.string().min(10).max(10),
   avatar_url: z.string().nullable().optional(),
@@ -70,7 +70,6 @@ export const UserUpdateSchema = z.object({
 });
 
 export type UserUpdateFormValues = z.infer<typeof UserUpdateSchema>;
-
 // res
 export type UserUpdateResponse = DataResponse<UserItem>;
 

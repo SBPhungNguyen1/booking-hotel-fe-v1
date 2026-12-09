@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,7 +24,6 @@ import ErrorInput from "@/components/ErrorInput";
 import useUser from "../hooks/use-user";
 import useRole from "@/features/roles/hooks/use-role";
 import Image from "next/image";
-
 import useMedia from "@/features/media/hooks/use-media";
 
 import {
@@ -44,7 +45,9 @@ const roleQuery: RoleQuery = {
 };
 
 export default function UserCreatePage() {
+  const t = useTranslations("index");
   const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
 
   // Hooks
@@ -78,8 +81,10 @@ export default function UserCreatePage() {
 
   // Image
   const fileInputRef = useRef<HTMLInputElement>(null);
+
   const { useImageUpload } = useMedia();
   const { mutate: uploadImage, isPending: isUploadingImage } = useImageUpload();
+
   const avatarUrl = useWatch({
     control,
     name: "avatar_url",
@@ -89,13 +94,12 @@ export default function UserCreatePage() {
   const handleAvatarChange = (file?: File) => {
     if (!file) return;
 
-    // Validate file type
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
       toast.add({
         type: "error",
-        description: "Only JPEG, PNG and WebP images are supported.",
+        description: t("user_form.avatar.invalid_type"),
         priority: "high",
       });
       return;
@@ -104,7 +108,7 @@ export default function UserCreatePage() {
     if (file.size > 10 * 1024 * 1024) {
       toast.add({
         type: "error",
-        description: "Image size must not exceed 10 MB.",
+        description: t("user_form.avatar.max_size"),
         priority: "high",
       });
       return;
@@ -128,8 +132,7 @@ export default function UserCreatePage() {
     );
   };
 
-  //
-
+  // Role assignment
   const selectedRoleIds = watch("role_ids") ?? [];
 
   const handleRoleChange = (roleId: string, checked: boolean) => {
@@ -143,6 +146,7 @@ export default function UserCreatePage() {
     });
   };
 
+  // Submit
   const onSubmit = (data: UserCreateFormValues) => {
     createUser(
       {
@@ -173,10 +177,11 @@ export default function UserCreatePage() {
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            Create user
+            {t("user_form.create.title")}
           </h1>
+
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            Create a new user account and assign roles.
+            {t("user_form.create.subtitle")}
           </p>
         </div>
       </div>
@@ -191,57 +196,63 @@ export default function UserCreatePage() {
           {/* Basic information */}
           <div>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
-              Basic information
+              {t("user_form.basic_information")}
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Full name */}
               <div className="space-y-1.5">
-                <Label htmlFor="full_name">Full name</Label>
+                <Label htmlFor="full_name">{t("full_name")}</Label>
+
                 <Input
                   id="full_name"
-                  placeholder="Enter full name"
+                  placeholder={t("user_form.placeholders.full_name")}
                   autoComplete="name"
                   {...register("full_name")}
                 />
+
                 <ErrorInput inputError={errors.full_name} />
               </div>
 
               {/* Email */}
               <div className="space-y-1.5">
-                <Label htmlFor="email">Email address</Label>
+                <Label htmlFor="email">{t("email")}</Label>
+
                 <Input
                   id="email"
                   type="email"
-                  placeholder="Enter email address"
+                  placeholder={t("user_form.placeholders.email")}
                   autoComplete="email"
                   {...register("email")}
                 />
+
                 <ErrorInput inputError={errors.email} />
               </div>
 
               {/* Phone */}
               <div className="space-y-1.5">
-                <Label htmlFor="phone">Phone number</Label>
+                <Label htmlFor="phone">{t("phone")}</Label>
+
                 <Input
                   id="phone"
                   type="tel"
-                  placeholder="Enter phone number"
+                  placeholder={t("user_form.placeholders.phone")}
                   autoComplete="tel"
                   {...register("phone")}
                 />
+
                 <ErrorInput inputError={errors.phone} />
               </div>
 
               {/* Password */}
               <div className="space-y-1.5">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password">{t("user_form.password")}</Label>
 
                 <div className="relative">
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="Enter password"
+                    placeholder={t("user_form.placeholders.password")}
                     autoComplete="new-password"
                     className="pr-11"
                     {...register("password")}
@@ -252,7 +263,9 @@ export default function UserCreatePage() {
                     onClick={() => setShowPassword((prev) => !prev)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[#595959] hover:text-[#1a1a1a] dark:text-gray-400"
                     aria-label={
-                      showPassword ? "Hide password" : "Show password"
+                      showPassword
+                        ? t("user_form.hide_password")
+                        : t("user_form.show_password")
                     }
                   >
                     {showPassword ? (
@@ -268,7 +281,7 @@ export default function UserCreatePage() {
 
               {/* Avatar */}
               <div className="space-y-1.5 sm:col-span-2">
-                <Label>Avatar</Label>
+                <Label>{t("user_form.avatar.label")}</Label>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   {/* Preview */}
@@ -276,7 +289,7 @@ export default function UserCreatePage() {
                     {avatarUrl ? (
                       <Image
                         src={avatarUrl}
-                        alt="User avatar"
+                        alt={t("user_form.avatar.alt")}
                         fill
                         unoptimized
                         className="object-cover"
@@ -309,7 +322,9 @@ export default function UserCreatePage() {
                         onClick={() => fileInputRef.current?.click()}
                       >
                         <ImagePlus className="mr-2 h-4 w-4" />
-                        {isUploadingImage ? "Uploading..." : "Choose image"}
+                        {isUploadingImage
+                          ? t("user_form.avatar.uploading")
+                          : t("user_form.avatar.choose")}
                       </Button>
 
                       {avatarUrl && (
@@ -325,13 +340,13 @@ export default function UserCreatePage() {
                           }
                         >
                           <X className="mr-2 h-4 w-4" />
-                          Remove
+                          {t("user_form.avatar.remove")}
                         </Button>
                       )}
                     </div>
 
                     <p className="text-xs text-[#595959] dark:text-gray-400">
-                      JPEG, PNG or WebP. Maximum file size: 10 MB.
+                      {t("user_form.avatar.hint")}
                     </p>
                   </div>
                 </div>
@@ -345,17 +360,19 @@ export default function UserCreatePage() {
           <div className="border-t border-[#e7e7e7] pt-5 dark:border-white/10">
             <h2 className="mb-1 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
               <ShieldCheck className="h-5 w-5" />
-              Assign roles
+              {t("user_form.assign_roles")}
             </h2>
 
             <p className="mb-4 text-sm text-[#595959] dark:text-gray-400">
-              Select one or more roles for this user.
+              {t("user_form.role_hint")}
             </p>
 
             {isLoadingRoles ? (
-              <p className="text-sm text-gray-500">Loading roles...</p>
+              <p className="text-sm text-gray-500">
+                {t("user_form.loading_roles")}
+              </p>
             ) : roles.length === 0 ? (
-              <p className="text-sm text-red-500">No roles available.</p>
+              <p className="text-sm text-red-500">{t("user_form.no_roles")}</p>
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {roles.map((role) => (
@@ -376,6 +393,7 @@ export default function UserCreatePage() {
                       <p className="text-sm font-semibold text-[#1a1a1a] dark:text-gray-100">
                         {role.name}
                       </p>
+
                       <p className="mt-1 text-xs text-[#595959] dark:text-gray-400">
                         {role.description}
                       </p>
@@ -396,7 +414,7 @@ export default function UserCreatePage() {
               disabled={isPending}
               onClick={() => router.push(USERS_URI)}
             >
-              Cancel
+              {t("cancel")}
             </Button>
 
             <Button
@@ -410,7 +428,9 @@ export default function UserCreatePage() {
               className="text-white"
               style={{ backgroundColor: BOOKING_BLUE }}
             >
-              {isPending ? "Creating..." : "Create user"}
+              {isPending
+                ? t("user_form.creating")
+                : t("user_form.create.submit")}
             </Button>
           </div>
         </form>

@@ -53,7 +53,73 @@
 
     "active": "Active",
     "inactive": "Inactive",
-    "verified": "Verified"
+    "verified": "Verified",
+    "cancel": "Cancel",
+
+    "user_form": {
+      "create": {
+        "title": "Create user",
+        "subtitle": "Create a new user account and assign roles.",
+        "submit": "Create user"
+      },
+      "basic_information": "Basic information",
+      "password": "Password",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "assign_roles": "Assign roles",
+      "role_hint": "Select one or more roles for this user.",
+      "loading_roles": "Loading roles...",
+      "no_roles": "No roles available.",
+      "creating": "Creating...",
+      "placeholders": {
+        "full_name": "Enter full name",
+        "email": "Enter email address",
+        "phone": "Enter phone number",
+        "password": "Enter password"
+      },
+      "avatar": {
+        "label": "Avatar",
+        "alt": "User avatar",
+        "choose": "Choose image",
+        "uploading": "Uploading...",
+        "remove": "Remove",
+        "hint": "JPEG, PNG or WebP. Maximum file size: 10 MB.",
+        "invalid_type": "Only JPEG, PNG and WebP images are supported.",
+        "max_size": "Image size must not exceed 10 MB."
+      },
+      "update": {
+        "title": "Update user",
+        "subtitle": "Update account information and assigned roles."
+      },
+      "loading_user": "Loading user information...",
+      "load_user_error": "Unable to load user information.",
+      "back_to_users": "Back to users",
+      "update": {
+        "title": "Update user",
+        "subtitle": "Update account information and assigned roles.",
+        "submit": "Update user"
+      },
+      "new_password": "New password",
+      "updating": "Updating...",
+      "placeholders": {
+        "full_name": "Enter full name",
+        "email": "Enter email address",
+        "phone": "Enter phone number",
+        "password": "Enter password",
+        "current_password": "Leave blank to keep current password"
+      },
+      "avatar": {
+        "label": "Avatar",
+        "alt": "User avatar",
+        "choose": "Choose image",
+        "uploading": "Uploading...",
+        "remove": "Remove",
+        "hint": "JPEG, PNG or WebP. Maximum file size: 10 MB.",
+        "invalid_type": "Only JPEG, PNG and WebP images are supported.",
+        "max_size": "Image size must not exceed 10 MB.",
+        "upload_error": "Unable to get uploaded image URL."
+      }
+    }
   },
   "common": {
     "delete": {
