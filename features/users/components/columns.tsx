@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import type { tableFeaturesConfig } from "@/components/table/config/table-features";
-// Nhớ thêm `export` cho interface UserItem trong user.type.ts
 import type { UserItem } from "../types/user.type";
 
 type TFunction = ReturnType<typeof useTranslations>;
@@ -48,7 +47,6 @@ export const getUserColumns = ({
   onEdit,
   onDelete,
 }: UserColumnsOptions): ColumnDef<typeof tableFeaturesConfig, UserItem>[] => [
-  // Checkbox chọn hàng
   {
     id: "select",
     header: ({ table }) => (
@@ -74,7 +72,6 @@ export const getUserColumns = ({
     ),
   },
 
-  // Avatar + tên + email
   {
     id: "user",
     header: () => t("user"),
@@ -115,7 +112,6 @@ export const getUserColumns = ({
       row.original.phone ?? <span className="text-[#868686]">—</span>,
   },
 
-  // Roles dạng badge xanh
   {
     id: "roles",
     header: () => t("role"),
@@ -139,7 +135,6 @@ export const getUserColumns = ({
     },
   },
 
-  // Trạng thái
   {
     accessorKey: "is_active",
     header: () => t("status"),
@@ -161,7 +156,6 @@ export const getUserColumns = ({
     cell: ({ row }) => formatDate(row.original.created_at),
   },
 
-  // Hành động
   {
     id: "actions",
     header: () => <span className="sr-only">{t("action")}</span>,
