@@ -87,7 +87,7 @@ export default function UserPage() {
     () =>
       getUserColumns({
         t,
-        onEdit: (user) => router.push(`${USERS_URI}/${user.id}/edit`),
+        onEdit: (user) => router.push(`${USERS_URI}/${user.id}`),
         onDelete: setDeleteTarget,
       }),
     [t, router]

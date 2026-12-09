@@ -53,7 +53,73 @@
 
     "active": "Hoạt động",
     "inactive": "Không hoạt động",
-    "verified": "Xác minh"
+    "verified": "Xác minh",
+    "cancel": "Hủy",
+
+    "user_form": {
+      "create": {
+        "title": "Tạo người dùng",
+        "subtitle": "Tạo tài khoản người dùng mới và phân quyền.",
+        "submit": "Tạo người dùng"
+      },
+      "basic_information": "Thông tin cơ bản",
+      "password": "Mật khẩu",
+      "show_password": "Hiển thị mật khẩu",
+      "hide_password": "Ẩn mật khẩu",
+      "assign_roles": "Phân quyền",
+      "role_hint": "Chọn một hoặc nhiều vai trò cho người dùng này.",
+      "loading_roles": "Đang tải danh sách vai trò...",
+      "no_roles": "Không có vai trò nào khả dụng.",
+      "creating": "Đang tạo...",
+      "placeholders": {
+        "full_name": "Nhập họ tên",
+        "email": "Nhập địa chỉ email",
+        "phone": "Nhập số điện thoại",
+        "password": "Nhập mật khẩu"
+      },
+      "avatar": {
+        "label": "Ảnh đại diện",
+        "alt": "Ảnh đại diện người dùng",
+        "choose": "Chọn ảnh",
+        "uploading": "Đang tải ảnh lên...",
+        "remove": "Xóa ảnh",
+        "hint": "Hỗ trợ JPEG, PNG hoặc WebP. Dung lượng tối đa: 10 MB.",
+        "invalid_type": "Chỉ hỗ trợ ảnh JPEG, PNG và WebP.",
+        "max_size": "Dung lượng ảnh không được vượt quá 10 MB."
+      },
+      "update": {
+        "title": "Cập nhật người dùng",
+        "subtitle": "Cập nhật thông tin tài khoản và các vai trò được phân quyền."
+      },
+      "loading_user": "Đang tải thông tin người dùng...",
+      "load_user_error": "Không thể tải thông tin người dùng.",
+      "back_to_users": "Quay lại danh sách người dùng",
+      "update": {
+        "title": "Cập nhật người dùng",
+        "subtitle": "Cập nhật thông tin tài khoản và các vai trò được phân quyền.",
+        "submit": "Cập nhật người dùng"
+      },
+      "new_password": "Mật khẩu mới",
+      "updating": "Đang cập nhật...",
+      "placeholders": {
+        "full_name": "Nhập họ tên",
+        "email": "Nhập địa chỉ email",
+        "phone": "Nhập số điện thoại",
+        "password": "Nhập mật khẩu",
+        "current_password": "Để trống nếu không muốn thay đổi mật khẩu"
+      },
+      "avatar": {
+        "label": "Ảnh đại diện",
+        "alt": "Ảnh đại diện người dùng",
+        "choose": "Chọn ảnh",
+        "uploading": "Đang tải ảnh lên...",
+        "remove": "Xóa ảnh",
+        "hint": "Hỗ trợ JPEG, PNG hoặc WebP. Dung lượng tối đa: 10 MB.",
+        "invalid_type": "Chỉ hỗ trợ ảnh JPEG, PNG và WebP.",
+        "max_size": "Dung lượng ảnh không được vượt quá 10 MB.",
+        "upload_error": "Không thể lấy URL ảnh sau khi tải lên."
+      }
+    }
   },
   "common": {
     "delete": {
