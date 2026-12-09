@@ -15,6 +15,7 @@ import useAuth from "../hooks/use-auth";
 import ErrorInput from "@/components/ErrorInput";
 import Image from "next/image";
 import { AuthService } from "@/api/auth-service";
+import { Button } from "@/components/ui/button";
 
 // Color Booking.com
 const BOOKING_NAVY = "#003580";
@@ -74,9 +75,6 @@ export const LoginPage = () => {
     AuthService.googleLogin();
   };
 
-  const inputClass =
-    "h-11 rounded-[3px] border-[#868686] bg-white px-3 text-base shadow-none focus-visible:border-[#0071c2] focus-visible:ring-2 focus-visible:ring-[#0071c2]/30";
-
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden">
       {/* Bg */}
@@ -129,7 +127,6 @@ export const LoginPage = () => {
                 type="email"
                 placeholder="Enter your email address"
                 autoComplete="email"
-                className={inputClass}
                 {...register("email")}
               />
               <ErrorInput inputError={errors.email} />
@@ -146,7 +143,7 @@ export const LoginPage = () => {
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   autoComplete="current-password"
-                  className={`${inputClass} pr-11`}
+                  className={`pr-11`}
                   {...register("password")}
                 />
                 <button
@@ -185,10 +182,10 @@ export const LoginPage = () => {
             </div>
 
             {/* Login Button */}
-            <button
+            <Button
               type="submit"
               disabled={isPending}
-              className="h-11 w-full rounded-[3px] text-base font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full text-base font-semibold"
               style={{ backgroundColor: BOOKING_BLUE }}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.backgroundColor = BOOKING_BLUE_HOVER)
@@ -198,7 +195,7 @@ export const LoginPage = () => {
               }
             >
               {isPending ? "Signing in..." : "Sign in"}
-            </button>
+            </Button>
           </form>
 
           {/* Separator */}
@@ -211,10 +208,11 @@ export const LoginPage = () => {
           </div>
 
           {/* Google */}
-          <button
+          <Button
             type="button"
             onClick={handleGoogleLogin}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[3px] border border-[#868686] bg-white text-sm font-semibold text-[#1a1a1a] transition-colors hover:border-[#0071c2] hover:bg-[#f2f8fd]"
+            variant="outline"
+            className="flex w-full items-center justify-center gap-2"
           >
             <Image
               src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
@@ -223,7 +221,7 @@ export const LoginPage = () => {
               height={18}
             />
             Continue with Google
-          </button>
+          </Button>
 
           <div className="mt-4 border-t border-[#e7e7e7] pt-4 text-center text-sm text-[#595959]">
             Don&apos;t have an account?{" "}

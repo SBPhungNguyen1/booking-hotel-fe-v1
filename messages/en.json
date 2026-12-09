@@ -26,10 +26,12 @@
     "email": "Email",
     "phone": "Phone",
     "role": "Role",
+    "roles": "Roles",
     "created_at": "Created at",
     "updated_at": "Updated at",
     "status": "Status",
     "action": "Action",
+    "description": "Description",
 
     "language_english": "English",
     "language_vietnamese": "Vietnamese",
