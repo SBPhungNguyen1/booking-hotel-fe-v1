@@ -26,10 +26,12 @@
     "email": "Email",
     "phone": "Số điện thoại",
     "role": "Vai trò",
+    "roles": "Vai trò",
     "created_at": "Ngày tạo",
     "updated_at": "Ngày cập nhật",
     "status": "Trạng thái",
     "action": "Thao tác",
+    "description": "Mô tả",
 
     "language_english": "Tiếng Anh",
     "language_vietnamese": "Tiếng Việt",
