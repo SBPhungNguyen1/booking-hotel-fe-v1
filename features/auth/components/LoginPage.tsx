@@ -61,7 +61,7 @@ export const LoginPage = () => {
         console.log("User roles:", roles);
         console.log("Is ADMIN:", roles.includes("ADMIN"));
 
-        if (roles.includes("ADMIN")) router.push("/dashboard");
+        if (roles.includes("ADMIN")) router.push("/admin/dashboard");
         else router.push("/");
       },
       onError: (error) => {
@@ -79,13 +79,13 @@ export const LoginPage = () => {
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden">
-      {/* Nền ảnh mờ */}
+      {/* Bg */}
       <div
         aria-hidden
         className="absolute -inset-4 -z-10 bg-cover bg-center blur-[6px]"
         style={{ backgroundImage: `url(${BACKGROUND_IMAGE})` }}
       />
-      {/* Lớp phủ xanh navy để chữ và card nổi bật */}
+      {/* Overlay */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"

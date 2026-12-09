@@ -21,6 +21,7 @@
 
     "id": "ID",
     "name": "Name",
+    "full_name": "Fullname",
     "username": "Username",
     "email": "Email",
     "phone": "Phone",
@@ -39,6 +40,26 @@
     "dark_mode": "Dark mode",
     "system_theme": "System",
 
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+
+    "users": "Users",
+    "user": "User",
+    "filters": {
+      "search": "Search",
+      "clear": "Clear"
+    },
+
+    "active": "Active",
+    "inactive": "Inactive",
+    "verified": "Verified"
+  },
+  "common": {
+    "delete": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete this item? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "loading": "Deleting..."
+    }
   }
 }
