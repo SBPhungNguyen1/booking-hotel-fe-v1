@@ -125,6 +125,89 @@
       }
     },
 
+    "category_list": {
+      "title": "Quản lý danh mục",
+      "description": "Quản lý danh mục khách sạn, biểu tượng và thứ tự hiển thị.",
+      "search_placeholder": "Tìm theo tên hoặc slug",
+      "sort_label": "Sắp xếp theo thứ tự hiển thị",
+      "sort_asc": "Thứ tự hiển thị: tăng dần",
+      "sort_desc": "Thứ tự hiển thị: giảm dần",
+      "order": "Thứ tự",
+      "icon": "Biểu tượng",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "created_at": "Ngày tạo",
+      "load_error": "Không thể tải danh sách danh mục. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "delete_title": "Xóa danh mục",
+      "delete_description": "Bạn có chắc chắn muốn xóa \"{name}\"? Thao tác này không thể hoàn tác."
+    },
+
+    "category_form": {
+      "create": {
+        "title": "Tạo danh mục",
+        "subtitle": "Thêm danh mục khách sạn mới cùng biểu tượng và thứ tự hiển thị.",
+        "submit": "Tạo danh mục",
+        "success": "Tạo danh mục thành công."
+      },
+      "update": {
+        "title": "Cập nhật danh mục",
+        "subtitle": "Cập nhật tên, slug, biểu tượng và thứ tự hiển thị của danh mục.",
+        "submit": "Lưu thay đổi",
+        "success": "Cập nhật danh mục thành công."
+      },
+      "information": "Thông tin danh mục",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "icon": "Biểu tượng",
+      "display_order": "Thứ tự hiển thị",
+      "slug_hint": "Định danh thân thiện với URL được tạo từ tên tiếng Anh. Bạn có thể chỉnh sửa.",
+      "display_order_hint": "Danh mục có thứ tự hiển thị nhỏ hơn sẽ xuất hiện trước. Giá trị tối thiểu là 1.",
+      "icon_hint": "Chọn biểu tượng Lucide dùng để đại diện cho danh mục này.",
+      "back_to_categories": "Quay lại danh sách danh mục",
+      "loading_category": "Đang tải thông tin danh mục...",
+      "load_category_error": "Không thể tải thông tin danh mục.",
+      "creating": "Đang tạo...",
+      "updating": "Đang cập nhật...",
+      "placeholders": {
+        "name_en": "Nhập tên danh mục tiếng Anh",
+        "name_vi": "Nhập tên danh mục tiếng Việt",
+        "slug": "Nhập slug thân thiện với URL"
+      },
+      "icon_picker": {
+        "trigger_placeholder": "Chọn biểu tượng",
+        "title": "Chọn biểu tượng danh mục",
+        "description": "Tìm kiếm các biểu tượng Lucide có sẵn và chọn một biểu tượng cho danh mục này.",
+        "search_placeholder": "Tìm biểu tượng",
+        "empty": "Không có biểu tượng nào khớp với tìm kiếm."
+      },
+      "validation": {
+        "name_en_required": "Tên tiếng Anh là bắt buộc.",
+        "name_vi_required": "Tên tiếng Việt là bắt buộc.",
+        "slug_required": "Slug là bắt buộc.",
+        "icon_required": "Hãy chọn biểu tượng cho danh mục này.",
+        "display_order_min": "Thứ tự hiển thị phải là số lớn hơn hoặc bằng 1."
+      }
+    },
+
+    "category_detail": {
+      "subtitle": "Xem thông tin danh mục, biểu tượng và thứ tự hiển thị.",
+      "information": "Thông tin danh mục",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "icon": "Biểu tượng",
+      "display_order": "Thứ tự hiển thị",
+      "created_at": "Ngày tạo",
+      "updated_at": "Ngày cập nhật",
+      "edit": "Sửa danh mục",
+      "load_error": "Không thể tải thông tin danh mục.",
+      "not_found": "Không tìm thấy thông tin danh mục.",
+      "back_to_categories": "Quay lại danh sách danh mục"
+    },
+
     "partner_list": {
       "title": "Quản lý đối tác",
       "description": "Quản lý hồ sơ doanh nghiệp đối tác và người dùng sở hữu hồ sơ.",

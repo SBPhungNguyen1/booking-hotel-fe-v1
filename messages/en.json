@@ -125,6 +125,89 @@
       }
     },
 
+    "category_list": {
+      "title": "Category management",
+      "description": "Manage hotel categories, their icons and display order.",
+      "search_placeholder": "Search by name or slug",
+      "sort_label": "Sort by display order",
+      "sort_asc": "Display order: ascending",
+      "sort_desc": "Display order: descending",
+      "order": "Order",
+      "icon": "Icon",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "created_at": "Created at",
+      "load_error": "Unable to load categories. Please try again.",
+      "retry": "Try again",
+      "delete_title": "Delete category",
+      "delete_description": "Are you sure you want to delete \"{name}\"? This action cannot be undone."
+    },
+
+    "category_form": {
+      "create": {
+        "title": "Create category",
+        "subtitle": "Add a new hotel category with an icon and display order.",
+        "submit": "Create category",
+        "success": "Category created successfully."
+      },
+      "update": {
+        "title": "Update category",
+        "subtitle": "Update the names, slug, icon and display order of this category.",
+        "submit": "Save changes",
+        "success": "Category updated successfully."
+      },
+      "information": "Category information",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "icon": "Icon",
+      "display_order": "Display order",
+      "slug_hint": "URL-friendly identifier generated from the English name. You can edit it.",
+      "display_order_hint": "Categories with a smaller display order appear first. Minimum value is 1.",
+      "icon_hint": "Choose the Lucide icon used to represent this category.",
+      "back_to_categories": "Back to categories",
+      "loading_category": "Loading category information...",
+      "load_category_error": "Unable to load category information.",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "placeholders": {
+        "name_en": "Enter the English category name",
+        "name_vi": "Enter the Vietnamese category name",
+        "slug": "Enter the URL-friendly slug"
+      },
+      "icon_picker": {
+        "trigger_placeholder": "Select an icon",
+        "title": "Select a category icon",
+        "description": "Search the available Lucide icons and pick one for this category.",
+        "search_placeholder": "Search icons",
+        "empty": "No icons match your search."
+      },
+      "validation": {
+        "name_en_required": "English name is required.",
+        "name_vi_required": "Vietnamese name is required.",
+        "slug_required": "Slug is required.",
+        "icon_required": "Select an icon for this category.",
+        "display_order_min": "Display order must be a number greater than or equal to 1."
+      }
+    },
+
+    "category_detail": {
+      "subtitle": "View the category information, icon and display order.",
+      "information": "Category information",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "icon": "Icon",
+      "display_order": "Display order",
+      "created_at": "Created at",
+      "updated_at": "Updated at",
+      "edit": "Edit category",
+      "load_error": "Unable to load category information.",
+      "not_found": "Category information could not be found.",
+      "back_to_categories": "Back to categories"
+    },
+
     "partner_list": {
       "title": "Partner management",
       "description": "Manage partner business profiles and the users who own them.",
