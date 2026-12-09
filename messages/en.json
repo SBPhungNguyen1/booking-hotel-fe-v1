@@ -54,6 +54,10 @@
     "active": "Active",
     "inactive": "Inactive",
     "verified": "Verified",
+    "unverified": "Unverified",
+    "view": "View",
+    "select_all": "Select all",
+    "select_row": "Select row",
     "cancel": "Cancel",
 
     "user_form": {
@@ -119,6 +123,111 @@
         "max_size": "Image size must not exceed 10 MB.",
         "upload_error": "Unable to get uploaded image URL."
       }
+    },
+
+    "partner_list": {
+      "title": "Partner management",
+      "description": "Manage partner business profiles and the users who own them.",
+      "business": "Business",
+      "business_name": "Business name",
+      "business_email": "Business email",
+      "business_phone": "Business phone",
+      "tax_code": "Tax code",
+      "owner": "Owner",
+      "created_at": "Created at",
+      "load_error": "Unable to load partners. Please try again.",
+      "retry": "Try again",
+      "delete_title": "Delete partner",
+      "delete_description": "Are you sure you want to delete this partner profile? This action cannot be undone."
+    },
+
+    "partner_form": {
+      "create": {
+        "title": "Create partner",
+        "subtitle": "Create a partner business profile and assign it to an existing user.",
+        "submit": "Create partner",
+        "success": "Partner profile created successfully."
+      },
+      "update": {
+        "title": "Update partner",
+        "subtitle": "Update the business information and the owner of this partner profile.",
+        "submit": "Update partner",
+        "success": "Partner profile updated successfully."
+      },
+      "owner_information": "Owner information",
+      "business_information": "Business information",
+      "owner": "Owner",
+      "select_user": "Select an owner",
+      "owner_hint": "Choose the user account that will own this partner profile.",
+      "loading_users": "Loading users...",
+      "load_users_error": "Unable to load users.",
+      "no_users": "No users are available to assign.",
+      "business_name": "Business name",
+      "business_phone": "Business phone",
+      "business_email": "Business email",
+      "tax_code": "Tax code",
+      "loading_partner": "Loading partner information...",
+      "load_partner_error": "Unable to load partner information.",
+      "back_to_partners": "Back to partners",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "placeholders": {
+        "business_name": "Enter the business name",
+        "business_phone": "Enter a 10-digit business phone number",
+        "business_email": "Enter the business email address",
+        "tax_code": "Enter the tax code"
+      },
+      "validation": {
+        "business_name_required": "Business name is required.",
+        "business_phone_invalid": "Business phone must be exactly 10 digits.",
+        "business_email_invalid": "Enter a valid business email address.",
+        "tax_code_required": "Tax code is required.",
+        "user_required": "Select the user who will own this partner profile."
+      }
+    },
+
+    "partner_detail": {
+      "subtitle": "View the business profile and its owner information.",
+      "business_information": "Business information",
+      "owner_information": "Owner information",
+      "business_name": "Business name",
+      "business_email": "Business email",
+      "business_phone": "Business phone",
+      "tax_code": "Tax code",
+      "created_at": "Created at",
+      "updated_at": "Updated at",
+      "email": "Email",
+      "phone": "Phone",
+      "account_status": "Account status",
+      "email_verification": "Email verification",
+      "edit": "Edit partner",
+      "load_error": "Unable to load partner information.",
+      "not_found": "Partner information could not be found.",
+      "back_to_partners": "Back to partners"
+    },
+
+    "partner_register": {
+      "home": "Home",
+      "badge": "Partner registration",
+      "title": "Become a partner",
+      "subtitle": "Register your business on Booking.com and manage your partner profile from one place.",
+      "step_one_title": "Sign in as a customer",
+      "step_one_description": "Your partner profile is linked to your signed-in account, so no separate account is needed.",
+      "step_two_title": "Tell us about your business",
+      "step_two_description": "Provide your business name, contact details and tax code.",
+      "step_three_title": "Submit your registration",
+      "step_three_description": "After submitting, your partner profile will be submitted through the partner service.",
+      "login_hint": "You must be signed in as a customer to register as a partner. The registration is linked to your current account.",
+      "form_title": "Business information",
+      "form_subtitle": "Enter the details of the business you want to register.",
+      "submit": "Submit registration",
+      "submitting": "Submitting...",
+      "success_title": "Registration submitted",
+      "success_description": "Your partner registration has been submitted successfully. You can now continue to Booking.com.",
+      "success_toast": "Your partner registration has been submitted successfully.",
+      "back_home": "Back to home",
+      "error": "Unable to submit your partner registration. Please check your details and try again.",
+      "terms_hint": "By submitting this form, you confirm that the business information provided is accurate."
     }
   },
   "common": {
