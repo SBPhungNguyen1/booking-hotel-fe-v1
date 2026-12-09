@@ -27,7 +27,6 @@ const SORT_BY_OPTIONS = [
   { value: "full_name", label: "Full name" },
   { value: "email", label: "Email" },
   { value: "created_at", label: "Created at" },
-  { value: "updated_at", label: "Updated at" },
 ];
 
 const SORT_ORDER_OPTIONS = [
