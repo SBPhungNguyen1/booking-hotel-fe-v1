@@ -21,6 +21,7 @@
 
     "id": "ID",
     "name": "Tên",
+    "full_name": "Họ tên",
     "username": "Tên đăng nhập",
     "email": "Email",
     "phone": "Số điện thoại",
@@ -39,6 +40,26 @@
     "dark_mode": "Giao diện tối",
     "system_theme": "Theo hệ thống",
 
-    "dashboard": "Trang chủ"
+    "dashboard": "Trang chủ",
+
+    "users": "Người dùng",
+    "user": "Người dùng",
+    "filters": {
+      "search": "Tìm kiếm",
+      "clear": "Bỏ lọc"
+    },
+
+    "active": "Hoạt động",
+    "inactive": "Không hoạt động",
+    "verified": "Xác minh"
+  },
+  "common": {
+    "delete": {
+      "title": "Xác nhận xóa",
+      "description": "Bạn có chắc chắn muốn xóa mục này không? Hành động này không thể hoàn tác.",
+      "cancel": "Hủy",
+      "confirm": "Xóa",
+      "loading": "Đang xóa..."
+    }
   }
 }

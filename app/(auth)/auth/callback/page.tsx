@@ -57,8 +57,8 @@ import { Loader2, ShieldCheck, CircleAlert, ArrowLeft } from "lucide-react";
 import { AuthService } from "@/api/auth-service";
 
 const ROLE_REDIRECTS: { role: string; path: string }[] = [
-  { role: "ADMIN", path: "/admin" },
-  { role: "MANAGER", path: "/manager" },
+  { role: "ADMIN", path: "/admin/dashboard" },
+  { role: "PARTNER", path: "/partner/dashboard" },
   { role: "CUSTOMER", path: "/" },
 ];
 
