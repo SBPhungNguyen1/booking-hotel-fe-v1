@@ -54,6 +54,10 @@
     "active": "Hoạt động",
     "inactive": "Không hoạt động",
     "verified": "Xác minh",
+    "unverified": "Chưa xác minh",
+    "view": "Xem",
+    "select_all": "Chọn tất cả",
+    "select_row": "Chọn dòng",
     "cancel": "Hủy",
 
     "user_form": {
@@ -119,6 +123,111 @@
         "max_size": "Dung lượng ảnh không được vượt quá 10 MB.",
         "upload_error": "Không thể lấy URL ảnh sau khi tải lên."
       }
+    },
+
+    "partner_list": {
+      "title": "Quản lý đối tác",
+      "description": "Quản lý hồ sơ doanh nghiệp đối tác và người dùng sở hữu hồ sơ.",
+      "business": "Doanh nghiệp",
+      "business_name": "Tên doanh nghiệp",
+      "business_email": "Email doanh nghiệp",
+      "business_phone": "Số điện thoại doanh nghiệp",
+      "tax_code": "Mã số thuế",
+      "owner": "Chủ sở hữu",
+      "created_at": "Ngày tạo",
+      "load_error": "Không thể tải danh sách đối tác. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "delete_title": "Xóa đối tác",
+      "delete_description": "Bạn có chắc chắn muốn xóa hồ sơ đối tác này không? Hành động này không thể hoàn tác."
+    },
+
+    "partner_form": {
+      "create": {
+        "title": "Tạo đối tác",
+        "subtitle": "Tạo hồ sơ doanh nghiệp đối tác và gán cho một người dùng hiện có.",
+        "submit": "Tạo đối tác",
+        "success": "Đã tạo hồ sơ đối tác thành công."
+      },
+      "update": {
+        "title": "Cập nhật đối tác",
+        "subtitle": "Cập nhật thông tin doanh nghiệp và chủ sở hữu của hồ sơ đối tác này.",
+        "submit": "Cập nhật đối tác",
+        "success": "Đã cập nhật hồ sơ đối tác thành công."
+      },
+      "owner_information": "Thông tin chủ sở hữu",
+      "business_information": "Thông tin doanh nghiệp",
+      "owner": "Chủ sở hữu",
+      "select_user": "Chọn chủ sở hữu",
+      "owner_hint": "Chọn tài khoản người dùng sẽ sở hữu hồ sơ đối tác này.",
+      "loading_users": "Đang tải danh sách người dùng...",
+      "load_users_error": "Không thể tải danh sách người dùng.",
+      "no_users": "Không có người dùng nào để gán.",
+      "business_name": "Tên doanh nghiệp",
+      "business_phone": "Số điện thoại doanh nghiệp",
+      "business_email": "Email doanh nghiệp",
+      "tax_code": "Mã số thuế",
+      "loading_partner": "Đang tải thông tin đối tác...",
+      "load_partner_error": "Không thể tải thông tin đối tác.",
+      "back_to_partners": "Quay lại danh sách đối tác",
+      "creating": "Đang tạo...",
+      "updating": "Đang cập nhật...",
+      "placeholders": {
+        "business_name": "Nhập tên doanh nghiệp",
+        "business_phone": "Nhập số điện thoại doanh nghiệp gồm 10 chữ số",
+        "business_email": "Nhập email doanh nghiệp",
+        "tax_code": "Nhập mã số thuế"
+      },
+      "validation": {
+        "business_name_required": "Vui lòng nhập tên doanh nghiệp.",
+        "business_phone_invalid": "Số điện thoại doanh nghiệp phải có đúng 10 chữ số.",
+        "business_email_invalid": "Vui lòng nhập email doanh nghiệp hợp lệ.",
+        "tax_code_required": "Vui lòng nhập mã số thuế.",
+        "user_required": "Vui lòng chọn người dùng sở hữu hồ sơ đối tác này."
+      }
+    },
+
+    "partner_detail": {
+      "subtitle": "Xem hồ sơ doanh nghiệp và thông tin chủ sở hữu.",
+      "business_information": "Thông tin doanh nghiệp",
+      "owner_information": "Thông tin chủ sở hữu",
+      "business_name": "Tên doanh nghiệp",
+      "business_email": "Email doanh nghiệp",
+      "business_phone": "Số điện thoại doanh nghiệp",
+      "tax_code": "Mã số thuế",
+      "created_at": "Ngày tạo",
+      "updated_at": "Ngày cập nhật",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "account_status": "Trạng thái tài khoản",
+      "email_verification": "Xác minh email",
+      "edit": "Sửa đối tác",
+      "load_error": "Không thể tải thông tin đối tác.",
+      "not_found": "Không tìm thấy thông tin đối tác.",
+      "back_to_partners": "Quay lại danh sách đối tác"
+    },
+
+    "partner_register": {
+      "home": "Trang chủ",
+      "badge": "Đăng ký đối tác",
+      "title": "Trở thành đối tác",
+      "subtitle": "Đăng ký doanh nghiệp của bạn trên Booking.com và quản lý hồ sơ đối tác tại một nơi.",
+      "step_one_title": "Đăng nhập bằng tài khoản khách hàng",
+      "step_one_description": "Hồ sơ đối tác được liên kết với tài khoản đang đăng nhập, vì vậy bạn không cần tạo tài khoản riêng.",
+      "step_two_title": "Giới thiệu về doanh nghiệp",
+      "step_two_description": "Cung cấp tên doanh nghiệp, thông tin liên hệ và mã số thuế.",
+      "step_three_title": "Gửi đăng ký",
+      "step_three_description": "Sau khi gửi, hồ sơ đối tác của bạn sẽ được gửi qua dịch vụ đối tác.",
+      "login_hint": "Bạn cần đăng nhập bằng tài khoản khách hàng để đăng ký làm đối tác. Thông tin đăng ký sẽ được liên kết với tài khoản hiện tại của bạn.",
+      "form_title": "Thông tin doanh nghiệp",
+      "form_subtitle": "Nhập thông tin doanh nghiệp bạn muốn đăng ký.",
+      "submit": "Gửi đăng ký",
+      "submitting": "Đang gửi...",
+      "success_title": "Đã gửi đăng ký",
+      "success_description": "Đăng ký đối tác của bạn đã được gửi thành công. Bạn có thể tiếp tục sử dụng Booking.com.",
+      "success_toast": "Đăng ký đối tác của bạn đã được gửi thành công.",
+      "back_home": "Về trang chủ",
+      "error": "Không thể gửi đăng ký đối tác. Vui lòng kiểm tra thông tin và thử lại.",
+      "terms_hint": "Khi gửi biểu mẫu này, bạn xác nhận rằng thông tin doanh nghiệp đã cung cấp là chính xác."
     }
   },
   "common": {
