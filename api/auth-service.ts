@@ -11,4 +11,7 @@ export const AuthService = {
     Cookies.remove("accessToken");
     Cookies.remove("refreshToken");
   },
+  googleLogin() {
+    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/api/auth/google`;
+  },
 };

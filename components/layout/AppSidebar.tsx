@@ -44,8 +44,10 @@ import {
 import { cn } from "@/lib/utils";
 
 import type { LucideIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import useAuth from "@/features/auth/hooks/use-auth";
+import { AuthService } from "@/api/auth-service";
 
 // ============================================================
 // Types
@@ -213,12 +215,39 @@ type AppSidebarProps = {
 
 export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+
   const { isMobile, setOpenMobile } = useSidebar();
+
+  const { useAuthLogout } = useAuth();
+  const { mutate: logout, isPending: isLoggingOut } = useAuthLogout();
 
   const handleNavigate = () => {
     if (isMobile) {
       setOpenMobile(false);
     }
+  };
+
+  const handleLogout = () => {
+    const refreshToken = AuthService.getRefreshToken();
+
+    if (!refreshToken) {
+      AuthService.clearTokens();
+      router.replace("/login");
+      return;
+    }
+
+    logout(
+      {
+        refresh_token: refreshToken,
+      },
+      {
+        onSettled: () => {
+          AuthService.clearTokens();
+          router.replace("/login");
+        },
+      }
+    );
   };
 
   return (
@@ -330,9 +359,8 @@ export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
 
                 <DropdownMenuItem
                   variant="destructive"
-                  onClick={() => {
-                    // TODO: Integrate your logout mutation here.
-                  }}
+                  disabled={isLoggingOut}
+                  onClick={handleLogout}
                 >
                   <LogOut />
                   Log out

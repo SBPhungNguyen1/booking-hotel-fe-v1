@@ -1,5 +1,12 @@
 import axiosClient from "@/api/axios-client";
-import type { loginFormValues, LoginResponse } from "../types/auth.type";
+import type {
+  loginFormValues,
+  LoginResponse,
+  RegisterFormValues,
+  RegisterResponse,
+  LogoutRequest,
+  LogoutResponse,
+} from "../types/auth.type";
 
 const authApi = {
   login: async (data: loginFormValues): Promise<LoginResponse> => {
@@ -7,7 +14,24 @@ const authApi = {
       "/api/auth/login",
       data
     );
-    console.log("authApi.login", response);
+
+    return response.data;
+  },
+
+  register: async (data: RegisterFormValues): Promise<RegisterResponse> => {
+    const response = await axiosClient.post<RegisterResponse>(
+      "/api/auth/register",
+      data
+    );
+
+    return response.data;
+  },
+
+  logout: async (data: LogoutRequest): Promise<LogoutResponse> => {
+    const response = await axiosClient.post<LogoutResponse>(
+      "/api/auth/logout",
+      data
+    );
 
     return response.data;
   },
