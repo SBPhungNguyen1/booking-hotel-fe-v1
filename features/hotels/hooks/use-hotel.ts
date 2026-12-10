@@ -11,7 +11,7 @@ import type {
 import hotelApi from "../api/hotel.api";
 import { showErrorToast } from "@/utils/show-error-toast";
 
-const HOTEL_QUERY_KEY = "hotels";
+export const HOTEL_QUERY_KEY = "hotels";
 
 export interface HotelBulkDeleteResult {
   succeededIds: string[];

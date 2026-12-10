@@ -1,4 +1,5 @@
 import { AmenityItem } from "@/features/amenities/types/amenity.type";
+import type { HotelImageItem } from "@/features/hotel-images/types/hotel-image.type";
 import { DataResponse } from "@/types/data-response.type";
 import { QueryRequest } from "@/types/query-request.type";
 import { TableResponse } from "@/types/table-response.type";
@@ -68,6 +69,8 @@ export interface HotelPartnerItem {
   rejection_reason: string | null;
   approved_at: string | null;
   amenities?: AmenityItem[];
+  // Present when the detail endpoint is called with `include=images`.
+  images?: HotelImageItem[];
 }
 
 export type HotelPartnerCreateResponse = DataResponse<HotelPartnerItem>;

@@ -1,84 +1,235 @@
-import axios, { AxiosError, AxiosRequestConfig } from "axios";
-import { AuthService } from "./auth-service";
-import { useLangStore } from "@/stores/use-lang-store";
-import { ApiError } from "@/lib/errors";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
-interface CustomAxiosRequestConfig extends AxiosRequestConfig {
-  _retry?: boolean;
+import { navigateTo } from "@/lib/navigation";
+import { ApiError } from "@/lib/errors";
+import { useLangStore } from "@/stores/use-lang-store";
+
+import { AuthService } from "./auth-service";
+import { SessionService } from "./session-service";
+
+// ========================
+// TYPES
+// ========================
+
+declare module "axios" {
+  export interface AxiosRequestConfig {
+    skipAuth?: boolean;
+    _retry?: boolean;
+  }
 }
 
-const axiosClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  timeout: 30000,
-});
-
-// Client - refresh token
-const axiosRefreshClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  timeout: 30000,
-});
-
-// The backend is mounted under the global `/api` prefix and its refresh DTO
-// expects `refresh_token` (snake_case). Getting either wrong makes every
-// refresh attempt fail, which used to clear the session on the next 401.
-const REFRESH_TOKEN_URI = "/api/auth/refresh";
-
-// Only one refresh request may be in flight at a time. Every concurrent 401
-// awaits the same promise instead of racing to rotate the refresh token.
-let refreshPromise: Promise<string> | null = null;
-
-const redirectTo = (path: string) => {
-  if (typeof window === "undefined") return;
-  if (window.location.pathname === path) return;
-
-  window.location.href = path;
+type InternalCustomConfig = InternalAxiosRequestConfig & {
+  skipAuth?: boolean;
+  _retry?: boolean;
 };
 
+interface RefreshTokenResponse {
+  data?: {
+    access_token?: string;
+    refresh_token?: string;
+  };
+}
+
+// ========================
+// AXIOS INSTANCES
+// ========================
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const TIMEOUT = 30000;
+
+const axiosClient = axios.create({
+  baseURL: BASE_URL,
+  timeout: TIMEOUT,
+});
+
+const axiosRefreshClient = axios.create({
+  baseURL: BASE_URL,
+  timeout: TIMEOUT,
+});
+
+// ========================
+// CONSTANTS
+// ========================
+
+const REFRESH_TOKEN_URI = "/api/auth/refresh";
+
+// Endpoints that must not send the access token.
+const NO_AUTH_HEADER_ENDPOINTS = [
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/google",
+];
+
+// Endpoints that must not trigger automatic refresh.
+const NO_REFRESH_ENDPOINTS = [...NO_AUTH_HEADER_ENDPOINTS, "/auth/logout"];
+
+// Authentication endpoints must never be redirected on 403: they describe a
+// failed sign-in/logout attempt, not a forbidden page.
+const NO_FORBIDDEN_REDIRECT_ENDPOINTS = NO_REFRESH_ENDPOINTS;
+
+// ========================
+// REFRESH TOKEN LOCK
+// ========================
+
+// Every concurrent 401 awaits this single promise instead of rotating the
+// refresh token multiple times.
+let refreshPromise: Promise<string> | null = null;
+
+// ========================
+// HELPERS
+// ========================
+
+const redirectTo = (path: string, options?: { replaceDocument?: boolean }) => {
+  navigateTo(path, options);
+};
+
+/**
+ * Ends the local session and leaves the protected page. `navigateTo` is
+ * idempotent, so concurrent 401s only produce a single navigation.
+ */
 const handleSessionExpired = () => {
   AuthService.clearTokens();
   redirectTo("/login");
 };
 
-const getRequestAccessToken = (
-  config: CustomAxiosRequestConfig
-): string | undefined => {
-  const header = config.headers?.Authorization ?? config.headers?.authorization;
+// A 403 that arrives after the session-expiry redirect must not move the user
+// from /login to /404.
+const AUTH_PAGE_PREFIXES = ["/login", "/register", "/auth"];
 
-  if (typeof header !== "string") return undefined;
+const isOnAuthPage = () => {
+  if (typeof window === "undefined") return false;
 
-  return header.replace(/^Bearer\s+/i, "");
+  return AUTH_PAGE_PREFIXES.some(
+    (prefix) =>
+      window.location.pathname === prefix ||
+      window.location.pathname.startsWith(`${prefix}/`)
+  );
 };
 
+const handleForbidden = () => {
+  if (isOnAuthPage()) return;
+
+  if (refreshPromise) {
+    void refreshPromise.then(
+      () => redirectTo("/404", { replaceDocument: true }),
+      () => undefined
+    );
+
+    return;
+  }
+
+  redirectTo("/404", { replaceDocument: true });
+};
+
+const getLanguage = () => {
+  return useLangStore.getState().language === "vi" ? "vi" : "en";
+};
+
+const matchesEndpoint = (
+  url: string | undefined,
+  endpoints: string[]
+): boolean => {
+  if (!url) return false;
+
+  const pathname = url.split("?")[0].replace(/\/+$/, "");
+
+  return endpoints.some(
+    (endpoint) => pathname === endpoint || pathname.endsWith(endpoint)
+  );
+};
+
+const getRequestAccessToken = (
+  config: InternalCustomConfig
+): string | undefined => {
+  const authorization = config.headers.get("Authorization");
+
+  if (typeof authorization !== "string") {
+    return undefined;
+  }
+
+  return authorization.replace(/^Bearer\s+/i, "");
+};
+
+const parseErrorMessage = (error: AxiosError): string => {
+  const rawData = error.response?.data;
+
+  if (typeof rawData === "string") {
+    return rawData;
+  }
+
+  if (typeof rawData === "object" && rawData !== null) {
+    const data = rawData as {
+      message?: string | string[];
+      error?: string;
+    };
+
+    if (Array.isArray(data.message)) {
+      return data.message.join(", ");
+    }
+
+    if (data.message) {
+      return data.message;
+    }
+
+    if (data.error) {
+      return data.error;
+    }
+  }
+
+  return error.message || "Error occurred";
+};
+
+// ========================
+// REFRESH ACCESS TOKEN
+// ========================
+
 const refreshAccessToken = (): Promise<string> => {
-  if (refreshPromise) return refreshPromise;
+  // Reuse the in-flight refresh request.
+  if (refreshPromise) {
+    return refreshPromise;
+  }
 
   refreshPromise = (async () => {
-    const refreshToken = AuthService.getRefreshToken();
+    try {
+      const refreshToken = AuthService.getRefreshToken();
 
-    if (!refreshToken) {
-      throw new ApiError("No refresh token", 401);
+      if (!refreshToken) {
+        throw new ApiError("No refresh token", 401);
+      }
+
+      const { data } = await axiosRefreshClient.post<RefreshTokenResponse>(
+        REFRESH_TOKEN_URI,
+        {
+          refresh_token: refreshToken,
+        },
+        {
+          headers: {
+            "Accept-Language": getLanguage(),
+          },
+        }
+      );
+
+      const newAccessToken = data?.data?.access_token;
+
+      if (!newAccessToken) {
+        throw new ApiError("Invalid refresh token response", 401);
+      }
+
+      const newRefreshToken = data.data?.refresh_token ?? refreshToken;
+
+      AuthService.saveTokens(newAccessToken, newRefreshToken);
+
+      void SessionService.establish(newAccessToken);
+
+      return newAccessToken;
+    } catch (error) {
+      handleSessionExpired();
+
+      throw error instanceof ApiError
+        ? error
+        : new ApiError("Your session has expired. Please sign in again.", 401);
     }
-
-    const { data } = await axiosRefreshClient.post<{
-      data?: { access_token?: string; refresh_token?: string };
-    }>(REFRESH_TOKEN_URI, {
-      refresh_token: refreshToken,
-    });
-
-    const newAccessToken = data?.data?.access_token;
-
-    if (!newAccessToken) {
-      throw new ApiError("Refresh token response invalid", 401);
-    }
-
-    // The backend rotates refresh tokens. Preserve the current one only when
-    // the response does not include a replacement.
-    const newRefreshToken = data?.data?.refresh_token ?? refreshToken;
-
-    // Persist before retrying so the request interceptor attaches the new token.
-    AuthService.saveTokens(newAccessToken, newRefreshToken);
-
-    return newAccessToken;
   })().finally(() => {
     refreshPromise = null;
   });
@@ -86,148 +237,126 @@ const refreshAccessToken = (): Promise<string> => {
   return refreshPromise;
 };
 
+// ========================
 // REQUEST INTERCEPTOR
+// ========================
+
 axiosClient.interceptors.request.use(
-  (config) => {
-    const accessToken = AuthService.getAccessToken();
+  (config: InternalAxiosRequestConfig) => {
+    const customConfig = config as InternalCustomConfig;
 
     config.headers = config.headers || {};
 
-    if (accessToken) {
-      config.headers.Authorization = `Bearer ${accessToken}`;
+    config.headers.set("Accept-Language", getLanguage());
+
+    const shouldSkipAuth =
+      customConfig.skipAuth ||
+      matchesEndpoint(config.url, NO_AUTH_HEADER_ENDPOINTS);
+
+    if (shouldSkipAuth) {
+      config.headers.delete("Authorization");
+      return config;
     }
 
-    const language = useLangStore.getState().language;
+    const accessToken = AuthService.getAccessToken();
 
-    config.headers["Accept-Language"] = language === "vi" ? "vi" : "en";
+    if (accessToken) {
+      config.headers.set("Authorization", `Bearer ${accessToken}`);
+    }
 
     return config;
   },
   (error) => Promise.reject(error)
 );
 
+// ========================
 // RESPONSE INTERCEPTOR
+// ========================
+
 axiosClient.interceptors.response.use(
   (response) => response,
-  async (error: AxiosError) => {
-    const originalRequest = error.config as CustomAxiosRequestConfig;
 
+  async (error: AxiosError) => {
+    // No HTTP response.
     if (!error.response) {
       return Promise.reject(new ApiError("No response from server", 503));
     }
 
+    const originalRequest = error.config as InternalCustomConfig | undefined;
+
+    const status = error.response.status;
+
+    const isAuthEndpoint = matchesEndpoint(
+      originalRequest?.url,
+      NO_REFRESH_ENDPOINTS
+    );
+
     // ========================
-    // 401 -> Refresh Token
+    // 401 -> REFRESH TOKEN
     // ========================
-    const isAuthEndpoint = [
-      "/auth/login",
-      "/auth/register",
-      "/auth/refresh",
-      "/auth/google",
-      "/auth/logout",
-    ].some((endpoint) => originalRequest?.url?.includes(endpoint));
 
     if (
-      error.response.status === 401 &&
+      status === 401 &&
       originalRequest &&
-      !originalRequest._retry &&
+      !originalRequest.skipAuth &&
       !isAuthEndpoint
     ) {
       const currentAccessToken = AuthService.getAccessToken();
+
       const tokenUsed = getRequestAccessToken(originalRequest);
-
-      // Another request may already have refreshed the token while this request
-      // was in flight. Retry with the latest token instead of refreshing again.
-      if (currentAccessToken && tokenUsed !== currentAccessToken) {
-        originalRequest._retry = true;
-        originalRequest.headers = originalRequest.headers || {};
-        originalRequest.headers.Authorization = `Bearer ${currentAccessToken}`;
-
-        return axiosClient(originalRequest);
-      }
 
       const hasSession = Boolean(
         currentAccessToken || AuthService.getRefreshToken()
       );
 
-      // Anonymous requests receive a normal 401; they must not be redirected.
-      if (hasSession) {
+      if (originalRequest._retry) {
+        if (hasSession) {
+          handleSessionExpired();
+        }
+      } else if (currentAccessToken && tokenUsed !== currentAccessToken) {
+        originalRequest._retry = true;
+
+        originalRequest.headers.set(
+          "Authorization",
+          `Bearer ${currentAccessToken}`
+        );
+
+        return axiosClient(originalRequest);
+      } else if (hasSession) {
         originalRequest._retry = true;
 
         try {
           const newAccessToken = await refreshAccessToken();
 
-          originalRequest.headers = originalRequest.headers || {};
-          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+          originalRequest.headers.set(
+            "Authorization",
+            `Bearer ${newAccessToken}`
+          );
 
           return axiosClient(originalRequest);
         } catch (refreshError) {
-          // Queued requests all reject through the shared refresh promise, so
-          // clearing the session and redirecting here is safe and runs once.
-          handleSessionExpired();
-
-          return Promise.reject(
-            refreshError instanceof ApiError
-              ? refreshError
-              : new ApiError(
-                  "Your session has expired. Please sign in again.",
-                  401
-                )
-          );
+          return Promise.reject(refreshError);
         }
       }
+      // Anonymous requests receive a normal 401 and are not redirected.
     }
 
     // ========================
-    // 403
+    // 403 -> REDIRECT TO /404
     // ========================
-    if (error.response.status === 403) {
-      redirectTo("/403");
-    }
-
-    // ========================
-    // 404
-    // ========================
-    if (
-      error.response.status === 404 &&
-      (error.response.data as { message?: string })?.message ===
-        "Folder not found"
-    ) {
-      redirectTo("/404");
-    }
-
-    // ========================
-    // Parse API Error
-    // ========================
-    const rawData = error.response.data;
-
-    let message = "Error occurred";
-
-    if (typeof rawData === "string") {
-      message = rawData;
-    } else if (typeof rawData === "object" && rawData !== null) {
-      const data = rawData as {
-        message?: string | string[];
-        error?: string;
-      };
-
-      if (Array.isArray(data.message)) {
-        message = data.message.join(", ");
-      } else if (data.message) {
-        message = data.message;
-      } else if (data.error) {
-        message = data.error;
-      }
-    }
 
     if (
-      message.toLowerCase().includes("unauthorized") &&
-      error.response.status !== 401
+      status === 403 &&
+      !matchesEndpoint(originalRequest?.url, NO_FORBIDDEN_REDIRECT_ENDPOINTS)
     ) {
-      redirectTo("/403");
+      handleForbidden();
     }
 
-    return Promise.reject(new ApiError(message, error.response.status));
+    // ========================
+    // PARSE API ERROR
+    // ========================
+
+    return Promise.reject(new ApiError(parseErrorMessage(error), status));
   }
 );
 

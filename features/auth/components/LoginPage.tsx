@@ -10,11 +10,11 @@ import { loginSchema, type loginFormValues } from "../types/auth.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import useAuth from "../hooks/use-auth";
 import ErrorInput from "@/components/ErrorInput";
 import Image from "next/image";
 import { AuthService } from "@/api/auth-service";
+import { SessionService } from "@/api/session-service";
 import { Button } from "@/components/ui/button";
 
 // Color Booking.com
@@ -47,7 +47,7 @@ export const LoginPage = () => {
 
   const onSubmit = (data: loginFormValues) => {
     login(data, {
-      onSuccess: (response) => {
+      onSuccess: async (response) => {
         reset();
 
         AuthService.saveTokens(
@@ -55,17 +55,19 @@ export const LoginPage = () => {
           response.data.refresh_token
         );
 
-        console.log("Login response:", response.data);
+        // Warm the Proxy's verification cache before navigating. If it fails,
+        // the Proxy verifies the access token itself, so the login still
+        // works.
+        await SessionService.establish(response.data.access_token);
 
         const roles = response.data.user.roles.map((item) => item.name);
 
-        console.log("User roles:", roles);
-        console.log("Is ADMIN:", roles.includes("ADMIN"));
+        if (roles.includes("ADMIN")) {
+          router.push("/admin/dashboard");
+          return;
+        }
 
-        if (roles.includes("ADMIN")) router.push("/admin/dashboard");
-        // if (roles.includes("PARTNER")) router.push("/partner/hotels");
-        if (roles.includes("PARTNER")) router.push("/");
-        else router.push("/");
+        router.push("/");
       },
       onError: (error) => {
         console.error("Login failed:", error);
