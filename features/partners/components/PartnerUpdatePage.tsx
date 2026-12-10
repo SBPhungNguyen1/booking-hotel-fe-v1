@@ -12,7 +12,7 @@ import PartnerUpdateForm from "./PartnerUpdateForm";
 const PARTNERS_URI = "/admin/partners";
 
 export default function PartnerUpdatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_form");
 
   const router = useRouter();
   const params = useParams<{ id: string }>();
@@ -26,7 +26,7 @@ export default function PartnerUpdatePage() {
   if (isLoading) {
     return (
       <div className="p-5 text-sm text-gray-500">
-        {t("partner_form.loading_partner")}
+        {t("loading_partner")}
       </div>
     );
   }
@@ -35,7 +35,7 @@ export default function PartnerUpdatePage() {
     return (
       <div className="space-y-4 p-5">
         <p className="text-sm text-destructive">
-          {t("partner_form.load_partner_error")}
+          {t("load_partner_error")}
         </p>
 
         <Button
@@ -44,7 +44,7 @@ export default function PartnerUpdatePage() {
           onClick={() => router.push(PARTNERS_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("partner_form.back_to_partners")}
+          {t("back_to_partners")}
         </Button>
       </div>
     );
@@ -60,18 +60,18 @@ export default function PartnerUpdatePage() {
           size="icon"
           onClick={() => router.push(PARTNERS_URI)}
           className="shrink-0"
-          aria-label={t("partner_form.back_to_partners")}
+          aria-label={t("back_to_partners")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("partner_form.update.title")}
+            {t("update.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("partner_form.update.subtitle")}
+            {t("update.subtitle")}
           </p>
         </div>
       </div>

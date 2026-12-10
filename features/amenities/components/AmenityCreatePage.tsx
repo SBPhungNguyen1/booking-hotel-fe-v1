@@ -30,7 +30,8 @@ import { createAmenityErrorMap } from "../utils/amenity-validation";
 const AMENITIES_URI = "/admin/amenities";
 
 export default function AmenityCreatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("amenity_form");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { useAmenityCreate } = useAmenity();
@@ -85,7 +86,7 @@ export default function AmenityCreatePage() {
       onSuccess: () => {
         toast.add({
           type: "success",
-          description: t("amenity_form.create.success"),
+          description: t("create.success"),
           priority: "high",
         });
 
@@ -107,18 +108,18 @@ export default function AmenityCreatePage() {
           size="icon"
           onClick={() => router.push(AMENITIES_URI)}
           className="shrink-0"
-          aria-label={t("amenity_form.back_to_amenities")}
+          aria-label={t("back_to_amenities")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("amenity_form.create.title")}
+            {t("create.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("amenity_form.create.subtitle")}
+            {t("create.subtitle")}
           </p>
         </div>
       </div>
@@ -133,7 +134,7 @@ export default function AmenityCreatePage() {
           <div>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
               <Sparkles className="h-5 w-5" />
-              {t("amenity_form.information")}
+              {t("information")}
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -153,11 +154,11 @@ export default function AmenityCreatePage() {
 
               {/* English name */}
               <div className="space-y-1.5">
-                <Label htmlFor="name_en">{t("amenity_form.name_en")}</Label>
+                <Label htmlFor="name_en">{t("name_en")}</Label>
 
                 <Input
                   id="name_en"
-                  placeholder={t("amenity_form.placeholders.name_en")}
+                  placeholder={t("placeholders.name_en")}
                   autoComplete="off"
                   {...register("name_en", {
                     onChange: handleNameEnChange,
@@ -169,11 +170,11 @@ export default function AmenityCreatePage() {
 
               {/* Vietnamese name */}
               <div className="space-y-1.5">
-                <Label htmlFor="name_vi">{t("amenity_form.name_vi")}</Label>
+                <Label htmlFor="name_vi">{t("name_vi")}</Label>
 
                 <Input
                   id="name_vi"
-                  placeholder={t("amenity_form.placeholders.name_vi")}
+                  placeholder={t("placeholders.name_vi")}
                   autoComplete="off"
                   {...register("name_vi")}
                 />
@@ -183,11 +184,11 @@ export default function AmenityCreatePage() {
 
               {/* Slug */}
               <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="slug">{t("amenity_form.slug")}</Label>
+                <Label htmlFor="slug">{t("slug")}</Label>
 
                 <Input
                   id="slug"
-                  placeholder={t("amenity_form.placeholders.slug")}
+                  placeholder={t("placeholders.slug")}
                   autoComplete="off"
                   {...register("slug", {
                     onChange: () => {
@@ -197,7 +198,7 @@ export default function AmenityCreatePage() {
                 />
 
                 <p className="text-xs text-[#595959] dark:text-gray-400">
-                  {t("amenity_form.slug_hint")}
+                  {t("slug_hint")}
                 </p>
 
                 <ErrorInput inputError={errors.slug} />
@@ -227,7 +228,7 @@ export default function AmenityCreatePage() {
               disabled={isPending}
               onClick={() => router.push(AMENITIES_URI)}
             >
-              {t("cancel")}
+              {tc("actions.cancel")}
             </Button>
 
             <Button
@@ -236,8 +237,8 @@ export default function AmenityCreatePage() {
               className="bg-[#0071c2] text-white hover:bg-[#005999]"
             >
               {isPending
-                ? t("amenity_form.creating")
-                : t("amenity_form.create.submit")}
+                ? t("creating")
+                : t("create.submit")}
             </Button>
           </div>
         </form>

@@ -21,6 +21,7 @@ type TFunction = ReturnType<typeof useTranslations>;
 
 interface AmenityColumnsOptions {
   t: TFunction;
+  tList: TFunction;
   onView: (amenity: AmenityItem) => void;
   onEdit: (amenity: AmenityItem) => void;
   onDelete: (amenity: AmenityItem) => void;
@@ -28,6 +29,7 @@ interface AmenityColumnsOptions {
 
 export const getAmenityColumns = ({
   t,
+  tList,
   onView,
   onEdit,
   onDelete,
@@ -37,7 +39,7 @@ export const getAmenityColumns = ({
 >[] => [
   {
     id: "icon",
-    header: () => t("amenity_list.icon"),
+    header: () => tList("icon"),
     cell: ({ row }) => (
       <div
         className="flex h-9 w-9 items-center justify-center rounded-md border border-[#dbe5f1] bg-[#f2f8fd] text-[#0071c2] dark:border-white/10 dark:bg-white/5 dark:text-[#6bb9f0]"
@@ -50,7 +52,7 @@ export const getAmenityColumns = ({
 
   {
     accessorKey: "name_en",
-    header: () => t("amenity_list.name_en"),
+    header: () => tList("name_en"),
     cell: ({ row }) => (
       <span className="font-semibold text-[#1a1a1a] dark:text-gray-50">
         {row.original.name_en}
@@ -60,7 +62,7 @@ export const getAmenityColumns = ({
 
   {
     accessorKey: "name_vi",
-    header: () => t("amenity_list.name_vi"),
+    header: () => tList("name_vi"),
     cell: ({ row }) => (
       <span className="text-sm text-[#1a1a1a] dark:text-gray-100">
         {row.original.name_vi}
@@ -70,7 +72,7 @@ export const getAmenityColumns = ({
 
   {
     accessorKey: "slug",
-    header: () => t("amenity_list.slug"),
+    header: () => tList("slug"),
     cell: ({ row }) => (
       <span className="rounded-[3px] bg-[#f2f8fd] px-2 py-1 font-mono text-xs font-medium text-[#003580] dark:bg-white/5 dark:text-gray-200">
         {row.original.slug}
@@ -80,14 +82,14 @@ export const getAmenityColumns = ({
 
   {
     id: "category",
-    header: () => t("amenity_list.category"),
+    header: () => tList("category"),
     cell: ({ row }) => {
       const category = row.original.category;
 
       if (!category) {
         return (
           <span className="text-sm text-[#595959] dark:text-gray-400">
-            {t("amenity_list.no_category")}
+            {tList("no_category")}
           </span>
         );
       }
@@ -109,7 +111,7 @@ export const getAmenityColumns = ({
 
   {
     accessorKey: "created_at",
-    header: () => t("amenity_list.created_at"),
+    header: () => tList("created_at"),
     cell: ({ row }) => (
       <span className="text-sm text-[#595959] dark:text-gray-400">
         {formatDate(row.original.created_at)}
@@ -119,7 +121,7 @@ export const getAmenityColumns = ({
 
   {
     id: "actions",
-    header: () => <span className="sr-only">{t("action")}</span>,
+    header: () => <span className="sr-only">{t("fields.action")}</span>,
     cell: ({ row }) => {
       const amenity = row.original;
 
@@ -127,7 +129,7 @@ export const getAmenityColumns = ({
         <DropdownMenu>
           <DropdownMenuTrigger
             className="flex h-8 w-8 items-center justify-center rounded-md text-[#0071c2] hover:bg-[#ebf3ff] dark:hover:bg-white/10"
-            aria-label={t("action")}
+            aria-label={t("fields.action")}
           >
             <MoreHorizontal className="h-4 w-4" />
           </DropdownMenuTrigger>
@@ -135,12 +137,12 @@ export const getAmenityColumns = ({
           <DropdownMenuContent align="end" className="w-44">
             <DropdownMenuItem onClick={() => onView(amenity)}>
               <Eye className="mr-2 h-4 w-4" />
-              {t("view")}
+              {t("actions.view")}
             </DropdownMenuItem>
 
             <DropdownMenuItem onClick={() => onEdit(amenity)}>
               <Pencil className="mr-2 h-4 w-4" />
-              {t("edit")}
+              {t("actions.edit")}
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
@@ -150,7 +152,7 @@ export const getAmenityColumns = ({
               className="text-[#d4111e] focus:text-[#d4111e]"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {t("delete")}
+              {t("actions.delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

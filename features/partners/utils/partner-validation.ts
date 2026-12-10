@@ -18,19 +18,19 @@ export const createPartnerErrorMap =
 
     switch (field) {
       case "business_name":
-        return t("partner_form.validation.business_name_required");
+        return t("validation.business_name_required");
 
       case "business_phone":
-        return t("partner_form.validation.business_phone_invalid");
+        return t("validation.business_phone_invalid");
 
       case "business_email":
-        return t("partner_form.validation.business_email_invalid");
+        return t("validation.business_email_invalid");
 
       case "tax_code":
-        return t("partner_form.validation.tax_code_required");
+        return t("validation.tax_code_required");
 
       case "user_id":
-        return t("partner_form.validation.user_required");
+        return t("validation.user_required");
 
       default:
         return undefined;

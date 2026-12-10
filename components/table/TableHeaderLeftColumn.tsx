@@ -6,6 +6,6 @@ export type TableHeaderColumnProps = {
 };
 
 export default function TableHeaderLeftColumn(props: TableHeaderColumnProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("common.fields");
   return <div>{t(props.text)}</div>;
 }

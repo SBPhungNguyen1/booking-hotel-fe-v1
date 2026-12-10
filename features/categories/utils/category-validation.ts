@@ -18,19 +18,19 @@ export const createCategoryErrorMap =
 
     switch (field) {
       case "name_en":
-        return t("category_form.validation.name_en_required");
+        return t("validation.name_en_required");
 
       case "name_vi":
-        return t("category_form.validation.name_vi_required");
+        return t("validation.name_vi_required");
 
       case "slug":
-        return t("category_form.validation.slug_required");
+        return t("validation.slug_required");
 
       case "icon":
-        return t("category_form.validation.icon_required");
+        return t("validation.icon_required");
 
       case "display_order":
-        return t("category_form.validation.display_order_min");
+        return t("validation.display_order_min");
 
       default:
         return undefined;

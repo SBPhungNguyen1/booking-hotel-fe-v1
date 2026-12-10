@@ -12,7 +12,7 @@ import UserUpdateForm from "../components/UserUpdateForm";
 const USERS_URI = "/admin/users";
 
 export default function UserUpdatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("user_form");
 
   const router = useRouter();
   const params = useParams<{ id: string }>();
@@ -25,7 +25,7 @@ export default function UserUpdatePage() {
   if (isLoading) {
     return (
       <div className="p-5 text-sm text-gray-500">
-        {t("user_form.loading_user")}
+        {t("loading_user")}
       </div>
     );
   }
@@ -33,7 +33,7 @@ export default function UserUpdatePage() {
   if (isError || !userResponse) {
     return (
       <div className="space-y-4 p-5">
-        <p className="text-sm text-red-500">{t("user_form.load_user_error")}</p>
+        <p className="text-sm text-red-500">{t("load_user_error")}</p>
 
         <Button
           type="button"
@@ -41,7 +41,7 @@ export default function UserUpdatePage() {
           onClick={() => router.push(USERS_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("user_form.back_to_users")}
+          {t("back_to_users")}
         </Button>
       </div>
     );
@@ -63,11 +63,11 @@ export default function UserUpdatePage() {
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("user_form.update.title")}
+            {t("update.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("user_form.update.subtitle")}
+            {t("update.subtitle")}
           </p>
         </div>
       </div>

@@ -41,7 +41,8 @@ const ROLE_OPTIONS = [
 ];
 
 export default function UserPage() {
-  const t = useTranslations("index");
+  const t = useTranslations("common");
+  const tList = useTranslations("user_list");
   const router = useRouter();
 
   const { useUserList, useUserDelete } = useUser();
@@ -181,7 +182,7 @@ export default function UserPage() {
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-          {t("users")}
+          {tList("title")}
         </h1>
       </div>
 
@@ -280,7 +281,7 @@ export default function UserPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("full_name")}
+              placeholder={t("fields.full_name")}
               className="pl-9"
             />
           </div>
@@ -300,7 +301,7 @@ export default function UserPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("email")}
+              placeholder={t("fields.email")}
               className="pl-9"
             />
           </div>
@@ -320,7 +321,7 @@ export default function UserPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("phone")}
+              placeholder={t("fields.phone")}
               className="pl-9"
             />
           </div>

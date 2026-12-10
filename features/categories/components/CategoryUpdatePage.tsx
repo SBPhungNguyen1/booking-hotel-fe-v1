@@ -13,7 +13,7 @@ import CategoryUpdateForm from "./CategoryUpdateForm";
 const CATEGORIES_URI = "/admin/categories";
 
 export default function CategoryUpdatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("category_form");
 
   const router = useRouter();
   const params = useParams<{ id: string }>();
@@ -37,7 +37,7 @@ export default function CategoryUpdatePage() {
     return (
       <div className="space-y-4 p-5">
         <p className="text-sm text-destructive">
-          {t("category_form.load_category_error")}
+          {t("load_category_error")}
         </p>
 
         <Button
@@ -46,7 +46,7 @@ export default function CategoryUpdatePage() {
           onClick={() => router.push(CATEGORIES_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("category_form.back_to_categories")}
+          {t("back_to_categories")}
         </Button>
       </div>
     );
@@ -62,18 +62,18 @@ export default function CategoryUpdatePage() {
           size="icon"
           onClick={() => router.push(CATEGORIES_URI)}
           className="shrink-0"
-          aria-label={t("category_form.back_to_categories")}
+          aria-label={t("back_to_categories")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("category_form.update.title")}
+            {t("update.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("category_form.update.subtitle")}
+            {t("update.subtitle")}
           </p>
         </div>
       </div>

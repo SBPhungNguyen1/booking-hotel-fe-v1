@@ -99,7 +99,7 @@
 //     .getSelectedRowModel()
 //     .rows.map((row) => row.original.id);
 
-//   const t = useTranslations("index");
+//   const t = useTranslations("common.table");
 
 //   return (
 //     <div className="relative mx-4 w-full pr-8">
@@ -281,7 +281,7 @@ export function DataTable<TData extends { id: string | number }>({
     .getSelectedRowModel()
     .rows.map((row) => row.original.id);
 
-  const t = useTranslations("index");
+  const t = useTranslations("common.table");
 
   return (
     <div className="w-full min-w-0 space-y-3">

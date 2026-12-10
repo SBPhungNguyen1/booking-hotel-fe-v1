@@ -23,7 +23,8 @@ import { createPartnerErrorMap } from "../utils/partner-validation";
 const PARTNERS_URI = "/admin/partners";
 
 export default function PartnerCreatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_form");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { usePartnerAdminCreate } = usePartner();
@@ -58,7 +59,7 @@ export default function PartnerCreatePage() {
       onSuccess: () => {
         toast.add({
           type: "success",
-          description: t("partner_form.create.success"),
+          description: t("create.success"),
           priority: "high",
         });
 
@@ -77,18 +78,18 @@ export default function PartnerCreatePage() {
           size="icon"
           onClick={() => router.push(PARTNERS_URI)}
           className="shrink-0"
-          aria-label={t("partner_form.back_to_partners")}
+          aria-label={t("back_to_partners")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("partner_form.create.title")}
+            {t("create.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("partner_form.create.subtitle")}
+            {t("create.subtitle")}
           </p>
         </div>
       </div>
@@ -104,7 +105,7 @@ export default function PartnerCreatePage() {
           <div>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
               <UserRound className="h-5 w-5" />
-              {t("partner_form.owner_information")}
+              {t("owner_information")}
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -127,19 +128,19 @@ export default function PartnerCreatePage() {
           <div className="border-t border-[#e7e7e7] pt-5 dark:border-white/10">
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
               <Building2 className="h-5 w-5" />
-              {t("partner_form.business_information")}
+              {t("business_information")}
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Business name */}
               <div className="space-y-1.5">
                 <Label htmlFor="business_name">
-                  {t("partner_form.business_name")}
+                  {t("business_name")}
                 </Label>
 
                 <Input
                   id="business_name"
-                  placeholder={t("partner_form.placeholders.business_name")}
+                  placeholder={t("placeholders.business_name")}
                   autoComplete="organization"
                   {...register("business_name")}
                 />
@@ -150,14 +151,14 @@ export default function PartnerCreatePage() {
               {/* Business phone */}
               <div className="space-y-1.5">
                 <Label htmlFor="business_phone">
-                  {t("partner_form.business_phone")}
+                  {t("business_phone")}
                 </Label>
 
                 <Input
                   id="business_phone"
                   type="tel"
                   maxLength={10}
-                  placeholder={t("partner_form.placeholders.business_phone")}
+                  placeholder={t("placeholders.business_phone")}
                   autoComplete="tel"
                   {...register("business_phone")}
                 />
@@ -168,13 +169,13 @@ export default function PartnerCreatePage() {
               {/* Business email */}
               <div className="space-y-1.5">
                 <Label htmlFor="business_email">
-                  {t("partner_form.business_email")}
+                  {t("business_email")}
                 </Label>
 
                 <Input
                   id="business_email"
                   type="email"
-                  placeholder={t("partner_form.placeholders.business_email")}
+                  placeholder={t("placeholders.business_email")}
                   autoComplete="email"
                   {...register("business_email")}
                 />
@@ -185,12 +186,12 @@ export default function PartnerCreatePage() {
               {/* Tax code */}
               <div className="space-y-1.5">
                 <Label htmlFor="tax_code">
-                  {t("partner_form.tax_code")}
+                  {t("tax_code")}
                 </Label>
 
                 <Input
                   id="tax_code"
-                  placeholder={t("partner_form.placeholders.tax_code")}
+                  placeholder={t("placeholders.tax_code")}
                   {...register("tax_code")}
                 />
 
@@ -207,7 +208,7 @@ export default function PartnerCreatePage() {
               disabled={isPending}
               onClick={() => router.push(PARTNERS_URI)}
             >
-              {t("cancel")}
+              {tc("actions.cancel")}
             </Button>
 
             <Button
@@ -216,8 +217,8 @@ export default function PartnerCreatePage() {
               className="bg-[#0071c2] text-white hover:bg-[#005999]"
             >
               {isPending
-                ? t("partner_form.creating")
-                : t("partner_form.create.submit")}
+                ? t("creating")
+                : t("create.submit")}
             </Button>
           </div>
         </form>

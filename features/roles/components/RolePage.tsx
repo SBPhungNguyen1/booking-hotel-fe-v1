@@ -16,7 +16,8 @@ import { getRoleColumns } from "./columns";
 const ROLES_URI = "/admin/roles";
 
 export default function RolePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("common");
+  const tList = useTranslations("role_list");
 
   const [selectedRole, setSelectedRole] = useState<RoleItem | null>(null);
   const [isUpdateOpen, setIsUpdateOpen] = useState(false);
@@ -94,7 +95,7 @@ export default function RolePage() {
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-          {t("roles")}
+          {tList("title")}
         </h1>
       </div>
 
@@ -116,7 +117,7 @@ export default function RolePage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("role")}
+              placeholder={t("fields.role")}
               className="h-11 pl-9"
             />
           </div>
@@ -136,7 +137,7 @@ export default function RolePage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("description")}
+              placeholder={t("fields.description")}
               className="h-11 pl-9"
             />
           </div>

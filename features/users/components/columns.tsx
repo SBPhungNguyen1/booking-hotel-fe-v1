@@ -57,7 +57,7 @@ export const getUserColumns = ({
         onCheckedChange={(value) => {
           table.toggleAllPageRowsSelected(!!value);
         }}
-        aria-label="Select all"
+        aria-label={t("table.select_all")}
       />
     ),
     cell: ({ row }) => (
@@ -66,14 +66,14 @@ export const getUserColumns = ({
         onCheckedChange={(value) => {
           row.toggleSelected(!!value);
         }}
-        aria-label="Select row"
+        aria-label={t("table.select_row")}
       />
     ),
   },
 
   {
     id: "user",
-    header: () => t("user"),
+    header: () => t("fields.user"),
     cell: ({ row }) => {
       const user = row.original;
       return (
@@ -91,7 +91,7 @@ export const getUserColumns = ({
               {user.is_email_verified && (
                 <BadgeCheck
                   className="h-4 w-4 text-[#0071c2]"
-                  aria-label={t("verified")}
+                  aria-label={t("status.verified")}
                 />
               )}
             </div>
@@ -106,14 +106,14 @@ export const getUserColumns = ({
 
   {
     accessorKey: "phone",
-    header: () => t("phone"),
+    header: () => t("fields.phone"),
     cell: ({ row }) =>
       row.original.phone ?? <span className="text-[#868686]">—</span>,
   },
 
   {
     id: "roles",
-    header: () => t("role"),
+    header: () => t("fields.role"),
     cell: ({ row }) => {
       const roles = row.original.roles;
       if (!roles?.length) return <span className="text-[#868686]">—</span>;
@@ -136,35 +136,35 @@ export const getUserColumns = ({
 
   {
     accessorKey: "is_active",
-    header: () => t("status"),
+    header: () => t("fields.status"),
     cell: ({ row }) =>
       row.original.is_active ? (
         <Badge className="rounded-[3px] bg-[#e6f4e7] px-2 py-0.5 text-xs font-semibold text-[#008009] hover:bg-[#e6f4e7]">
-          {t("active")}
+          {t("status.active")}
         </Badge>
       ) : (
         <Badge className="rounded-[3px] bg-[#fde8ea] px-2 py-0.5 text-xs font-semibold text-[#d4111e] hover:bg-[#fde8ea]">
-          {t("inactive")}
+          {t("status.inactive")}
         </Badge>
       ),
   },
 
   {
     accessorKey: "created_at",
-    header: () => t("created_at"),
+    header: () => t("fields.created_at"),
     cell: ({ row }) => formatDate(row.original.created_at),
   },
 
   {
     id: "actions",
-    header: () => <span className="sr-only">{t("action")}</span>,
+    header: () => <span className="sr-only">{t("fields.action")}</span>,
     cell: ({ row }) => {
       const user = row.original;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger
             className="flex h-8 w-8 items-center justify-center rounded-md text-[#0071c2] hover:bg-[#ebf3ff]"
-            aria-label={t("action")}
+            aria-label={t("fields.action")}
           >
             <MoreHorizontal className="h-4 w-4" />
           </DropdownMenuTrigger>
@@ -172,7 +172,7 @@ export const getUserColumns = ({
           <DropdownMenuContent align="end" className="w-40">
             <DropdownMenuItem onClick={() => onEdit(user)}>
               <Pencil className="mr-2 h-4 w-4" />
-              {t("edit")}
+              {t("actions.edit")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -180,7 +180,7 @@ export const getUserColumns = ({
               className="text-[#d4111e] focus:text-[#d4111e]"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {t("delete")}
+              {t("actions.delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

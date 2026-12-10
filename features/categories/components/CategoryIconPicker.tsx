@@ -31,7 +31,7 @@ export default function CategoryIconPicker({
   onChange,
   error,
 }: CategoryIconPickerProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("category_form");
 
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -61,7 +61,7 @@ export default function CategoryIconPicker({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor="category-icon">{t("category_form.icon")}</Label>
+      <Label htmlFor="category-icon">{t("icon")}</Label>
 
       <Button
         id="category-icon"
@@ -85,7 +85,7 @@ export default function CategoryIconPicker({
                 : "truncate text-[#595959] dark:text-gray-400"
             }
           >
-            {value || t("category_form.icon_picker.trigger_placeholder")}
+            {value || t("icon_picker.trigger_placeholder")}
           </span>
         </span>
 
@@ -93,7 +93,7 @@ export default function CategoryIconPicker({
       </Button>
 
       <p className="text-xs text-[#595959] dark:text-gray-400">
-        {t("category_form.icon_hint")}
+        {t("icon_hint")}
       </p>
 
       <ErrorInput inputError={error} />
@@ -102,11 +102,11 @@ export default function CategoryIconPicker({
         <DialogContent className="w-[calc(100%-2rem)] max-w-xl rounded-md">
           <DialogHeader>
             <DialogTitle className="text-[#003580] dark:text-white">
-              {t("category_form.icon_picker.title")}
+              {t("icon_picker.title")}
             </DialogTitle>
 
             <DialogDescription>
-              {t("category_form.icon_picker.description")}
+              {t("icon_picker.description")}
             </DialogDescription>
           </DialogHeader>
 
@@ -117,7 +117,7 @@ export default function CategoryIconPicker({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("category_form.icon_picker.search_placeholder")}
+              placeholder={t("icon_picker.search_placeholder")}
               className="pl-9"
               autoFocus
             />
@@ -126,7 +126,7 @@ export default function CategoryIconPicker({
           {/* Icon grid */}
           {filteredOptions.length === 0 ? (
             <p className="py-8 text-center text-sm text-[#595959] dark:text-gray-400">
-              {t("category_form.icon_picker.empty")}
+              {t("icon_picker.empty")}
             </p>
           ) : (
             <div className="grid max-h-[320px] grid-cols-4 gap-2 overflow-y-auto p-1 sm:grid-cols-6 md:grid-cols-8">

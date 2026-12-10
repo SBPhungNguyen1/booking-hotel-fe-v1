@@ -51,7 +51,8 @@ function DetailField({ icon, label, value }: DetailFieldProps) {
 }
 
 export default function PartnerDetailPage() {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_detail");
+  const tc = useTranslations("common");
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const partnerId = params.id;
@@ -79,7 +80,7 @@ export default function PartnerDetailPage() {
     return (
       <div className="space-y-4 p-5">
         <p className="text-sm font-medium text-destructive">
-          {t("partner_detail.load_error")}
+          {t("load_error")}
         </p>
 
         <Button
@@ -88,7 +89,7 @@ export default function PartnerDetailPage() {
           onClick={() => router.push(PARTNERS_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("partner_detail.back_to_partners")}
+          {t("back_to_partners")}
         </Button>
       </div>
     );
@@ -98,7 +99,7 @@ export default function PartnerDetailPage() {
     return (
       <div className="space-y-4 p-5">
         <p className="text-sm font-medium text-destructive">
-          {t("partner_detail.not_found")}
+          {t("not_found")}
         </p>
 
         <Button
@@ -107,7 +108,7 @@ export default function PartnerDetailPage() {
           onClick={() => router.push(PARTNERS_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("partner_detail.back_to_partners")}
+          {t("back_to_partners")}
         </Button>
       </div>
     );
@@ -126,7 +127,7 @@ export default function PartnerDetailPage() {
             size="icon"
             onClick={() => router.push(PARTNERS_URI)}
             className="shrink-0"
-            aria-label={t("partner_detail.back_to_partners")}
+            aria-label={t("back_to_partners")}
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
@@ -146,7 +147,7 @@ export default function PartnerDetailPage() {
             </div>
 
             <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-              {t("partner_detail.subtitle")}
+              {t("subtitle")}
             </p>
           </div>
         </div>
@@ -157,7 +158,7 @@ export default function PartnerDetailPage() {
           className="w-fit bg-[#0071c2] text-white hover:bg-[#005999]"
         >
           <Pencil className="mr-2 h-4 w-4" />
-          {t("partner_detail.edit")}
+          {t("edit")}
         </Button>
       </div>
 
@@ -166,19 +167,19 @@ export default function PartnerDetailPage() {
         <section className="rounded-md border border-[#e7e7e7] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#1c1f26] sm:p-6">
           <h2 className="mb-5 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <Building2 className="h-5 w-5" />
-            {t("partner_detail.business_information")}
+            {t("business_information")}
           </h2>
 
           <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
             <DetailField
               icon={<Building2 className="h-4 w-4" />}
-              label={t("partner_detail.business_name")}
+              label={t("business_name")}
               value={partner.business_name}
             />
 
             <DetailField
               icon={<ReceiptText className="h-4 w-4" />}
-              label={t("partner_detail.tax_code")}
+              label={t("tax_code")}
               value={
                 <span className="font-mono text-sm">{partner.tax_code}</span>
               }
@@ -186,7 +187,7 @@ export default function PartnerDetailPage() {
 
             <DetailField
               icon={<Mail className="h-4 w-4" />}
-              label={t("partner_detail.business_email")}
+              label={t("business_email")}
               value={
                 <a
                   href={`mailto:${partner.business_email}`}
@@ -199,7 +200,7 @@ export default function PartnerDetailPage() {
 
             <DetailField
               icon={<Phone className="h-4 w-4" />}
-              label={t("partner_detail.business_phone")}
+              label={t("business_phone")}
               value={
                 <a
                   href={`tel:${partner.business_phone}`}
@@ -212,13 +213,13 @@ export default function PartnerDetailPage() {
 
             <DetailField
               icon={<CalendarDays className="h-4 w-4" />}
-              label={t("partner_detail.created_at")}
+              label={t("created_at")}
               value={formatDateTime(partner.created_at)}
             />
 
             <DetailField
               icon={<CalendarDays className="h-4 w-4" />}
-              label={t("partner_detail.updated_at")}
+              label={t("updated_at")}
               value={formatDateTime(partner.updated_at)}
             />
           </dl>
@@ -228,7 +229,7 @@ export default function PartnerDetailPage() {
         <section className="rounded-md border border-[#e7e7e7] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#1c1f26] sm:p-6">
           <h2 className="mb-5 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <UserRound className="h-5 w-5" />
-            {t("partner_detail.owner_information")}
+            {t("owner_information")}
           </h2>
 
           <div className="flex items-center gap-4">
@@ -248,7 +249,7 @@ export default function PartnerDetailPage() {
                 {owner.is_email_verified && (
                   <BadgeCheck
                     className="h-4 w-4 shrink-0 text-[#0071c2]"
-                    aria-label={t("verified")}
+                    aria-label={tc("status.verified")}
                   />
                 )}
               </div>
@@ -262,11 +263,11 @@ export default function PartnerDetailPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             {owner.is_active ? (
               <Badge className="rounded-[3px] bg-[#e6f4e7] px-2 py-0.5 text-xs font-semibold text-[#008009] hover:bg-[#e6f4e7]">
-                {t("active")}
+                {tc("status.active")}
               </Badge>
             ) : (
               <Badge className="rounded-[3px] bg-[#fde8ea] px-2 py-0.5 text-xs font-semibold text-[#d4111e] hover:bg-[#fde8ea]">
-                {t("inactive")}
+                {tc("status.inactive")}
               </Badge>
             )}
 
@@ -275,14 +276,14 @@ export default function PartnerDetailPage() {
                 variant="secondary"
                 className="rounded-[3px] bg-[#ebf3ff] px-2 py-0.5 text-xs font-semibold text-[#0071c2] hover:bg-[#ebf3ff] dark:bg-[#0071c2]/20 dark:text-[#6bb9f0]"
               >
-                {t("verified")}
+                {tc("status.verified")}
               </Badge>
             ) : (
               <Badge
                 variant="secondary"
                 className="rounded-[3px] bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600 hover:bg-gray-100 dark:bg-white/10 dark:text-gray-300"
               >
-                {t("unverified")}
+                {tc("status.unverified")}
               </Badge>
             )}
           </div>
@@ -290,7 +291,7 @@ export default function PartnerDetailPage() {
           <dl className="mt-5 space-y-5">
             <DetailField
               icon={<Mail className="h-4 w-4" />}
-              label={t("partner_detail.email")}
+              label={t("email")}
               value={
                 <a
                   href={`mailto:${owner.email}`}
@@ -303,20 +304,20 @@ export default function PartnerDetailPage() {
 
             <DetailField
               icon={<Phone className="h-4 w-4" />}
-              label={t("partner_detail.phone")}
+              label={t("phone")}
               value={owner.phone || "—"}
             />
 
             <DetailField
               icon={<UserRound className="h-4 w-4" />}
-              label={t("partner_detail.account_status")}
-              value={owner.is_active ? t("active") : t("inactive")}
+              label={t("account_status")}
+              value={owner.is_active ? tc("status.active") : tc("status.inactive")}
             />
 
             <DetailField
               icon={<BadgeCheck className="h-4 w-4" />}
-              label={t("partner_detail.email_verification")}
-              value={owner.is_email_verified ? t("verified") : t("unverified")}
+              label={t("email_verification")}
+              value={owner.is_email_verified ? tc("status.verified") : tc("status.unverified")}
             />
           </dl>
         </section>

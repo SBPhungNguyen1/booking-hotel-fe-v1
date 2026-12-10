@@ -13,7 +13,7 @@ import AmenityUpdateForm from "./AmenityUpdateForm";
 const AMENITIES_URI = "/admin/amenities";
 
 export default function AmenityUpdatePage() {
-  const t = useTranslations("index");
+  const t = useTranslations("amenity_form");
 
   const router = useRouter();
   const params = useParams<{ id: string }>();
@@ -37,7 +37,7 @@ export default function AmenityUpdatePage() {
     return (
       <div className="space-y-4 p-5">
         <p className="text-sm text-destructive">
-          {t("amenity_form.load_amenity_error")}
+          {t("load_amenity_error")}
         </p>
 
         <Button
@@ -46,7 +46,7 @@ export default function AmenityUpdatePage() {
           onClick={() => router.push(AMENITIES_URI)}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          {t("amenity_form.back_to_amenities")}
+          {t("back_to_amenities")}
         </Button>
       </div>
     );
@@ -62,18 +62,18 @@ export default function AmenityUpdatePage() {
           size="icon"
           onClick={() => router.push(AMENITIES_URI)}
           className="shrink-0"
-          aria-label={t("amenity_form.back_to_amenities")}
+          aria-label={t("back_to_amenities")}
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
         <div>
           <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-            {t("amenity_form.update.title")}
+            {t("update.title")}
           </h1>
 
           <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-            {t("amenity_form.update.subtitle")}
+            {t("update.subtitle")}
           </p>
         </div>
       </div>

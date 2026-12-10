@@ -17,7 +17,8 @@ import { getPartnerColumns } from "./columns";
 const PARTNERS_URI = "/admin/partners";
 
 export default function PartnerPage() {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_list");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { usePartnerList, usePartnerDelete } = usePartner();
@@ -60,13 +61,14 @@ export default function PartnerPage() {
   const columns = useMemo(
     () =>
       getPartnerColumns({
-        t,
+        t: tc,
+        tList: t,
         onView: (partner) => router.push(`${PARTNERS_URI}/${partner.id}`),
         onEdit: (partner) =>
           router.push(`${PARTNERS_URI}/${partner.id}/edit`),
         onDelete: setDeleteTarget,
       }),
-    [t, router]
+    [t, tc, router]
   );
 
   // Search
@@ -149,11 +151,11 @@ export default function PartnerPage() {
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-          {t("partner_list.title")}
+          {t("title")}
         </h1>
 
         <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-          {t("partner_list.description")}
+          {t("description")}
         </p>
       </div>
 
@@ -175,7 +177,7 @@ export default function PartnerPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("partner_list.business_name")}
+              placeholder={t("business_name")}
               className="pl-9"
             />
           </div>
@@ -195,7 +197,7 @@ export default function PartnerPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("partner_list.business_email")}
+              placeholder={t("business_email")}
               className="pl-9"
             />
           </div>
@@ -215,7 +217,7 @@ export default function PartnerPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("partner_list.business_phone")}
+              placeholder={t("business_phone")}
               className="pl-9"
             />
           </div>
@@ -235,7 +237,7 @@ export default function PartnerPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("partner_list.tax_code")}
+              placeholder={t("tax_code")}
               className="pl-9"
             />
           </div>
@@ -248,7 +250,7 @@ export default function PartnerPage() {
             className="h-11 rounded-[3px] bg-[#0071c2] px-5 text-white hover:bg-[#005999]"
           >
             <Search className="mr-2 h-4 w-4" />
-            {t("filters.search")}
+            {tc("filters.search")}
           </Button>
 
           <Button
@@ -259,7 +261,7 @@ export default function PartnerPage() {
             className="h-11 rounded-[3px] border-[#0071c2] px-4 text-[#0071c2] hover:bg-[#ebf3ff] disabled:opacity-40"
           >
             <X className="mr-2 h-4 w-4" />
-            {t("filters.clear")}
+            {tc("filters.clear")}
           </Button>
         </div>
       </div>
@@ -269,7 +271,7 @@ export default function PartnerPage() {
         <div className="flex flex-col gap-3 rounded-md border border-[#f3c2c6] bg-[#fff5f6] p-4 text-sm text-[#a80d18] dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{t("partner_list.load_error")}</span>
+            <span>{t("load_error")}</span>
           </div>
 
           <Button
@@ -280,7 +282,7 @@ export default function PartnerPage() {
             className="w-fit border-[#d4111e] text-[#d4111e] hover:bg-[#fde8ea] hover:text-[#d4111e]"
           >
             <RefreshCw className="mr-2 h-4 w-4" />
-            {t("partner_list.retry")}
+            {tc("actions.retry")}
           </Button>
         </div>
       )}
@@ -311,8 +313,8 @@ export default function PartnerPage() {
         }}
         onConfirm={confirmDelete}
         isLoading={isDeleting}
-        title={t("partner_list.delete_title")}
-        description={t("partner_list.delete_description")}
+        title={t("delete_title")}
+        description={t("delete_description")}
       />
     </div>
   );

@@ -28,7 +28,8 @@ interface PartnerUpdateFormProps {
 }
 
 export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_form");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { usePartnerUpdate } = usePartner();
@@ -68,7 +69,7 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
         onSuccess: () => {
           toast.add({
             type: "success",
-            description: t("partner_form.update.success"),
+            description: t("update.success"),
             priority: "high",
           });
 
@@ -85,7 +86,7 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
         <div>
           <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <UserRound className="h-5 w-5" />
-            {t("partner_form.owner_information")}
+            {t("owner_information")}
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -109,19 +110,19 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
         <div className="border-t border-[#e7e7e7] pt-5 dark:border-white/10">
           <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <Building2 className="h-5 w-5" />
-            {t("partner_form.business_information")}
+            {t("business_information")}
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Business name */}
             <div className="space-y-1.5">
               <Label htmlFor="business_name">
-                {t("partner_form.business_name")}
+                {t("business_name")}
               </Label>
 
               <Input
                 id="business_name"
-                placeholder={t("partner_form.placeholders.business_name")}
+                placeholder={t("placeholders.business_name")}
                 autoComplete="organization"
                 {...register("business_name")}
               />
@@ -132,14 +133,14 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
             {/* Business phone */}
             <div className="space-y-1.5">
               <Label htmlFor="business_phone">
-                {t("partner_form.business_phone")}
+                {t("business_phone")}
               </Label>
 
               <Input
                 id="business_phone"
                 type="tel"
                 maxLength={10}
-                placeholder={t("partner_form.placeholders.business_phone")}
+                placeholder={t("placeholders.business_phone")}
                 autoComplete="tel"
                 {...register("business_phone")}
               />
@@ -150,13 +151,13 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
             {/* Business email */}
             <div className="space-y-1.5">
               <Label htmlFor="business_email">
-                {t("partner_form.business_email")}
+                {t("business_email")}
               </Label>
 
               <Input
                 id="business_email"
                 type="email"
-                placeholder={t("partner_form.placeholders.business_email")}
+                placeholder={t("placeholders.business_email")}
                 autoComplete="email"
                 {...register("business_email")}
               />
@@ -166,11 +167,11 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
 
             {/* Tax code */}
             <div className="space-y-1.5">
-              <Label htmlFor="tax_code">{t("partner_form.tax_code")}</Label>
+              <Label htmlFor="tax_code">{t("tax_code")}</Label>
 
               <Input
                 id="tax_code"
-                placeholder={t("partner_form.placeholders.tax_code")}
+                placeholder={t("placeholders.tax_code")}
                 {...register("tax_code")}
               />
 
@@ -187,7 +188,7 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
             disabled={isUpdating}
             onClick={() => router.push(`${PARTNERS_URI}/${partner.id}`)}
           >
-            {t("cancel")}
+            {tc("actions.cancel")}
           </Button>
 
           <Button
@@ -196,8 +197,8 @@ export default function PartnerUpdateForm({ partner }: PartnerUpdateFormProps) {
             className="bg-[#0071c2] text-white hover:bg-[#005999]"
           >
             {isUpdating
-              ? t("partner_form.updating")
-              : t("partner_form.update.submit")}
+              ? t("updating")
+              : t("update.submit")}
           </Button>
         </div>
       </form>
