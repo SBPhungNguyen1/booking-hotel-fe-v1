@@ -18,14 +18,14 @@ import type {
   HotelPartnerUpdateResponse,
 } from "../types/hotel.type";
 
-// Partner-facing hotel endpoints. The backend resolves the partner from the
-// authenticated token, so no partner id is ever sent from the client.
 const MY_HOTELS_URI = "/api/hotels/my";
 const HOTELS_URI = "/api/hotels";
 
 const hotelApi = {
   // GET /api/hotels/my
-  getAll: async (params: HotelPartnerQuery): Promise<HotelPartnerListResponse> => {
+  getAll: async (
+    params: HotelPartnerQuery
+  ): Promise<HotelPartnerListResponse> => {
     const response = await axiosClient.get<HotelPartnerListResponse>(
       MY_HOTELS_URI,
       {
@@ -39,7 +39,12 @@ const hotelApi = {
   // GET /api/hotels/my/:id
   getById: async (id: string): Promise<HotelPartnerDetailResponse> => {
     const response = await axiosClient.get<HotelPartnerDetailResponse>(
-      `${MY_HOTELS_URI}/${id}`
+      `${MY_HOTELS_URI}/${id}`,
+      {
+        params: {
+          include: "images",
+        },
+      }
     );
 
     return response.data;
@@ -128,9 +133,10 @@ const hotelApi = {
     id: string,
     amenityId: string
   ): Promise<HotelPartnerDeleteAmenityResponse> => {
-    const response = await axiosClient.delete<HotelPartnerDeleteAmenityResponse>(
-      `${HOTELS_URI}/${id}/amenities/${amenityId}`
-    );
+    const response =
+      await axiosClient.delete<HotelPartnerDeleteAmenityResponse>(
+        `${HOTELS_URI}/${id}/amenities/${amenityId}`
+      );
 
     return response.data;
   },

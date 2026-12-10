@@ -9,6 +9,7 @@ import {
   CalendarCheck,
   CalendarX,
   Clock,
+  Images,
   MapPin,
   Pencil,
   Send,
@@ -230,6 +231,16 @@ export default function HotelPartnerDetailPage() {
           >
             <Sparkles className="mr-2 h-4 w-4" />
             {t("manage_amenities")}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => router.push(`${MY_HOTELS_URI}/${hotel.id}/images`)}
+            className="border-[#0071c2] text-[#0071c2] hover:bg-[#ebf3ff]"
+          >
+            <Images className="mr-2 h-4 w-4" />
+            {t("manage_images")}
           </Button>
 
           {canSubmitHotel(hotel.status) && (

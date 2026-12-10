@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import queryClient from "@/api/query-client";
 import RequestLocaleProvider from "@/components/providers/request-locale-provider";
+import { NavigationProvider } from "@/components/providers/navigation-provider";
 import { Toaster } from "@/components/ui/toast";
 
 const geistSans = Geist({
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
+          <NavigationProvider />
           <Suspense fallback={null}>
             <RequestLocaleProvider>
               <QueryClientProvider client={queryClient}>

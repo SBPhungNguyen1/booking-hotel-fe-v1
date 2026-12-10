@@ -55,6 +55,7 @@ import { useRouter } from "next/navigation";
 import { Loader2, ShieldCheck, CircleAlert, ArrowLeft } from "lucide-react";
 
 import { AuthService } from "@/api/auth-service";
+import { SessionService } from "@/api/session-service";
 
 const ROLE_REDIRECTS: { role: string; path: string }[] = [
   { role: "ADMIN", path: "/admin/dashboard" },
@@ -72,7 +73,7 @@ export default function GoogleCallbackPage() {
   const router = useRouter();
   const handled = useRef(false);
 
-  const [error, setError] = useState(false);
+  const [error] = useState(false);
 
   useEffect(() => {
     if (handled.current) return;
@@ -94,6 +95,7 @@ export default function GoogleCallbackPage() {
 
       try {
         AuthService.saveTokens(accessToken, refreshToken);
+        await SessionService.establish(accessToken);
         router.replace(getRedirectPath(roles));
       } catch (error) {
         console.error("Failed to save OAuth tokens:", error);

@@ -1,14 +1,19 @@
+import type { AxiosResponse } from "axios";
+
 import axiosClient from "@/api/axios-client";
 
-import type { UploadImageRequest } from "../types/media.type";
+import type { UploadImageRequest, UploadImageResponse } from "../types/media.type";
 
 export const MediaApi = {
-  uploadImage: async ({ file, purpose }: UploadImageRequest) => {
+  uploadImage: async ({
+    file,
+    purpose,
+  }: UploadImageRequest): Promise<AxiosResponse<UploadImageResponse>> => {
     const formData = new FormData();
 
     formData.append("purpose", purpose);
     formData.append("file", file);
 
-    return axiosClient.post("/api/media/images", formData);
+    return axiosClient.post<UploadImageResponse>("/api/media/images", formData);
   },
 };
