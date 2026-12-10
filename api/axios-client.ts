@@ -18,16 +18,72 @@ const axiosRefreshClient = axios.create({
   timeout: 30000,
 });
 
-let isRefreshing = false;
-let refreshSubscribers: ((token: string) => void)[] = [];
+// The backend is mounted under the global `/api` prefix and its refresh DTO
+// expects `refresh_token` (snake_case). Getting either wrong makes every
+// refresh attempt fail, which used to clear the session on the next 401.
+const REFRESH_TOKEN_URI = "/api/auth/refresh";
 
-const subscribeTokenRefresh = (callback: (token: string) => void) => {
-  refreshSubscribers.push(callback);
+// Only one refresh request may be in flight at a time. Every concurrent 401
+// awaits the same promise instead of racing to rotate the refresh token.
+let refreshPromise: Promise<string> | null = null;
+
+const redirectTo = (path: string) => {
+  if (typeof window === "undefined") return;
+  if (window.location.pathname === path) return;
+
+  window.location.href = path;
 };
 
-const onRefreshed = (token: string) => {
-  refreshSubscribers.forEach((callback) => callback(token));
-  refreshSubscribers = [];
+const handleSessionExpired = () => {
+  AuthService.clearTokens();
+  redirectTo("/login");
+};
+
+const getRequestAccessToken = (
+  config: CustomAxiosRequestConfig
+): string | undefined => {
+  const header = config.headers?.Authorization ?? config.headers?.authorization;
+
+  if (typeof header !== "string") return undefined;
+
+  return header.replace(/^Bearer\s+/i, "");
+};
+
+const refreshAccessToken = (): Promise<string> => {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    const refreshToken = AuthService.getRefreshToken();
+
+    if (!refreshToken) {
+      throw new ApiError("No refresh token", 401);
+    }
+
+    const { data } = await axiosRefreshClient.post<{
+      data?: { access_token?: string; refresh_token?: string };
+    }>(REFRESH_TOKEN_URI, {
+      refresh_token: refreshToken,
+    });
+
+    const newAccessToken = data?.data?.access_token;
+
+    if (!newAccessToken) {
+      throw new ApiError("Refresh token response invalid", 401);
+    }
+
+    // The backend rotates refresh tokens. Preserve the current one only when
+    // the response does not include a replacement.
+    const newRefreshToken = data?.data?.refresh_token ?? refreshToken;
+
+    // Persist before retrying so the request interceptor attaches the new token.
+    AuthService.saveTokens(newAccessToken, newRefreshToken);
+
+    return newAccessToken;
+  })().finally(() => {
+    refreshPromise = null;
+  });
+
+  return refreshPromise;
 };
 
 // REQUEST INTERCEPTOR
@@ -68,6 +124,7 @@ axiosClient.interceptors.response.use(
       "/auth/register",
       "/auth/refresh",
       "/auth/google",
+      "/auth/logout",
     ].some((endpoint) => originalRequest?.url?.includes(endpoint));
 
     if (
@@ -76,60 +133,48 @@ axiosClient.interceptors.response.use(
       !originalRequest._retry &&
       !isAuthEndpoint
     ) {
-      originalRequest._retry = true;
+      const currentAccessToken = AuthService.getAccessToken();
+      const tokenUsed = getRequestAccessToken(originalRequest);
 
-      // Is refreshing -> wait
-      if (isRefreshing) {
-        return new Promise((resolve) => {
-          subscribeTokenRefresh((newAccessToken) => {
-            originalRequest.headers = originalRequest.headers || {};
-
-            originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-
-            resolve(axiosClient(originalRequest));
-          });
-        });
-      }
-
-      isRefreshing = true;
-
-      try {
-        const refreshToken = AuthService.getRefreshToken();
-
-        if (!refreshToken) {
-          throw new Error("No refresh token");
-        }
-
-        const { data } = await axiosRefreshClient.post("/auth/refresh", {
-          refreshToken,
-        });
-
-        const newAccessToken = data?.data?.access_token;
-
-        if (!newAccessToken) {
-          throw new Error("Refresh token response invalid");
-        }
-
-        // Backend don't return new refresh_token
-        AuthService.saveTokens(newAccessToken, refreshToken);
-
-        onRefreshed(newAccessToken);
-
+      // Another request may already have refreshed the token while this request
+      // was in flight. Retry with the latest token instead of refreshing again.
+      if (currentAccessToken && tokenUsed !== currentAccessToken) {
+        originalRequest._retry = true;
         originalRequest.headers = originalRequest.headers || {};
-
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        originalRequest.headers.Authorization = `Bearer ${currentAccessToken}`;
 
         return axiosClient(originalRequest);
-      } catch (refreshError) {
-        AuthService.clearTokens();
+      }
 
-        if (typeof window !== "undefined") {
-          window.location.href = "/login";
+      const hasSession = Boolean(
+        currentAccessToken || AuthService.getRefreshToken()
+      );
+
+      // Anonymous requests receive a normal 401; they must not be redirected.
+      if (hasSession) {
+        originalRequest._retry = true;
+
+        try {
+          const newAccessToken = await refreshAccessToken();
+
+          originalRequest.headers = originalRequest.headers || {};
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+
+          return axiosClient(originalRequest);
+        } catch (refreshError) {
+          // Queued requests all reject through the shared refresh promise, so
+          // clearing the session and redirecting here is safe and runs once.
+          handleSessionExpired();
+
+          return Promise.reject(
+            refreshError instanceof ApiError
+              ? refreshError
+              : new ApiError(
+                  "Your session has expired. Please sign in again.",
+                  401
+                )
+          );
         }
-
-        return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
       }
     }
 
@@ -137,9 +182,7 @@ axiosClient.interceptors.response.use(
     // 403
     // ========================
     if (error.response.status === 403) {
-      if (typeof window !== "undefined") {
-        window.location.href = "/403";
-      }
+      redirectTo("/403");
     }
 
     // ========================
@@ -150,9 +193,7 @@ axiosClient.interceptors.response.use(
       (error.response.data as { message?: string })?.message ===
         "Folder not found"
     ) {
-      if (typeof window !== "undefined") {
-        window.location.href = "/404";
-      }
+      redirectTo("/404");
     }
 
     // ========================
@@ -183,9 +224,7 @@ axiosClient.interceptors.response.use(
       message.toLowerCase().includes("unauthorized") &&
       error.response.status !== 401
     ) {
-      if (typeof window !== "undefined") {
-        window.location.href = "/403";
-      }
+      redirectTo("/403");
     }
 
     return Promise.reject(new ApiError(message, error.response.status));

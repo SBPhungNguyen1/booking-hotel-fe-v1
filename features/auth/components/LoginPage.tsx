@@ -63,6 +63,8 @@ export const LoginPage = () => {
         console.log("Is ADMIN:", roles.includes("ADMIN"));
 
         if (roles.includes("ADMIN")) router.push("/admin/dashboard");
+        // if (roles.includes("PARTNER")) router.push("/partner/hotels");
+        if (roles.includes("PARTNER")) router.push("/");
         else router.push("/");
       },
       onError: (error) => {
