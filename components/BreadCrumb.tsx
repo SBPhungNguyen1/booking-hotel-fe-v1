@@ -20,7 +20,7 @@ export type BreadCrumbProps = {
 };
 
 export default function BreadCrumb(props?: BreadCrumbProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("common.nav");
   // neu rong --> mac dinh page dashboard
   if (props?.items?.length === 0)
     return (

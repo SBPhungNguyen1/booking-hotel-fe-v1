@@ -29,7 +29,8 @@ interface AmenityUpdateFormProps {
 }
 
 export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("amenity_form");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { useAmenityUpdate } = useAmenity();
@@ -104,7 +105,7 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
         onSuccess: () => {
           toast.add({
             type: "success",
-            description: t("amenity_form.update.success"),
+            description: t("update.success"),
             priority: "high",
           });
 
@@ -120,7 +121,7 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
         <div>
           <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <Sparkles className="h-5 w-5" />
-            {t("amenity_form.information")}
+            {t("information")}
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -141,11 +142,11 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
 
             {/* English name */}
             <div className="space-y-1.5">
-              <Label htmlFor="name_en">{t("amenity_form.name_en")}</Label>
+              <Label htmlFor="name_en">{t("name_en")}</Label>
 
               <Input
                 id="name_en"
-                placeholder={t("amenity_form.placeholders.name_en")}
+                placeholder={t("placeholders.name_en")}
                 autoComplete="off"
                 {...register("name_en")}
               />
@@ -155,11 +156,11 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
 
             {/* Vietnamese name */}
             <div className="space-y-1.5">
-              <Label htmlFor="name_vi">{t("amenity_form.name_vi")}</Label>
+              <Label htmlFor="name_vi">{t("name_vi")}</Label>
 
               <Input
                 id="name_vi"
-                placeholder={t("amenity_form.placeholders.name_vi")}
+                placeholder={t("placeholders.name_vi")}
                 autoComplete="off"
                 {...register("name_vi")}
               />
@@ -169,17 +170,17 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
 
             {/* Slug */}
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="slug">{t("amenity_form.slug")}</Label>
+              <Label htmlFor="slug">{t("slug")}</Label>
 
               <Input
                 id="slug"
-                placeholder={t("amenity_form.placeholders.slug")}
+                placeholder={t("placeholders.slug")}
                 autoComplete="off"
                 {...register("slug")}
               />
 
               <p className="text-xs text-[#595959] dark:text-gray-400">
-                {t("amenity_form.slug_hint")}
+                {t("slug_hint")}
               </p>
 
               <ErrorInput inputError={errors.slug} />
@@ -209,7 +210,7 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
             disabled={isUpdating}
             onClick={() => router.push(`${AMENITIES_URI}/${amenity.id}`)}
           >
-            {t("cancel")}
+            {tc("actions.cancel")}
           </Button>
 
           <Button
@@ -218,8 +219,8 @@ export default function AmenityUpdateForm({ amenity }: AmenityUpdateFormProps) {
             className="bg-[#0071c2] text-white hover:bg-[#005999]"
           >
             {isUpdating
-              ? t("amenity_form.updating")
-              : t("amenity_form.update.submit")}
+              ? t("updating")
+              : t("update.submit")}
           </Button>
         </div>
       </form>

@@ -39,7 +39,7 @@ export default function AmenityCategorySelect({
   error,
   currentCategory,
 }: AmenityCategorySelectProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("amenity_form");
 
   const { useCategoryList } = useCategory();
   const { data, isLoading, isError } = useCategoryList(
@@ -73,7 +73,7 @@ export default function AmenityCategorySelect({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor="amenity-category">{t("amenity_form.category")}</Label>
+      <Label htmlFor="amenity-category">{t("category")}</Label>
 
       <Select
         id="amenity-category"
@@ -83,10 +83,10 @@ export default function AmenityCategorySelect({
         disabled={isLoading || isEmpty}
       >
         <SelectTrigger
-          aria-label={t("amenity_form.category")}
+          aria-label={t("category")}
           aria-invalid={!!error}
         >
-          <SelectValue placeholder={t("amenity_form.select_category")} />
+          <SelectValue placeholder={t("select_category")} />
         </SelectTrigger>
 
         <SelectContent>
@@ -105,24 +105,24 @@ export default function AmenityCategorySelect({
 
       <p className="flex items-center gap-1.5 text-xs text-[#595959] dark:text-gray-400">
         <Tags className="h-3.5 w-3.5" />
-        {t("amenity_form.category_hint")}
+        {t("category_hint")}
       </p>
 
       {isLoading && (
         <p className="text-xs text-[#595959] dark:text-gray-400">
-          {t("amenity_form.loading_categories")}
+          {t("loading_categories")}
         </p>
       )}
 
       {isError && (
         <p className="text-xs font-medium text-destructive">
-          {t("amenity_form.load_categories_error")}
+          {t("load_categories_error")}
         </p>
       )}
 
       {isEmpty && (
         <p className="text-xs font-medium text-destructive">
-          {t("amenity_form.no_categories")}
+          {t("no_categories")}
         </p>
       )}
 

@@ -26,8 +26,8 @@ const CATEGORIES_URI = "/admin/categories";
 type CategoryOrder = "ASC" | "DESC";
 
 const SORT_ORDER_OPTIONS: { value: CategoryOrder; labelKey: string }[] = [
-  { value: "ASC", labelKey: "category_list.sort_asc" },
-  { value: "DESC", labelKey: "category_list.sort_desc" },
+  { value: "ASC", labelKey: "sort_asc" },
+  { value: "DESC", labelKey: "sort_desc" },
 ];
 
 const buildQuery = ({
@@ -55,7 +55,8 @@ const buildQuery = ({
 };
 
 export default function CategoryPage() {
-  const t = useTranslations("index");
+  const t = useTranslations("category_list");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { useCategoryList, useCategoryDelete } = useCategory();
@@ -92,13 +93,14 @@ export default function CategoryPage() {
   const columns = useMemo(
     () =>
       getCategoryColumns({
-        t,
+        t: tc,
+        tList: t,
         onView: (category) => router.push(`${CATEGORIES_URI}/${category.id}`),
         onEdit: (category) =>
           router.push(`${CATEGORIES_URI}/${category.id}/edit`),
         onDelete: setDeleteTarget,
       }),
-    [t, router]
+    [t, tc, router]
   );
 
   // Search
@@ -171,11 +173,11 @@ export default function CategoryPage() {
       {/* Page heading */}
       <div>
         <h1 className="text-xl font-bold text-[#003580] dark:text-gray-50 sm:text-2xl">
-          {t("category_list.title")}
+          {t("title")}
         </h1>
 
         <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-          {t("category_list.description")}
+          {t("description")}
         </p>
       </div>
 
@@ -192,7 +194,7 @@ export default function CategoryPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSearch();
               }}
-              placeholder={t("category_list.search_placeholder")}
+              placeholder={t("search_placeholder")}
               className="pl-9"
             />
           </div>
@@ -206,9 +208,9 @@ export default function CategoryPage() {
           >
             <SelectTrigger
               className="h-11 w-full"
-              aria-label={t("category_list.sort_label")}
+              aria-label={t("sort_label")}
             >
-              <SelectValue placeholder={t("category_list.sort_label")}>
+              <SelectValue placeholder={t("sort_label")}>
                 {sortOrderLabelKey ? t(sortOrderLabelKey) : null}
               </SelectValue>
             </SelectTrigger>
@@ -230,7 +232,7 @@ export default function CategoryPage() {
             className="h-11 rounded-[3px] bg-[#0071c2] px-5 text-white hover:bg-[#005999]"
           >
             <Search className="mr-2 h-4 w-4" />
-            {t("filters.search")}
+            {tc("filters.search")}
           </Button>
 
           <Button
@@ -241,7 +243,7 @@ export default function CategoryPage() {
             className="h-11 rounded-[3px] border-[#0071c2] px-4 text-[#0071c2] hover:bg-[#ebf3ff] disabled:opacity-40"
           >
             <X className="mr-2 h-4 w-4" />
-            {t("filters.clear")}
+            {tc("filters.clear")}
           </Button>
         </div>
       </div>
@@ -251,7 +253,7 @@ export default function CategoryPage() {
         <div className="flex flex-col gap-3 rounded-md border border-[#f3c2c6] bg-[#fff5f6] p-4 text-sm text-[#a80d18] dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{t("category_list.load_error")}</span>
+            <span>{t("load_error")}</span>
           </div>
 
           <Button
@@ -262,7 +264,7 @@ export default function CategoryPage() {
             className="w-fit border-[#d4111e] text-[#d4111e] hover:bg-[#fde8ea] hover:text-[#d4111e]"
           >
             <RefreshCw className="mr-2 h-4 w-4" />
-            {t("category_list.retry")}
+            {tc("actions.retry")}
           </Button>
         </div>
       )}
@@ -292,13 +294,13 @@ export default function CategoryPage() {
         }}
         onConfirm={confirmDelete}
         isLoading={isDeleting}
-        title={t("category_list.delete_title")}
+        title={t("delete_title")}
         description={
           deleteTarget
-            ? t("category_list.delete_description", {
+            ? t("delete_description", {
                 name: deleteTarget.name_en,
               })
-            : t("category_list.delete_description", { name: "" })
+            : t("delete_description", { name: "" })
         }
       />
     </div>

@@ -30,7 +30,7 @@ export function DataTablePagination<TData extends { id: string | number }>({
   const start = totalRows === 0 ? 0 : pageIndex * pageSize + 1;
   const end = Math.min(start + pageSize - 1, totalRows);
 
-  const t = useTranslations("index");
+  const t = useTranslations("common.table");
 
   return (
     <div className="mt-2 flex items-center justify-between px-2">

@@ -43,7 +43,8 @@ const roleQuery: RoleQuery = {
 };
 
 export default function UserUpdateForm({ user }: UserUpdateFormProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("user_form");
+  const tc = useTranslations("common");
 
   const router = useRouter();
 
@@ -96,7 +97,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
     if (!allowedTypes.includes(file.type)) {
       toast.add({
         type: "error",
-        description: t("user_form.avatar.invalid_type"),
+        description: t("avatar.invalid_type"),
         priority: "high",
       });
       return;
@@ -105,7 +106,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
     if (file.size > 10 * 1024 * 1024) {
       toast.add({
         type: "error",
-        description: t("user_form.avatar.max_size"),
+        description: t("avatar.max_size"),
         priority: "high",
       });
       return;
@@ -123,7 +124,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
           if (!uploadedUrl) {
             toast.add({
               type: "error",
-              description: t("user_form.avatar.upload_error"),
+              description: t("avatar.upload_error"),
               priority: "high",
             });
             return;
@@ -183,17 +184,17 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
         {/* Basic information */}
         <div>
           <h2 className="mb-4 text-base font-semibold text-[#003580] dark:text-white">
-            {t("user_form.basic_information")}
+            {t("information")}
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Full name */}
             <div className="space-y-1.5">
-              <Label htmlFor="full_name">{t("full_name")}</Label>
+              <Label htmlFor="full_name">{tc("fields.full_name")}</Label>
 
               <Input
                 id="full_name"
-                placeholder={t("user_form.placeholders.full_name")}
+                placeholder={t("placeholders.full_name")}
                 autoComplete="name"
                 {...register("full_name")}
               />
@@ -203,12 +204,12 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
 
             {/* Email */}
             <div className="space-y-1.5">
-              <Label htmlFor="email">{t("email")}</Label>
+              <Label htmlFor="email">{tc("fields.email")}</Label>
 
               <Input
                 id="email"
                 type="email"
-                placeholder={t("user_form.placeholders.email")}
+                placeholder={t("placeholders.email")}
                 autoComplete="email"
                 {...register("email")}
               />
@@ -218,12 +219,12 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
 
             {/* Phone */}
             <div className="space-y-1.5">
-              <Label htmlFor="phone">{t("phone")}</Label>
+              <Label htmlFor="phone">{tc("fields.phone")}</Label>
 
               <Input
                 id="phone"
                 type="tel"
-                placeholder={t("user_form.placeholders.phone")}
+                placeholder={t("placeholders.phone")}
                 autoComplete="tel"
                 {...register("phone")}
               />
@@ -233,13 +234,13 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
 
             {/* Password */}
             <div className="space-y-1.5">
-              <Label htmlFor="password">{t("user_form.new_password")}</Label>
+              <Label htmlFor="password">{t("new_password")}</Label>
 
               <div className="relative">
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder={t("user_form.placeholders.current_password")}
+                  placeholder={t("placeholders.current_password")}
                   autoComplete="new-password"
                   className="pr-11"
                   {...register("password")}
@@ -251,8 +252,8 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#595959] hover:text-[#1a1a1a] dark:text-gray-400"
                   aria-label={
                     showPassword
-                      ? t("user_form.hide_password")
-                      : t("user_form.show_password")
+                      ? t("hide_password")
+                      : t("show_password")
                   }
                 >
                   {showPassword ? (
@@ -268,7 +269,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
 
             {/* Avatar */}
             <div className="space-y-1.5 sm:col-span-2">
-              <Label>{t("user_form.avatar.label")}</Label>
+              <Label>{t("avatar.label")}</Label>
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 {/* Preview */}
@@ -276,7 +277,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
                   {avatarUrl ? (
                     <Image
                       src={avatarUrl}
-                      alt={t("user_form.avatar.alt")}
+                      alt={t("avatar.alt")}
                       fill
                       unoptimized
                       className="object-cover"
@@ -310,8 +311,8 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
                     >
                       <ImagePlus className="mr-2 h-4 w-4" />
                       {isUploadingImage
-                        ? t("user_form.avatar.uploading")
-                        : t("user_form.avatar.choose")}
+                        ? t("avatar.uploading")
+                        : t("avatar.choose")}
                     </Button>
 
                     {avatarUrl && (
@@ -327,13 +328,13 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
                         }
                       >
                         <X className="mr-2 h-4 w-4" />
-                        {t("user_form.avatar.remove")}
+                        {t("avatar.remove")}
                       </Button>
                     )}
                   </div>
 
                   <p className="text-xs text-[#595959] dark:text-gray-400">
-                    {t("user_form.avatar.hint")}
+                    {t("avatar.hint")}
                   </p>
                 </div>
               </div>
@@ -347,19 +348,19 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
         <div className="border-t border-[#e7e7e7] pt-5 dark:border-white/10">
           <h2 className="mb-1 flex items-center gap-2 text-base font-semibold text-[#003580] dark:text-white">
             <ShieldCheck className="h-5 w-5" />
-            {t("user_form.assign_roles")}
+            {t("assign_roles")}
           </h2>
 
           <p className="mb-4 text-sm text-[#595959] dark:text-gray-400">
-            {t("user_form.role_hint")}
+            {t("role_hint")}
           </p>
 
           {isLoadingRoles ? (
             <p className="text-sm text-gray-500">
-              {t("user_form.loading_roles")}
+              {t("loading_roles")}
             </p>
           ) : roles.length === 0 ? (
-            <p className="text-sm text-red-500">{t("user_form.no_roles")}</p>
+            <p className="text-sm text-red-500">{t("no_roles")}</p>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {roles.map((role) => (
@@ -401,7 +402,7 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
             disabled={isUpdating}
             onClick={() => router.push(USERS_URI)}
           >
-            {t("cancel")}
+            {tc("actions.cancel")}
           </Button>
 
           <Button
@@ -416,8 +417,8 @@ export default function UserUpdateForm({ user }: UserUpdateFormProps) {
             style={{ backgroundColor: BOOKING_BLUE }}
           >
             {isUpdating
-              ? t("user_form.updating")
-              : t("user_form.update.submit")}
+              ? t("updating")
+              : t("update.submit")}
           </Button>
         </div>
       </form>

@@ -19,14 +19,14 @@ export function TableToolbar({
   allowDelete,
   onDelete,
 }: Props) {
-  const t = useTranslations("index");
+  const t = useTranslations("common");
 
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="space-x-2">
         {allowAdd && (
           <Link href={`${uri}/create`}>
-            <Button variant="addBtn">{t("add")}</Button>
+            <Button variant="addBtn">{t("actions.add")}</Button>
           </Link>
         )}
         {allowDelete && ( // guard
@@ -36,12 +36,12 @@ export function TableToolbar({
             disabled={selectedCount === 0}
             onClick={onDelete}
           >
-            {t("bulk_delete")} ({selectedCount})
+            {t("actions.bulk_delete")} ({selectedCount})
           </Button>
         )}
       </div>
       <div className="text-sm text-muted-foreground">
-        {selectedCount > 0 && `${selectedCount} ${t("selected")}`}{" "}
+        {selectedCount > 0 && `${selectedCount} ${t("table.selected")}`}{" "}
       </div>
     </div>
   );

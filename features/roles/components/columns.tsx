@@ -31,7 +31,7 @@ export const getRoleColumns = ({
   // Role name
   {
     accessorKey: "name",
-    header: () => t("role"),
+    header: () => t("fields.role"),
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#ebf3ff] text-[#0071c2] dark:bg-[#0071c2]/20">
@@ -50,7 +50,7 @@ export const getRoleColumns = ({
   // Description
   {
     accessorKey: "description",
-    header: () => t("description"),
+    header: () => t("fields.description"),
     cell: ({ row }) => (
       <span className="text-sm text-[#595959] dark:text-gray-400">
         {row.original.description || "—"}
@@ -61,7 +61,7 @@ export const getRoleColumns = ({
   // Created at
   {
     accessorKey: "created_at",
-    header: () => t("created_at"),
+    header: () => t("fields.created_at"),
     cell: ({ row }) => (
       <span className="text-sm text-[#595959] dark:text-gray-400">
         {formatDate(row.original.created_at)}
@@ -72,14 +72,14 @@ export const getRoleColumns = ({
   // Actions
   {
     id: "actions",
-    header: () => <span className="sr-only">{t("action")}</span>,
+    header: () => <span className="sr-only">{t("fields.action")}</span>,
     cell: ({ row }) => (
       <Button
         type="button"
         variant="ghost"
         size="icon"
         onClick={() => onEdit(row.original)}
-        aria-label={t("edit")}
+        aria-label={t("actions.edit")}
         className="h-8 w-8 text-[#0071c2] hover:bg-[#ebf3ff] hover:text-[#0071c2]"
       >
         <Pencil className="h-4 w-4" />

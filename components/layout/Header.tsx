@@ -13,7 +13,7 @@ import { useLangStore } from "@/stores/use-lang-store";
 
 export function DashboardHeader() {
   const router = useRouter();
-  const t = useTranslations("index");
+  const t = useTranslations("common");
 
   const [isSwitchingLocale, startLocaleSwitch] = useTransition();
 
@@ -25,7 +25,7 @@ export function DashboardHeader() {
   const nextLocale = language === "vi" ? "en" : "vi";
 
   const nextLocaleLabel =
-    nextLocale === "vi" ? t("language_vietnamese") : t("language_english");
+    nextLocale === "vi" ? t("language.vietnamese") : t("language.english");
 
   function handleToggleLang() {
     if (isSwitchingLocale) return;
@@ -56,8 +56,8 @@ export function DashboardHeader() {
           variant="ghost"
           size="icon-lg"
           className="relative size-10 text-muted-foreground hover:text-foreground"
-          aria-label={t("toggle_theme")}
-          title={t("toggle_theme")}
+          aria-label={t("theme.toggle")}
+          title={t("theme.toggle")}
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
           <Sun className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -73,10 +73,10 @@ export function DashboardHeader() {
           variant="ghost"
           disabled={isSwitchingLocale}
           className="h-10 gap-2 px-2.5 text-muted-foreground hover:text-foreground"
-          aria-label={t("switch_language_to", {
+          aria-label={t("language.switch_to", {
             language: nextLocaleLabel,
           })}
-          title={t("switch_language_to", {
+          title={t("language.switch_to", {
             language: nextLocaleLabel,
           })}
           onClick={handleToggleLang}

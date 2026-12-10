@@ -18,19 +18,19 @@ export const createAmenityErrorMap =
 
     switch (field) {
       case "category_id":
-        return t("amenity_form.validation.category_required");
+        return t("validation.category_required");
 
       case "name_en":
-        return t("amenity_form.validation.name_en_required");
+        return t("validation.name_en_required");
 
       case "name_vi":
-        return t("amenity_form.validation.name_vi_required");
+        return t("validation.name_vi_required");
 
       case "slug":
-        return t("amenity_form.validation.slug_required");
+        return t("validation.slug_required");
 
       case "icon":
-        return t("amenity_form.validation.icon_required");
+        return t("validation.icon_required");
 
       default:
         return undefined;

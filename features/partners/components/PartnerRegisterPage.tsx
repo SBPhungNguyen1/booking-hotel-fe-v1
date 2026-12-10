@@ -30,7 +30,9 @@ import { createPartnerErrorMap } from "../utils/partner-validation";
 const BOOKING_BLUE = "#0071c2";
 
 export default function PartnerRegisterPage() {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_register");
+  const tForm = useTranslations("partner_form");
+  const tc = useTranslations("common");
   const router = useRouter();
 
   const { usePartnerCreate } = usePartner();
@@ -47,7 +49,7 @@ export default function PartnerRegisterPage() {
     formState: { errors },
   } = useForm<PartnerCreateFormValues>({
     resolver: zodResolver(PartnerCreateSchema, {
-      error: createPartnerErrorMap(t),
+      error: createPartnerErrorMap(tForm),
     }),
     defaultValues: {
       business_name: "",
@@ -62,7 +64,7 @@ export default function PartnerRegisterPage() {
       onSuccess: () => {
         toast.add({
           type: "success",
-          description: t("partner_register.success_toast"),
+          description: t("success_toast"),
           priority: "high",
         });
       },
@@ -71,16 +73,16 @@ export default function PartnerRegisterPage() {
 
   const steps = [
     {
-      title: t("partner_register.step_one_title"),
-      description: t("partner_register.step_one_description"),
+      title: t("step_one_title"),
+      description: t("step_one_description"),
     },
     {
-      title: t("partner_register.step_two_title"),
-      description: t("partner_register.step_two_description"),
+      title: t("step_two_title"),
+      description: t("step_two_description"),
     },
     {
-      title: t("partner_register.step_three_title"),
-      description: t("partner_register.step_three_description"),
+      title: t("step_three_title"),
+      description: t("step_three_description"),
     },
   ];
 
@@ -101,7 +103,7 @@ export default function PartnerRegisterPage() {
             href="/"
             className="text-sm font-semibold text-white/90 transition-colors hover:text-white"
           >
-            {t("partner_register.home")}
+            {t("home")}
           </Link>
         </div>
       </header>
@@ -111,15 +113,15 @@ export default function PartnerRegisterPage() {
         <section className="text-[#1a1a1a] dark:text-gray-100">
           <span className="inline-flex items-center gap-2 rounded-[3px] bg-[#003580] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
             <Building2 className="h-3.5 w-3.5" />
-            {t("partner_register.badge")}
+            {t("badge")}
           </span>
 
           <h1 className="mt-4 text-3xl font-bold leading-tight text-[#003580] dark:text-white sm:text-4xl">
-            {t("partner_register.title")}
+            {t("title")}
           </h1>
 
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#334155] dark:text-gray-300">
-            {t("partner_register.subtitle")}
+            {t("subtitle")}
           </p>
 
           <ol className="mt-6 space-y-4">
@@ -149,7 +151,7 @@ export default function PartnerRegisterPage() {
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0071c2]" />
 
             <p className="text-sm leading-relaxed text-[#334155] dark:text-gray-300">
-              {t("partner_register.login_hint")}
+              {t("login_hint")}
             </p>
           </div>
         </section>
@@ -163,11 +165,11 @@ export default function PartnerRegisterPage() {
               </div>
 
               <h2 className="mt-4 text-xl font-bold text-[#003580] dark:text-white">
-                {t("partner_register.success_title")}
+                {t("success_title")}
               </h2>
 
               <p className="mt-2 text-sm leading-relaxed text-[#595959] dark:text-gray-400">
-                {t("partner_register.success_description")}
+                {t("success_description")}
               </p>
 
               <Button
@@ -175,17 +177,17 @@ export default function PartnerRegisterPage() {
                 onClick={() => router.push("/")}
                 className="mt-6 w-full bg-[#0071c2] text-white hover:bg-[#005999]"
               >
-                {t("partner_register.back_home")}
+                {t("back_home")}
               </Button>
             </div>
           ) : (
             <>
               <h2 className="text-lg font-bold text-[#003580] dark:text-white">
-                {t("partner_register.form_title")}
+                {t("form_title")}
               </h2>
 
               <p className="mt-1 text-sm text-[#595959] dark:text-gray-400">
-                {t("partner_register.form_subtitle")}
+                {t("form_subtitle")}
               </p>
 
               <form
@@ -196,12 +198,12 @@ export default function PartnerRegisterPage() {
                 {/* Business name */}
                 <div className="space-y-1.5">
                   <Label htmlFor="business_name">
-                    {t("partner_form.business_name")}
+                    {tForm("business_name")}
                   </Label>
 
                   <Input
                     id="business_name"
-                    placeholder={t("partner_form.placeholders.business_name")}
+                    placeholder={tForm("placeholders.business_name")}
                     autoComplete="organization"
                     {...register("business_name")}
                   />
@@ -212,7 +214,7 @@ export default function PartnerRegisterPage() {
                 {/* Business phone */}
                 <div className="space-y-1.5">
                   <Label htmlFor="business_phone">
-                    {t("partner_form.business_phone")}
+                    {tForm("business_phone")}
                   </Label>
 
                   <div className="relative">
@@ -222,9 +224,7 @@ export default function PartnerRegisterPage() {
                       id="business_phone"
                       type="tel"
                       maxLength={10}
-                      placeholder={t(
-                        "partner_form.placeholders.business_phone"
-                      )}
+                      placeholder={tForm("placeholders.business_phone")}
                       autoComplete="tel"
                       className="pl-9"
                       {...register("business_phone")}
@@ -237,7 +237,7 @@ export default function PartnerRegisterPage() {
                 {/* Business email */}
                 <div className="space-y-1.5">
                   <Label htmlFor="business_email">
-                    {t("partner_form.business_email")}
+                    {tForm("business_email")}
                   </Label>
 
                   <div className="relative">
@@ -246,9 +246,7 @@ export default function PartnerRegisterPage() {
                     <Input
                       id="business_email"
                       type="email"
-                      placeholder={t(
-                        "partner_form.placeholders.business_email"
-                      )}
+                      placeholder={tForm("placeholders.business_email")}
                       autoComplete="email"
                       className="pl-9"
                       {...register("business_email")}
@@ -261,7 +259,7 @@ export default function PartnerRegisterPage() {
                 {/* Tax code */}
                 <div className="space-y-1.5">
                   <Label htmlFor="tax_code">
-                    {t("partner_form.tax_code")}
+                    {tForm("tax_code")}
                   </Label>
 
                   <div className="relative">
@@ -269,7 +267,7 @@ export default function PartnerRegisterPage() {
 
                     <Input
                       id="tax_code"
-                      placeholder={t("partner_form.placeholders.tax_code")}
+                      placeholder={tForm("placeholders.tax_code")}
                       className="pl-9"
                       {...register("tax_code")}
                     />
@@ -280,7 +278,7 @@ export default function PartnerRegisterPage() {
 
                 {isError && (
                   <p className="rounded-[3px] bg-[#fde8ea] px-3 py-2 text-sm font-medium text-[#a80d18]">
-                    {t("partner_register.error")}
+                    {t("error")}
                   </p>
                 )}
 
@@ -291,12 +289,12 @@ export default function PartnerRegisterPage() {
                   style={{ backgroundColor: BOOKING_BLUE }}
                 >
                   {isPending
-                    ? t("partner_register.submitting")
-                    : t("partner_register.submit")}
+                    ? t("submitting")
+                    : t("submit")}
                 </Button>
 
                 <p className="text-center text-xs leading-relaxed text-[#595959] dark:text-gray-400">
-                  {t("partner_register.terms_hint")}
+                  {t("terms_hint")}
                 </p>
               </form>
             </>
@@ -305,7 +303,7 @@ export default function PartnerRegisterPage() {
       </main>
 
       <footer className="bg-[#003580] px-4 py-4 text-center text-xs text-white/80">
-        {t("footer.copyright", { year: new Date().getFullYear() })}
+        {tc("footer.copyright", { year: new Date().getFullYear() })}
       </footer>
     </div>
   );

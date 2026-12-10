@@ -44,7 +44,7 @@ export default function PartnerOwnerSelect({
   error,
   currentOwner,
 }: PartnerOwnerSelectProps) {
-  const t = useTranslations("index");
+  const t = useTranslations("partner_form");
 
   const { useUserList } = useUser();
   const { data, isLoading, isError } = useUserList(userQuery);
@@ -71,7 +71,7 @@ export default function PartnerOwnerSelect({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor="partner-user">{t("partner_form.owner")}</Label>
+      <Label htmlFor="partner-user">{t("owner")}</Label>
 
       <Select
         id="partner-user"
@@ -80,8 +80,8 @@ export default function PartnerOwnerSelect({
         onValueChange={(nextValue) => onChange(nextValue ?? "")}
         disabled={isLoading || options.length === 0}
       >
-        <SelectTrigger aria-label={t("partner_form.owner")}>
-          <SelectValue placeholder={t("partner_form.select_user")} />
+        <SelectTrigger aria-label={t("owner")}>
+          <SelectValue placeholder={t("select_user")} />
         </SelectTrigger>
 
         <SelectContent>
@@ -102,24 +102,24 @@ export default function PartnerOwnerSelect({
 
       <p className="flex items-center gap-1.5 text-xs text-[#595959] dark:text-gray-400">
         <UserRound className="h-3.5 w-3.5" />
-        {t("partner_form.owner_hint")}
+        {t("owner_hint")}
       </p>
 
       {isLoading && (
         <p className="text-xs text-[#595959] dark:text-gray-400">
-          {t("partner_form.loading_users")}
+          {t("loading_users")}
         </p>
       )}
 
       {isError && (
         <p className="text-xs font-medium text-destructive">
-          {t("partner_form.load_users_error")}
+          {t("load_users_error")}
         </p>
       )}
 
       {!isLoading && !isError && options.length === 0 && (
         <p className="text-xs font-medium text-destructive">
-          {t("partner_form.no_users")}
+          {t("no_users")}
         </p>
       )}
 
