@@ -208,6 +208,106 @@
       "back_to_categories": "Back to categories"
     },
 
+    "amenity_list": {
+      "title": "Amenity management",
+      "description": "Manage hotel amenities, their icons and the category they belong to.",
+      "search_placeholder": "Search by name or slug",
+      "sort_label": "Sort order",
+      "sort_asc": "Sort order: ascending",
+      "sort_desc": "Sort order: descending",
+      "category_filter_label": "Filter by category",
+      "all_categories": "All categories",
+      "category_load_error": "Unable to load categories.",
+      "icon": "Icon",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "category": "Category",
+      "no_category": "No category",
+      "created_at": "Created at",
+      "load_error": "Unable to load amenities. Please try again.",
+      "retry": "Try again",
+      "delete_title": "Delete amenity",
+      "delete_description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+      "sort_by_label": "Sort by",
+      "sort_name_en": "English name",
+      "sort_name_vi": "Vietnamese name",
+      "sort_created_at": "Created at"
+    },
+
+    "amenity_form": {
+      "create": {
+        "title": "Create amenity",
+        "subtitle": "Add a new hotel amenity with an icon and an associated category.",
+        "submit": "Create amenity",
+        "success": "Amenity created successfully."
+      },
+      "update": {
+        "title": "Update amenity",
+        "subtitle": "Update the names, slug, icon and category of this amenity.",
+        "submit": "Save changes",
+        "success": "Amenity updated successfully."
+      },
+      "information": "Amenity information",
+      "category": "Category",
+      "select_category": "Select a category",
+      "category_hint": "Choose the category this amenity belongs to.",
+      "loading_categories": "Loading categories...",
+      "load_categories_error": "Unable to load categories.",
+      "no_categories": "No categories are available. Create a category first.",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "icon": "Icon",
+      "slug_hint": "URL-friendly identifier generated from the English name. You can edit it.",
+      "icon_hint": "Choose the Lucide icon used to represent this amenity.",
+      "back_to_amenities": "Back to amenities",
+      "load_amenity_error": "Unable to load amenity information.",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "placeholders": {
+        "name_en": "Enter the English amenity name",
+        "name_vi": "Enter the Vietnamese amenity name",
+        "slug": "Enter the URL-friendly slug"
+      },
+      "icon_picker": {
+        "trigger_placeholder": "Select an icon",
+        "title": "Select an amenity icon",
+        "description": "Search the available Lucide icons and pick one for this amenity.",
+        "search_placeholder": "Search icons",
+        "empty": "No icons match your search."
+      },
+      "validation": {
+        "category_required": "Select the category this amenity belongs to.",
+        "name_en_required": "English name is required.",
+        "name_vi_required": "Vietnamese name is required.",
+        "slug_required": "Slug is required.",
+        "icon_required": "Select an icon for this amenity."
+      }
+    },
+
+    "amenity_detail": {
+      "subtitle": "View the amenity information, icon and associated category.",
+      "information": "Amenity information",
+      "category_information": "Category information",
+      "name_en": "English name",
+      "name_vi": "Vietnamese name",
+      "slug": "Slug",
+      "icon": "Icon",
+      "created_at": "Created at",
+      "updated_at": "Updated at",
+      "category_name_en": "Category English name",
+      "category_name_vi": "Category Vietnamese name",
+      "category_slug": "Category slug",
+      "category_icon": "Category icon",
+      "category_display_order": "Category display order",
+      "no_category": "This amenity is not associated with any category.",
+      "edit": "Edit amenity",
+      "load_error": "Unable to load amenity information.",
+      "not_found": "Amenity information could not be found.",
+      "back_to_amenities": "Back to amenities"
+    },
+
     "partner_list": {
       "title": "Partner management",
       "description": "Manage partner business profiles and the users who own them.",
