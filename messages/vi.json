@@ -208,6 +208,106 @@
       "back_to_categories": "Quay lại danh sách danh mục"
     },
 
+    "amenity_list": {
+      "title": "Quản lý tiện nghi",
+      "description": "Quản lý tiện nghi khách sạn, biểu tượng và danh mục trực thuộc.",
+      "search_placeholder": "Tìm theo tên hoặc slug",
+      "sort_label": "Sắp xếp",
+      "sort_asc": "Sắp xếp: tăng dần",
+      "sort_desc": "Sắp xếp: giảm dần",
+      "category_filter_label": "Lọc theo danh mục",
+      "all_categories": "Tất cả danh mục",
+      "category_load_error": "Không thể tải danh sách danh mục.",
+      "icon": "Biểu tượng",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "category": "Danh mục",
+      "no_category": "Chưa có danh mục",
+      "created_at": "Ngày tạo",
+      "load_error": "Không thể tải danh sách tiện nghi. Vui lòng thử lại.",
+      "retry": "Thử lại",
+      "delete_title": "Xóa tiện nghi",
+      "delete_description": "Bạn có chắc chắn muốn xóa \"{name}\"? Thao tác này không thể hoàn tác.",
+      "sort_by_label": "Sắp xếp theo",
+      "sort_name_en": "Tên tiếng Anh",
+      "sort_name_vi": "Tên tiếng Việt",
+      "sort_created_at": "Ngày tạo"
+    },
+
+    "amenity_form": {
+      "create": {
+        "title": "Tạo tiện nghi",
+        "subtitle": "Thêm tiện nghi khách sạn mới cùng biểu tượng và danh mục trực thuộc.",
+        "submit": "Tạo tiện nghi",
+        "success": "Tạo tiện nghi thành công."
+      },
+      "update": {
+        "title": "Cập nhật tiện nghi",
+        "subtitle": "Cập nhật tên, slug, biểu tượng và danh mục của tiện nghi.",
+        "submit": "Lưu thay đổi",
+        "success": "Cập nhật tiện nghi thành công."
+      },
+      "information": "Thông tin tiện nghi",
+      "category": "Danh mục",
+      "select_category": "Chọn danh mục",
+      "category_hint": "Chọn danh mục mà tiện nghi này trực thuộc.",
+      "loading_categories": "Đang tải danh sách danh mục...",
+      "load_categories_error": "Không thể tải danh sách danh mục.",
+      "no_categories": "Chưa có danh mục nào. Vui lòng tạo danh mục trước.",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "icon": "Biểu tượng",
+      "slug_hint": "Định danh thân thiện với URL được tạo từ tên tiếng Anh. Bạn có thể chỉnh sửa.",
+      "icon_hint": "Chọn biểu tượng Lucide dùng để đại diện cho tiện nghi này.",
+      "back_to_amenities": "Quay lại danh sách tiện nghi",
+      "load_amenity_error": "Không thể tải thông tin tiện nghi.",
+      "creating": "Đang tạo...",
+      "updating": "Đang cập nhật...",
+      "placeholders": {
+        "name_en": "Nhập tên tiện nghi tiếng Anh",
+        "name_vi": "Nhập tên tiện nghi tiếng Việt",
+        "slug": "Nhập slug thân thiện với URL"
+      },
+      "icon_picker": {
+        "trigger_placeholder": "Chọn biểu tượng",
+        "title": "Chọn biểu tượng tiện nghi",
+        "description": "Tìm kiếm các biểu tượng Lucide có sẵn và chọn một biểu tượng cho tiện nghi này.",
+        "search_placeholder": "Tìm biểu tượng",
+        "empty": "Không có biểu tượng nào khớp với tìm kiếm."
+      },
+      "validation": {
+        "category_required": "Vui lòng chọn danh mục mà tiện nghi này trực thuộc.",
+        "name_en_required": "Vui lòng nhập tên tiếng Anh.",
+        "name_vi_required": "Vui lòng nhập tên tiếng Việt.",
+        "slug_required": "Vui lòng nhập slug.",
+        "icon_required": "Vui lòng chọn biểu tượng cho tiện nghi này."
+      }
+    },
+
+    "amenity_detail": {
+      "subtitle": "Xem thông tin tiện nghi, biểu tượng và danh mục trực thuộc.",
+      "information": "Thông tin tiện nghi",
+      "category_information": "Thông tin danh mục",
+      "name_en": "Tên tiếng Anh",
+      "name_vi": "Tên tiếng Việt",
+      "slug": "Slug",
+      "icon": "Biểu tượng",
+      "created_at": "Ngày tạo",
+      "updated_at": "Ngày cập nhật",
+      "category_name_en": "Tên danh mục tiếng Anh",
+      "category_name_vi": "Tên danh mục tiếng Việt",
+      "category_slug": "Slug danh mục",
+      "category_icon": "Biểu tượng danh mục",
+      "category_display_order": "Thứ tự hiển thị danh mục",
+      "no_category": "Tiện nghi này chưa thuộc danh mục nào.",
+      "edit": "Sửa tiện nghi",
+      "load_error": "Không thể tải thông tin tiện nghi.",
+      "not_found": "Không tìm thấy thông tin tiện nghi.",
+      "back_to_amenities": "Quay lại danh sách tiện nghi"
+    },
+
     "partner_list": {
       "title": "Quản lý đối tác",
       "description": "Quản lý hồ sơ doanh nghiệp đối tác và người dùng sở hữu hồ sơ.",
