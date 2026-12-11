@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
+  BedDouble,
   Building2,
   CalendarCheck,
   CalendarX,
@@ -93,8 +94,11 @@ export default function HotelPartnerDetailPage() {
     useHotelPartnerCancelSubmission,
   } = useHotel();
 
-  const { data: hotelResponse, isLoading, isError } =
-    useHotelPartnerDetail(hotelId);
+  const {
+    data: hotelResponse,
+    isLoading,
+    isError,
+  } = useHotelPartnerDetail(hotelId);
 
   const { mutateAsync: deleteHotel, isPending: isDeleting } =
     useHotelPartnerDelete();
@@ -243,6 +247,16 @@ export default function HotelPartnerDetailPage() {
             {t("manage_images")}
           </Button>
 
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => router.push(`${MY_HOTELS_URI}/${hotel.id}/rooms`)}
+            className="border-[#0071c2] text-[#0071c2] hover:bg-[#ebf3ff]"
+          >
+            <BedDouble className="mr-2 h-4 w-4" />
+            {t("manage_rooms")}
+          </Button>
+
           {canSubmitHotel(hotel.status) && (
             <Button
               type="button"
@@ -307,7 +321,10 @@ export default function HotelPartnerDetailPage() {
             label={t("status")}
             value={<HotelStatusBadge status={hotel.status} />}
           />
-          <InfoRow label={t("created_at")} value={formatDate(hotel.created_at)} />
+          <InfoRow
+            label={t("created_at")}
+            value={formatDate(hotel.created_at)}
+          />
           <div className="sm:col-span-2 lg:col-span-3">
             <InfoRow
               label={t("description")}
@@ -333,10 +350,7 @@ export default function HotelPartnerDetailPage() {
       </SectionCard>
 
       {/* Stay times */}
-      <SectionCard
-        title={t("stay_times")}
-        icon={<Clock className="h-5 w-5" />}
-      >
+      <SectionCard title={t("stay_times")} icon={<Clock className="h-5 w-5" />}>
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <InfoRow label={t("check_in_time")} value={hotel.check_in_time} />
           <InfoRow label={t("check_out_time")} value={hotel.check_out_time} />
@@ -357,7 +371,9 @@ export default function HotelPartnerDetailPage() {
             label={t("approved_by")}
             value={
               hotel.approved_by_id ? (
-                <span className="font-mono text-xs">{hotel.approved_by_id}</span>
+                <span className="font-mono text-xs">
+                  {hotel.approved_by_id}
+                </span>
               ) : (
                 t("not_available")
               )
