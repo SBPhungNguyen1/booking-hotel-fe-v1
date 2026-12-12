@@ -9,7 +9,6 @@ import roomAvailabilityApi from "../api/room-availability.api";
 import { showErrorToast } from "@/utils/show-error-toast";
 
 const ROOM_AVAILABILITY_QUERY_KEY = "room-availability";
-const AVAILABILITY_CHECK_QUERY_KEY = "availability-check";
 
 const useRoomAvailability = () => {
   // GET /api/public/hotels/:hotelId/rooms/:roomId/availability
