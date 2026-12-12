@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Baby,
   BedDouble,
+  CalendarDays,
   CalendarPlus,
   DoorOpen,
   History,
@@ -24,6 +25,9 @@ import useRoom from "@/features/rooms/hooks/use-room";
 import { RoomImagesManager } from "@/features/room-images/components/RoomImagesManager";
 
 const ROOMS_URI = (hotelId: string) => `/partner/hotels/${hotelId}/rooms`;
+
+const INVENTORIES_URI = (hotelId: string, roomId: string) =>
+  `/partner/hotels/${hotelId}/rooms/${roomId}/inventories`;
 
 interface DetailFieldProps {
   icon: ReactNode;
@@ -147,6 +151,16 @@ export default function PartnerRoomDetailPage() {
             </p>
           </div>
         </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => router.push(INVENTORIES_URI(hotelId, roomId))}
+          className="border-[#0071c2] text-[#0071c2] hover:bg-[#ebf3ff]"
+        >
+          <CalendarDays className="mr-2 h-4 w-4" />
+          {t("manage_inventories")}
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-5">

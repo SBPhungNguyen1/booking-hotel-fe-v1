@@ -920,7 +920,8 @@
     "updated_at": "Ngày cập nhật",
     "load_error": "Không thể tải thông tin phòng.",
     "not_found": "Không tìm thấy thông tin phòng.",
-    "back_to_rooms": "Quay lại danh sách phòng"
+    "back_to_rooms": "Quay lại danh sách phòng",
+    "manage_inventories": "Quản lý tồn kho"
   },
   "room_list": {
     "title": "Phòng",
@@ -985,6 +986,65 @@
       "cancel": "Hủy",
       "save": "Lưu",
       "saving": "Đang lưu..."
+    }
+  },
+  "room_inventory_list": {
+    "title": "Tồn kho phòng",
+    "description": "Quản lý số lượng phòng, giá và trạng thái mở bán theo từng ngày.",
+    "room_context": "Phòng: {name}",
+    "breadcrumb_hotels": "Khách sạn",
+    "breadcrumb_rooms": "Phòng",
+    "breadcrumb_inventories": "Tồn kho",
+    "back_to_room": "Quay lại thông tin phòng",
+    "create_inventory": "Thêm tồn kho",
+    "date": "Ngày",
+    "total_rooms": "Tổng số phòng",
+    "reserved_rooms": "Phòng đã đặt",
+    "available_rooms": "Phòng còn trống",
+    "price_per_night": "Giá mỗi đêm",
+    "status": "Trạng thái",
+    "closed": "Đã đóng",
+    "available": "Còn trống",
+    "filter_start_date": "Từ ngày",
+    "filter_end_date": "Đến ngày",
+    "filter_apply": "Lọc",
+    "invalid_range": "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.",
+    "load_error": "Không thể tải danh sách tồn kho. Vui lòng thử lại.",
+    "empty_title": "Chưa có tồn kho",
+    "empty_description": "Thêm tồn kho cho từng ngày để bắt đầu nhận đặt phòng.",
+    "empty_filtered_title": "Không có tồn kho phù hợp",
+    "empty_filtered_description": "Không tìm thấy tồn kho trong khoảng ngày đã chọn.",
+    "create_success": "Đã thêm tồn kho thành công.",
+    "update_success": "Đã cập nhật tồn kho thành công.",
+    "delete_success": "Đã xóa tồn kho thành công.",
+    "delete_title": "Xóa tồn kho",
+    "delete_description": "Bạn có chắc chắn muốn xóa tồn kho ngày \"{date}\"? Thao tác này không thể hoàn tác."
+  },
+  "room_inventory_form": {
+    "create_title": "Thêm tồn kho",
+    "create_description": "Thiết lập số phòng và giá bán cho một ngày cụ thể.",
+    "update_title": "Cập nhật tồn kho",
+    "update_description": "Cập nhật số phòng, giá bán và trạng thái cho ngày {date}.",
+    "update_description_fallback": "Cập nhật số phòng, giá bán và trạng thái tồn kho.",
+    "date": "Ngày",
+    "date_hint": "Định dạng YYYY-MM-DD",
+    "date_locked_hint": "Ngày là định danh của tồn kho và không thể thay đổi.",
+    "total_rooms": "Tổng số phòng",
+    "total_rooms_placeholder": "Nhập tổng số phòng",
+    "price_per_night": "Giá mỗi đêm (VND)",
+    "price_per_night_placeholder": "Nhập giá mỗi đêm",
+    "price_hint": "Tối thiểu 10.000 ₫.",
+    "is_closed": "Đóng bán",
+    "is_closed_hint": "Khi bật, ngày này sẽ không nhận đặt phòng.",
+    "create_submit": "Thêm tồn kho",
+    "update_submit": "Lưu thay đổi",
+    "creating": "Đang thêm...",
+    "saving": "Đang lưu...",
+    "validation": {
+      "date_invalid": "Vui lòng chọn ngày hợp lệ.",
+      "total_rooms_min": "Tổng số phòng phải lớn hơn hoặc bằng 1.",
+      "price_per_night_min": "Giá mỗi đêm phải lớn hơn hoặc bằng 10.000.",
+      "price_per_night_invalid": "Giá mỗi đêm phải là số không âm với tối đa 2 chữ số thập phân."
     }
   }
 }

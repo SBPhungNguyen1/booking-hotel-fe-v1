@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import type { RoomPartnerItem } from "@/features/rooms/types/room.type";
+import { useParams, useRouter } from "next/navigation";
 
 interface RoomCardProps {
   room: RoomPartnerItem;
@@ -29,6 +30,9 @@ interface RoomCardProps {
   togglingId: string | null;
 }
 
+const INVENTORIES_URI = (hotelId: string, roomId: string) =>
+  `/partner/hotels/${hotelId}/rooms/${roomId}/inventories`;
+
 export function RoomCard({
   room,
   listT,
@@ -42,9 +46,16 @@ export function RoomCard({
   deletingId,
   togglingId,
 }: RoomCardProps) {
+  const t = useTranslations("room_detail");
+  const router = useRouter();
+
+  const params = useParams<{ id: string }>();
+  const hotelId = params.id;
+
   const thumb = room.images?.[0]?.image_url;
   const isActive = room.is_active;
-  const isDisabled = isPending || deletingId === room.id || togglingId === room.id;
+  const isDisabled =
+    isPending || deletingId === room.id || togglingId === room.id;
 
   const handleActivate = () => {
     onActivate(room.id);
@@ -55,9 +66,7 @@ export function RoomCard({
   };
 
   return (
-    <article
-      className="overflow-hidden rounded-xl border border-[#e7e7e7] bg-white shadow-sm dark:border-white/10 dark:bg-[#1c1f26] transition-colors hover:border-[#0071c2] dark:hover:border-blue-500/30"
-    >
+    <article className="overflow-hidden rounded-xl border border-[#e7e7e7] bg-white shadow-sm dark:border-white/10 dark:bg-[#1c1f26] transition-colors hover:border-[#0071c2] dark:hover:border-blue-500/30">
       <div className="relative aspect-[16/9] w-full bg-[#f2f2f2] dark:bg-white/5 overflow-hidden">
         {thumb ? (
           <Image
@@ -172,7 +181,13 @@ export function RoomCard({
                 {tc("actions.more")}
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent>
+            <DropdownMenuContent className="min-w-44">
+              <DropdownMenuItem
+                onClick={() => router.push(INVENTORIES_URI(hotelId, room.id))}
+                disabled={isDisabled}
+              >
+                {t("manage_inventories")}
+              </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => onEdit(room)}
                 disabled={isDisabled}

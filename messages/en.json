@@ -920,7 +920,8 @@
     "updated_at": "Updated at",
     "load_error": "Unable to load room information.",
     "not_found": "Room information could not be found.",
-    "back_to_rooms": "Back to rooms"
+    "back_to_rooms": "Back to rooms",
+    "manage_inventories": "Manage inventory"
   },
   "room_list": {
     "title": "Rooms",
@@ -985,6 +986,65 @@
       "cancel": "Cancel",
       "save": "Save",
       "saving": "Saving..."
+    }
+  },
+  "room_inventory_list": {
+    "title": "Room inventory",
+    "description": "Manage room counts, prices, and availability by date.",
+    "room_context": "Room: {name}",
+    "breadcrumb_hotels": "Hotels",
+    "breadcrumb_rooms": "Rooms",
+    "breadcrumb_inventories": "Inventory",
+    "back_to_room": "Back to room",
+    "create_inventory": "Add inventory",
+    "date": "Date",
+    "total_rooms": "Total rooms",
+    "reserved_rooms": "Reserved rooms",
+    "available_rooms": "Available rooms",
+    "price_per_night": "Price per night",
+    "status": "Status",
+    "closed": "Closed",
+    "available": "Available",
+    "filter_start_date": "Start date",
+    "filter_end_date": "End date",
+    "filter_apply": "Filter",
+    "invalid_range": "The start date must be on or before the end date.",
+    "load_error": "Unable to load inventory. Please try again.",
+    "empty_title": "No inventory yet",
+    "empty_description": "Add inventory for each date to start accepting bookings.",
+    "empty_filtered_title": "No matching inventory",
+    "empty_filtered_description": "No inventory was found for the selected date range.",
+    "create_success": "Inventory added successfully.",
+    "update_success": "Inventory updated successfully.",
+    "delete_success": "Inventory deleted successfully.",
+    "delete_title": "Delete inventory",
+    "delete_description": "Are you sure you want to delete the inventory for \"{date}\"? This action cannot be undone."
+  },
+  "room_inventory_form": {
+    "create_title": "Add inventory",
+    "create_description": "Set the room count and nightly price for a specific date.",
+    "update_title": "Update inventory",
+    "update_description": "Update the room count, nightly price, and status for {date}.",
+    "update_description_fallback": "Update the room count, nightly price, and inventory status.",
+    "date": "Date",
+    "date_hint": "Format: YYYY-MM-DD",
+    "date_locked_hint": "The date identifies this inventory record and cannot be changed.",
+    "total_rooms": "Total rooms",
+    "total_rooms_placeholder": "Enter total rooms",
+    "price_per_night": "Price per night (VND)",
+    "price_per_night_placeholder": "Enter price per night",
+    "price_hint": "Minimum 10,000 ₫.",
+    "is_closed": "Close for bookings",
+    "is_closed_hint": "When enabled, this date will not accept bookings.",
+    "create_submit": "Add inventory",
+    "update_submit": "Save changes",
+    "creating": "Adding...",
+    "saving": "Saving...",
+    "validation": {
+      "date_invalid": "Please select a valid date.",
+      "total_rooms_min": "Total rooms must be at least 1.",
+      "price_per_night_min": "Price per night must be at least 10,000.",
+      "price_per_night_invalid": "Price per night must be a non-negative amount with at most 2 decimal places."
     }
   }
 }

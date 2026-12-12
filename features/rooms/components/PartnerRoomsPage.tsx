@@ -32,6 +32,7 @@ const HOTELS_URI = "/partner/hotels";
 export default function PartnerRoomsPage() {
   const t = useTranslations("room_list");
   const tc = useTranslations("common");
+  const trd = useTranslations("room_detail");
   const params = useParams<{ id: string }>();
   const hotelId = params.id;
   const router = useRouter();
