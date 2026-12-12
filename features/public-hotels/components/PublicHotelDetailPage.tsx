@@ -9,8 +9,13 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import PublicHotelRoomsPreview from "@/features/public-rooms/components/PublicHotelRoomsPreview";
+
 import usePublicHotel from "../hooks/use-public-hotel";
-import { parsePublicHotelState } from "../utils/public-hotel-query";
+import {
+  buildPublicStayQuery,
+  parsePublicHotelState,
+} from "../utils/public-hotel-query";
 import HotelSearchBar from "./HotelSearchBar";
 import PublicHotelAmenities from "./PublicHotelAmenities";
 import PublicHotelBookingCard from "./PublicHotelBookingCard";
@@ -95,6 +100,7 @@ export default function PublicHotelDetailPage() {
   const backHref = searchParamsString
     ? `/hotels?${searchParamsString}`
     : "/hotels";
+  const stayQuery = buildPublicStayQuery(stay);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
@@ -133,6 +139,12 @@ export default function PublicHotelDetailPage() {
           <PublicHotelGallery images={hotel.images ?? []} hotelName={hotel.name} />
 
           <PublicHotelOverview hotel={hotel} />
+
+          <PublicHotelRoomsPreview
+            hotelId={hotel.id}
+            hotelSlug={hotel.slug}
+            stayQuery={stayQuery || undefined}
+          />
 
           <PublicHotelAmenities
             amenities={amenities}

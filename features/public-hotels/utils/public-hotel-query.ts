@@ -104,6 +104,30 @@ export function parsePublicHotelState(
   };
 }
 
+/**
+ * Serializes only the stay-related fields (dates and guests). Used when
+ * navigating from hotel search/detail into the room listing so room filters
+ * do not leak into the property page and vice versa.
+ */
+export function buildPublicStayQuery(
+  state: Pick<
+    PublicHotelSearchState,
+    "check_in_date" | "check_out_date" | "adults" | "children" | "rooms"
+  >
+): string {
+  const params = new URLSearchParams();
+
+  if (state.check_in_date) params.set("check_in_date", state.check_in_date);
+  if (state.check_out_date) params.set("check_out_date", state.check_out_date);
+  if (state.adults !== undefined) params.set("adults", String(state.adults));
+  if (state.children !== undefined) {
+    params.set("children", String(state.children));
+  }
+  if (state.rooms !== undefined) params.set("rooms", String(state.rooms));
+
+  return params.toString();
+}
+
 export function serializePublicHotelState(
   state: PublicHotelSearchState,
   overrides: Partial<PublicHotelSearchState> = {}
