@@ -1,7 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 import {
+  ArrowRight,
   Building2,
   CalendarDays,
   CheckCircle2,
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import type { AvailabilityCheckData } from "../types/room-availability.type";
 import { formatAvailabilityDate } from "../utils/room-availability-format";
@@ -19,11 +22,14 @@ import AvailabilityRoomResultCard from "./AvailabilityRoomResultCard";
 interface AvailabilityCheckResultsProps {
   data: AvailabilityCheckData;
   hotelName: string;
+  /** Booking review URL (or login return URL) shown when the stay is available. */
+  bookingHref?: string;
 }
 
 export default function AvailabilityCheckResults({
   data,
   hotelName,
+  bookingHref,
 }: AvailabilityCheckResultsProps) {
   const t = useTranslations("public_room_availability");
   const locale = useLocale();
@@ -90,13 +96,26 @@ export default function AvailabilityCheckResults({
         </div>
       )}
 
-      <div className="flex items-start gap-2 rounded-[3px] bg-white p-3 text-xs leading-relaxed text-[#595959] shadow-sm dark:bg-[#1c1f26] dark:text-gray-400">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0071c2]" />
-        <p>
-          {data.is_available
-            ? t("next_step_available")
-            : t("next_step_unavailable")}
-        </p>
+      <div className="flex flex-col gap-3 rounded-[3px] bg-white p-3 shadow-sm dark:bg-[#1c1f26] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-2 text-xs leading-relaxed text-[#595959] dark:text-gray-400">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0071c2]" />
+          <p>
+            {data.is_available
+              ? t("next_step_available")
+              : t("next_step_unavailable")}
+          </p>
+        </div>
+
+        {data.is_available && bookingHref && (
+          <Button
+            nativeButton={false}
+            render={<Link href={bookingHref} />}
+            className="w-full shrink-0 bg-[#0071c2] text-white hover:bg-[#005999] sm:w-auto"
+          >
+            {t("proceed_to_booking")}
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        )}
       </div>
     </section>
   );

@@ -10,6 +10,9 @@ import usePublicRoom from "@/features/public-rooms/hooks/use-public-room";
 import { PublicRoomQuery } from "@/features/public-rooms/types/public-room.type";
 import type { PublicRoomItem } from "@/features/public-rooms/types/public-room.type";
 
+import { AuthService } from "@/api/auth-service";
+import { buildBookingCreatePath } from "@/features/bookings/utils/booking-format";
+
 import useRoomAvailability from "../hooks/use-room-availability";
 import type { AvailabilityCheckFormValues } from "../types/room-availability.type";
 import {
@@ -147,6 +150,19 @@ export default function RoomAvailabilitySection({
     lastPayload?.check_in_date === stay.checkInDate &&
     lastPayload?.check_out_date === stay.checkOutDate;
 
+  // Only an available result for the currently displayed stay can proceed
+  // to booking. Unauthenticated users go through login with the booking
+  // review page as the return destination.
+  const bookingHref =
+    result && resultMatchesStay && result.is_available && lastVariables
+      ? (() => {
+          const createPath = buildBookingCreatePath(lastVariables, hotelName);
+          return AuthService.getAccessToken()
+            ? createPath
+            : `/login?returnUrl=${encodeURIComponent(createPath)}`;
+        })()
+      : undefined;
+
   return (
     <section
       id="room-availability"
@@ -224,7 +240,11 @@ export default function RoomAvailabilitySection({
 
       {result && resultMatchesStay && (
         <div className="mt-5">
-          <AvailabilityCheckResults data={result} hotelName={hotelName} />
+          <AvailabilityCheckResults
+            data={result}
+            hotelName={hotelName}
+            bookingHref={bookingHref}
+          />
         </div>
       )}
     </section>

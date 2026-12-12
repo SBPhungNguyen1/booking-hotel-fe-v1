@@ -35,6 +35,7 @@ import {
   parsePublicHotelState,
 } from "@/features/public-hotels/utils/public-hotel-query";
 import RoomAvailabilitySection from "@/features/room-availability/components/RoomAvailabilitySection";
+import ActiveCancellationPolicy from "@/features/cancellations/components/ActiveCancellationPolicy";
 
 import usePublicRoom from "../hooks/use-public-room";
 import { formatRoomPrice } from "../utils/public-room-options";
@@ -224,6 +225,8 @@ export default function PublicRoomDetailPage() {
             <PublicRoomFacts room={room} className="mt-5" />
           </section>
 
+          <ActiveCancellationPolicy />
+
           <RoomAvailabilitySection
             key={room.id}
             hotelId={hotel.id}
@@ -269,15 +272,6 @@ export default function PublicRoomDetailPage() {
             >
               <CalendarDays className="mr-2 h-4 w-4" />
               {t("check_availability")}
-            </Button>
-
-            <Button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-2 w-full"
-            >
-              {t("booking_unavailable")}
             </Button>
 
             <Button
