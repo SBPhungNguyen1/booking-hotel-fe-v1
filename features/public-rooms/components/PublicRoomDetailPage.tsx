@@ -35,6 +35,7 @@ import {
   parsePublicHotelState,
 } from "@/features/public-hotels/utils/public-hotel-query";
 import RoomAvailabilitySection from "@/features/room-availability/components/RoomAvailabilitySection";
+import ActiveCancellationPolicy from "@/features/cancellations/components/ActiveCancellationPolicy";
 
 import usePublicRoom from "../hooks/use-public-room";
 import { formatRoomPrice } from "../utils/public-room-options";
@@ -223,6 +224,8 @@ export default function PublicRoomDetailPage() {
 
             <PublicRoomFacts room={room} className="mt-5" />
           </section>
+
+          <ActiveCancellationPolicy />
 
           <RoomAvailabilitySection
             key={room.id}

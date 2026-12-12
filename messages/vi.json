@@ -1122,5 +1122,136 @@
     "price_summary_nights": "Dựa trên {priced}/{total} đêm có giá.",
     "price_summary_unavailable": "Không có giá theo đêm để ước tính.",
     "price_summary_note": "Chỉ là ước tính dựa trên giá từng đêm hiện có. Đây không phải tổng tiền đặt phòng đã xác nhận."
+  },
+  "cancellation_policy": {
+    "title": "Chính sách hủy phòng",
+    "rules_title": "Quy định hủy phòng",
+    "no_rules": "Chính sách này chưa có quy định hủy phòng nào.",
+    "no_active_policy": "Hiện chưa có chính sách hủy phòng nào được áp dụng.",
+    "load_error": "Không thể tải chính sách hủy phòng. Vui lòng thử lại.",
+    "deadline": "Hủy trước ít nhất {hours} giờ so với giờ nhận phòng",
+    "deadline_zero": "Hủy đến thời điểm nhận phòng",
+    "refund": "Hoàn {percentage}"
+  },
+  "cancellation_policy_list": {
+    "title": "Quản lý chính sách hủy phòng",
+    "subtitle": "Quản lý chính sách hủy phòng toàn hệ thống và các quy định của chính sách. Chỉ một chính sách được áp dụng tại một thời điểm.",
+    "name": "Tên chính sách",
+    "description": "Mô tả",
+    "status": {
+      "active": "Đang áp dụng",
+      "inactive": "Không áp dụng"
+    },
+    "rules_count": "Số quy định",
+    "updated_at": "Ngày cập nhật",
+    "activate": "Áp dụng",
+    "load_error": "Không thể tải danh sách chính sách hủy phòng. Vui lòng thử lại.",
+    "delete_title": "Xóa chính sách hủy phòng",
+    "delete_description": "Bạn có chắc chắn muốn xóa \"{name}\"? Thao tác này không thể hoàn tác.",
+    "delete_success": "Đã xóa chính sách hủy phòng.",
+    "activate_title": "Áp dụng chính sách hủy phòng",
+    "activate_description": "Áp dụng \"{name}\"? Hệ thống sẽ ngừng áp dụng chính sách đang áp dụng hiện tại, nếu có.",
+    "activate_cancel": "Hủy",
+    "activate_confirm": "Áp dụng chính sách",
+    "activating": "Đang áp dụng...",
+    "activate_success": "Đã áp dụng chính sách hủy phòng."
+  },
+  "cancellation_policy_form": {
+    "create": {
+      "title": "Tạo chính sách hủy phòng",
+      "subtitle": "Thêm chính sách hủy phòng toàn hệ thống với ít nhất một quy định.",
+      "submit": "Tạo chính sách",
+      "success": "Đã tạo chính sách hủy phòng."
+    },
+    "update": {
+      "title": "Cập nhật chính sách hủy phòng",
+      "subtitle": "Cập nhật thông tin chính sách và các quy định hủy phòng.",
+      "submit": "Lưu thay đổi",
+      "success": "Đã cập nhật chính sách hủy phòng."
+    },
+    "information": "Thông tin chính sách",
+    "name": "Tên chính sách",
+    "description": "Mô tả",
+    "is_active": "Áp dụng",
+    "is_active_hint": "Chỉ một chính sách được áp dụng tại một thời điểm. Hệ thống sẽ đảm bảo quy định này.",
+    "rules": "Quy định hủy phòng",
+    "rules_hint": "Thiết lập số giờ trước khi nhận phòng mà mỗi mức hoàn tiền áp dụng. Cần ít nhất một quy định.",
+    "add_rule": "Thêm quy định",
+    "remove_rule": "Xóa quy định",
+    "last_rule_hint": "Chính sách phải giữ lại ít nhất một quy định.",
+    "hours_before_checkin": "Số giờ trước khi nhận phòng",
+    "refund_percentage": "Tỷ lệ hoàn tiền (%)",
+    "display_order": "Thứ tự hiển thị",
+    "creating": "Đang tạo...",
+    "updating": "Đang cập nhật...",
+    "back_to_policies": "Quay lại danh sách chính sách hủy phòng",
+    "load_error": "Không thể tải thông tin chính sách hủy phòng.",
+    "placeholders": {
+      "name": "Nhập tên chính sách",
+      "description": "Mô tả các điều kiện hủy phòng"
+    },
+    "validation": {
+      "name_required": "Tên chính sách là bắt buộc.",
+      "description_required": "Mô tả chính sách là bắt buộc.",
+      "rules_required": "Hãy thêm ít nhất một quy định hủy phòng.",
+      "hours_min": "Số giờ trước khi nhận phòng phải là số nguyên lớn hơn hoặc bằng 0.",
+      "refund_range": "Tỷ lệ hoàn tiền phải nằm trong khoảng từ 0 đến 100.",
+      "display_order_min": "Thứ tự hiển thị phải là số nguyên lớn hơn hoặc bằng 0."
+    }
+  },
+  "cancellation_policy_detail": {
+    "subtitle": "Xem chính sách hủy phòng toàn hệ thống và quản lý các quy định hủy phòng.",
+    "information": "Thông tin chính sách",
+    "description": "Mô tả",
+    "status": "Trạng thái",
+    "created_at": "Ngày tạo",
+    "updated_at": "Ngày cập nhật",
+    "rules_title": "Quy định hủy phòng",
+    "no_rules": "Chính sách này chưa có quy định hủy phòng nào.",
+    "deadline": "Hủy trước ít nhất {hours} giờ so với giờ nhận phòng",
+    "deadline_zero": "Hủy đến thời điểm nhận phòng",
+    "refund": "Hoàn {percentage}",
+    "edit": "Sửa chính sách",
+    "activate": "Áp dụng chính sách",
+    "delete_title": "Xóa chính sách hủy phòng",
+    "delete_description": "Bạn có chắc chắn muốn xóa \"{name}\"? Thao tác này không thể hoàn tác.",
+    "delete_success": "Đã xóa chính sách hủy phòng.",
+    "load_error": "Không thể tải thông tin chính sách hủy phòng.",
+    "not_found": "Không tìm thấy chính sách hủy phòng.",
+    "back_to_policies": "Quay lại danh sách chính sách hủy phòng"
+  },
+  "cancellation_policy_rules": {
+    "title": "Quy định hủy phòng",
+    "description": "Các quy định được sắp xếp theo thứ tự hiển thị. Mỗi chính sách cần ít nhất một quy định.",
+    "add": "Thêm quy định",
+    "edit": "Sửa quy định",
+    "delete": "Xóa quy định",
+    "empty": "Chưa có quy định hủy phòng nào.",
+    "load_error": "Không thể tải các quy định hủy phòng. Vui lòng thử lại.",
+    "hours_before_checkin": "Số giờ trước khi nhận phòng",
+    "refund_percentage": "Tỷ lệ hoàn tiền (%)",
+    "display_order": "Thứ tự hiển thị",
+    "updated_at": "Ngày cập nhật",
+    "actions": "Thao tác",
+    "last_rule_hint": "Chính sách phải giữ lại ít nhất một quy định nên không thể xóa quy định cuối cùng.",
+    "delete_title": "Xóa quy định hủy phòng",
+    "delete_description": "Xóa quy định yêu cầu hủy trước {hours} giờ với mức hoàn {refund}?",
+    "delete_success": "Đã xóa quy định hủy phòng.",
+    "form": {
+      "create_title": "Thêm quy định hủy phòng",
+      "create_subtitle": "Thiết lập mốc hủy phòng và tỷ lệ hoàn tiền tương ứng.",
+      "update_title": "Cập nhật quy định hủy phòng",
+      "update_subtitle": "Cập nhật mốc hủy phòng và tỷ lệ hoàn tiền của quy định này.",
+      "create_submit": "Thêm quy định",
+      "update_submit": "Lưu thay đổi",
+      "create_success": "Đã thêm quy định hủy phòng.",
+      "update_success": "Đã cập nhật quy định hủy phòng.",
+      "saving": "Đang lưu..."
+    },
+    "validation": {
+      "hours_min": "Số giờ trước khi nhận phòng phải là số nguyên lớn hơn hoặc bằng 0.",
+      "refund_range": "Tỷ lệ hoàn tiền phải nằm trong khoảng từ 0 đến 100.",
+      "display_order_min": "Thứ tự hiển thị phải là số nguyên lớn hơn hoặc bằng 0."
+    }
   }
 }

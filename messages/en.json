@@ -1122,5 +1122,136 @@
     "price_summary_nights": "Based on {priced} of {total} nights with a price.",
     "price_summary_unavailable": "No nightly prices are available for an estimate.",
     "price_summary_note": "This is an estimate based on the available nightly prices. It is not a confirmed booking total."
+  },
+  "cancellation_policy": {
+    "title": "Cancellation policy",
+    "rules_title": "Cancellation rules",
+    "no_rules": "No cancellation rules are defined for this policy.",
+    "no_active_policy": "A cancellation policy is not available at the moment.",
+    "load_error": "Unable to load the cancellation policy. Please try again.",
+    "deadline": "At least {hours} hours before check-in",
+    "deadline_zero": "Cancellation up to check-in time",
+    "refund": "{percentage} refund"
+  },
+  "cancellation_policy_list": {
+    "title": "Cancellation policy management",
+    "subtitle": "Manage the global cancellation policies and their rules. Only one policy can be active at a time.",
+    "name": "Policy name",
+    "description": "Description",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "rules_count": "Rules",
+    "updated_at": "Updated at",
+    "activate": "Activate",
+    "load_error": "Unable to load cancellation policies. Please try again.",
+    "delete_title": "Delete cancellation policy",
+    "delete_description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+    "delete_success": "Cancellation policy deleted successfully.",
+    "activate_title": "Activate cancellation policy",
+    "activate_description": "Activate \"{name}\"? The backend will deactivate the currently active policy, if any.",
+    "activate_cancel": "Cancel",
+    "activate_confirm": "Activate policy",
+    "activating": "Activating...",
+    "activate_success": "Cancellation policy activated successfully."
+  },
+  "cancellation_policy_form": {
+    "create": {
+      "title": "Create cancellation policy",
+      "subtitle": "Add a global cancellation policy with at least one rule.",
+      "submit": "Create policy",
+      "success": "Cancellation policy created successfully."
+    },
+    "update": {
+      "title": "Update cancellation policy",
+      "subtitle": "Update the policy information and its cancellation rules.",
+      "submit": "Save changes",
+      "success": "Cancellation policy updated successfully."
+    },
+    "information": "Policy information",
+    "name": "Policy name",
+    "description": "Description",
+    "is_active": "Active",
+    "is_active_hint": "Only one policy can be active at a time. The backend enforces this rule.",
+    "rules": "Cancellation rules",
+    "rules_hint": "Define how many hours before check-in each refund applies. At least one rule is required.",
+    "add_rule": "Add rule",
+    "remove_rule": "Remove rule",
+    "last_rule_hint": "A policy must keep at least one rule.",
+    "hours_before_checkin": "Hours before check-in",
+    "refund_percentage": "Refund percentage (%)",
+    "display_order": "Display order",
+    "creating": "Creating...",
+    "updating": "Updating...",
+    "back_to_policies": "Back to cancellation policies",
+    "load_error": "Unable to load the cancellation policy.",
+    "placeholders": {
+      "name": "Enter the policy name",
+      "description": "Describe the cancellation conditions"
+    },
+    "validation": {
+      "name_required": "Policy name is required.",
+      "description_required": "Policy description is required.",
+      "rules_required": "Add at least one cancellation rule.",
+      "hours_min": "Hours before check-in must be a whole number greater than or equal to 0.",
+      "refund_range": "Refund percentage must be between 0 and 100.",
+      "display_order_min": "Display order must be a whole number greater than or equal to 0."
+    }
+  },
+  "cancellation_policy_detail": {
+    "subtitle": "View this global cancellation policy and manage its cancellation rules.",
+    "information": "Policy information",
+    "description": "Description",
+    "status": "Status",
+    "created_at": "Created at",
+    "updated_at": "Updated at",
+    "rules_title": "Cancellation rules",
+    "no_rules": "No cancellation rules are defined for this policy.",
+    "deadline": "At least {hours} hours before check-in",
+    "deadline_zero": "Cancellation up to check-in time",
+    "refund": "{percentage} refund",
+    "edit": "Edit policy",
+    "activate": "Activate policy",
+    "delete_title": "Delete cancellation policy",
+    "delete_description": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+    "delete_success": "Cancellation policy deleted successfully.",
+    "load_error": "Unable to load the cancellation policy.",
+    "not_found": "Cancellation policy could not be found.",
+    "back_to_policies": "Back to cancellation policies"
+  },
+  "cancellation_policy_rules": {
+    "title": "Cancellation rules",
+    "description": "Rules are ordered by display order. Every policy needs at least one rule.",
+    "add": "Add rule",
+    "edit": "Edit rule",
+    "delete": "Delete rule",
+    "empty": "No cancellation rules yet.",
+    "load_error": "Unable to load cancellation rules. Please try again.",
+    "hours_before_checkin": "Hours before check-in",
+    "refund_percentage": "Refund percentage (%)",
+    "display_order": "Display order",
+    "updated_at": "Updated at",
+    "actions": "Actions",
+    "last_rule_hint": "A policy must keep at least one rule, so the last rule cannot be deleted.",
+    "delete_title": "Delete cancellation rule",
+    "delete_description": "Delete the rule requiring {hours} hours before check-in with a {refund} refund?",
+    "delete_success": "Cancellation rule deleted successfully.",
+    "form": {
+      "create_title": "Add cancellation rule",
+      "create_subtitle": "Define a cancellation deadline and its refund percentage.",
+      "update_title": "Update cancellation rule",
+      "update_subtitle": "Update the deadline and refund percentage of this rule.",
+      "create_submit": "Add rule",
+      "update_submit": "Save changes",
+      "create_success": "Cancellation rule added successfully.",
+      "update_success": "Cancellation rule updated successfully.",
+      "saving": "Saving..."
+    },
+    "validation": {
+      "hours_min": "Hours before check-in must be a whole number greater than or equal to 0.",
+      "refund_range": "Refund percentage must be between 0 and 100.",
+      "display_order_min": "Display order must be a whole number greater than or equal to 0."
+    }
   }
 }
