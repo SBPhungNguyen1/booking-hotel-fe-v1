@@ -16,7 +16,7 @@ const roomAvailabilityApi = {
   ): Promise<RoomAvailabilityResponse> => {
     const response = await axiosClient.get<RoomAvailabilityResponse>(
       `/api/public/hotels/${hotelId}/rooms/${roomId}/availability`,
-      { params }
+      { params, skipAuth: true }
     );
 
     return response.data;
@@ -28,7 +28,8 @@ const roomAvailabilityApi = {
   ): Promise<AvailabilityCheckResponse> => {
     const response = await axiosClient.post<AvailabilityCheckResponse>(
       "/api/availability/check",
-      data
+      data,
+      { skipAuth: true }
     );
 
     return response.data;

@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   BedDouble,
   Building2,
+  CalendarDays,
   Info,
   RefreshCw,
   Wallet,
@@ -33,6 +34,7 @@ import {
   buildPublicStayQuery,
   parsePublicHotelState,
 } from "@/features/public-hotels/utils/public-hotel-query";
+import RoomAvailabilitySection from "@/features/room-availability/components/RoomAvailabilitySection";
 
 import usePublicRoom from "../hooks/use-public-room";
 import { formatRoomPrice } from "../utils/public-room-options";
@@ -221,6 +223,18 @@ export default function PublicRoomDetailPage() {
 
             <PublicRoomFacts room={room} className="mt-5" />
           </section>
+
+          <RoomAvailabilitySection
+            key={room.id}
+            hotelId={hotel.id}
+            hotelName={hotel.name}
+            room={room}
+            initialCheckInDate={hotelStayState.check_in_date}
+            initialCheckOutDate={hotelStayState.check_out_date}
+            initialRooms={hotelStayState.rooms}
+            initialAdults={hotelStayState.adults}
+            initialChildren={hotelStayState.children}
+          />
         </div>
 
         <aside className="lg:sticky lg:top-20">
@@ -249,10 +263,19 @@ export default function PublicRoomDetailPage() {
             </div>
 
             <Button
+              nativeButton={false}
+              render={<a href="#room-availability" />}
+              className="mt-4 w-full bg-[#0071c2] text-white hover:bg-[#005999]"
+            >
+              <CalendarDays className="mr-2 h-4 w-4" />
+              {t("check_availability")}
+            </Button>
+
+            <Button
               type="button"
               disabled
               aria-disabled="true"
-              className="mt-4 w-full"
+              className="mt-2 w-full"
             >
               {t("booking_unavailable")}
             </Button>
