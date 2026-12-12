@@ -58,11 +58,13 @@ export interface ProtectedArea {
   roles: string[];
 }
 
-// ADMIN routes require ADMIN; PARTNER routes require PARTNER. A user with both
-// roles can access both.
+// ADMIN routes require ADMIN; PARTNER routes require PARTNER; CUSTOMER routes
+// require CUSTOMER. A user with multiple roles can access every area allowed
+// by their roles.
 export const PROTECTED_AREAS: ProtectedArea[] = [
   { prefix: "/admin", roles: ["ADMIN"] },
   { prefix: "/partner", roles: ["PARTNER"] },
+  { prefix: "/customer", roles: ["CUSTOMER"] },
 ];
 
 // ========================

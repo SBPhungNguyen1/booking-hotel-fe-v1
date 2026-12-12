@@ -275,15 +275,6 @@ export default function PublicRoomDetailPage() {
             </Button>
 
             <Button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-2 w-full"
-            >
-              {t("booking_unavailable")}
-            </Button>
-
-            <Button
               nativeButton={false}
               render={<Link href={roomsHref} />}
               variant="outline"

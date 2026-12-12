@@ -60,6 +60,21 @@ export const LoginPage = () => {
         // works.
         await SessionService.establish(response.data.access_token);
 
+        // Optional internal return destination (e.g. a booking in progress).
+        // The Proxy still enforces role access for the target area.
+        const returnUrl = new URLSearchParams(window.location.search).get(
+          "returnUrl"
+        );
+
+        if (
+          returnUrl &&
+          returnUrl.startsWith("/") &&
+          !returnUrl.startsWith("//")
+        ) {
+          router.push(returnUrl);
+          return;
+        }
+
         const roles = response.data.user.roles.map((item) => item.name);
 
         if (roles.includes("ADMIN")) {

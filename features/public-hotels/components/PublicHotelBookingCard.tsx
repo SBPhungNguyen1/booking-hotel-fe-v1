@@ -104,10 +104,6 @@ export default function PublicHotelBookingCard({
         <p>{t("booking_hint")}</p>
       </div>
 
-      <Button type="button" disabled className="mt-4 w-full" aria-disabled="true">
-        {t("booking_unavailable")}
-      </Button>
-
       <Button
         nativeButton={false}
         render={<Link href={browseQuery} />}

@@ -32,7 +32,7 @@ const redirectToNotFound = (request: NextRequest) =>
   NextResponse.redirect(new URL("/404", request.url));
 
 /**
- * Server-side guard for the admin and partner areas.
+ * Server-side guard for the admin, partner and customer areas.
  *
  * Cookie *existence* is never enough. The access token is verified either
  * locally (when the shared JWT secret is configured) or by the backend, and
@@ -101,5 +101,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/partner/:path*"],
+  matcher: ["/admin/:path*", "/partner/:path*", "/customer/:path*"],
 };
