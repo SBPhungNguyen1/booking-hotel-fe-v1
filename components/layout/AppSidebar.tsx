@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   BookOpen,
+  Calendar,
   ChevronRight,
   ChevronsUpDown,
   Command,
@@ -75,6 +76,16 @@ const navMain: NavItem[] = [
     title: "Dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Booking Management",
+    href: "/admin/bookings",
+    icon: Calendar,
+  },
+  {
+    title: "Booking Management",
+    href: "/partner/bookings",
+    icon: Calendar,
   },
   {
     title: "Playground",
@@ -296,7 +307,10 @@ export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
                     <SidebarMenuButton
                       tooltip={item.title}
                       render={<Link href={item.href} />}
-                      isActive={pathname === item.href}
+                      isActive={
+                        pathname === item.href ||
+                        pathname.startsWith(`${item.href}/`)
+                      }
                       onClick={handleNavigate}
                     >
                       <item.icon />

@@ -7,7 +7,6 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   AlertTriangle,
   ArrowLeft,
-  BedDouble,
   CalendarDays,
   History,
   Info,
@@ -15,7 +14,6 @@ import {
   RefreshCw,
   ShieldCheck,
   UserRound,
-  Users,
   Wallet,
   XCircle,
 } from "lucide-react";
@@ -25,9 +23,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import {
   formatAvailabilityDate,
-  formatAvailabilityDateShort,
   getStayNights,
 } from "@/features/room-availability/utils/room-availability-format";
+import BookingItemsSection from "@/features/booking-items/components/BookingItemsSection";
 
 import { useBooking } from "../hooks/use-booking";
 import {
@@ -179,82 +177,12 @@ export default function BookingDetailPage() {
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-5">
-          <DetailSection
-            icon={<BedDouble className="h-5 w-5 text-[#0071c2]" />}
+          <BookingItemsSection
+            bookingId={bookingId}
+            currency={booking.currency}
+            initialItems={booking.items}
             title={t("detail.room_details")}
-          >
-            <div className="space-y-5">
-              {booking.items.map((item) => (
-                <article
-                  key={item.id}
-                  className="rounded-md border border-[#e7e7e7] p-4 dark:border-white/10"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-[#1a1a1a] dark:text-gray-50">
-                        {item.room_name_snapshot}
-                      </h3>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#595959] dark:text-gray-400">
-                        <span>
-                          {t("fields.quantity")}: {item.quantity}
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Users className="h-3.5 w-3.5 text-[#0071c2]" />
-                          {t("quote.guests_summary", {
-                            adults: item.adults,
-                            children: item.children,
-                          })}
-                        </span>
-                        <span>
-                          {t("fields.unit_price")}:{" "}
-                          {formatBookingMoney(
-                            item.unit_price_snapshot,
-                            booking.currency
-                          )}
-                        </span>
-                      </p>
-                    </div>
-
-                    <p className="text-sm font-bold text-[#1a1a1a] dark:text-gray-50">
-                      {formatBookingMoney(item.subtotal, booking.currency)}
-                    </p>
-                  </div>
-
-                  <h4 className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#595959] dark:text-gray-400">
-                    {t("detail.nightly_breakdown")}
-                  </h4>
-
-                  <ul className="mt-2 divide-y divide-[#e7e7e7] dark:divide-white/10">
-                    {item.nights.map((night) => (
-                      <li
-                        key={night.id}
-                        className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"
-                      >
-                        <span className="font-medium text-[#262626] dark:text-gray-200">
-                          {formatAvailabilityDateShort(night.stay_date, locale)}
-                        </span>
-                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className="text-xs text-[#595959] dark:text-gray-400">
-                            {formatBookingMoney(
-                              night.unit_price,
-                              booking.currency
-                            )}{" "}
-                            × {night.quantity}
-                          </span>
-                          <span className="font-semibold text-[#1a1a1a] dark:text-gray-50">
-                            {formatBookingMoney(
-                              night.subtotal,
-                              booking.currency
-                            )}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </DetailSection>
+          />
 
           <DetailSection
             icon={<ShieldCheck className="h-5 w-5 text-[#0071c2]" />}
