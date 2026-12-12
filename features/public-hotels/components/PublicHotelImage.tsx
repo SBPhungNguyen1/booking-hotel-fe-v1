@@ -10,6 +10,8 @@ interface PublicHotelImageProps {
   alt: string;
   sizes?: string;
   className?: string;
+  /** Overrides the default "no photo" label (e.g. for room images). */
+  fallbackLabel?: string;
 }
 
 export default function PublicHotelImage({
@@ -17,6 +19,7 @@ export default function PublicHotelImage({
   alt,
   sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw",
   className = "object-cover",
+  fallbackLabel,
 }: PublicHotelImageProps) {
   const t = useTranslations("public_hotel");
   const [failed, setFailed] = useState(false);
@@ -35,7 +38,9 @@ export default function PublicHotelImage({
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#f2f2f2] text-[#8a8a8a] dark:bg-white/5 dark:text-gray-400">
         <ImageOff className="h-7 w-7" />
-        <span className="px-2 text-center text-xs">{t("no_image")}</span>
+        <span className="px-2 text-center text-xs">
+          {fallbackLabel ?? t("no_image")}
+        </span>
       </div>
     );
   }
