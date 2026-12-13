@@ -80,6 +80,16 @@ const navMain: NavItem[] = [
     icon: LayoutDashboard,
   },
   {
+    title: "Admin Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "Partner Dashboard",
+    href: "/partner/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
     title: "Booking Management",
     href: "/admin/bookings",
     icon: Calendar,
@@ -234,12 +244,13 @@ export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
   const navItems: NavItem[] = [
     navMain[0],
     navMain[1],
+    navMain[2],
     {
       title: tRefund("title"),
       href: "/admin/refunds",
       icon: Undo2,
     },
-    ...navMain.slice(2),
+    ...navMain.slice(3),
   ];
 
   const { isMobile, setOpenMobile } = useSidebar();

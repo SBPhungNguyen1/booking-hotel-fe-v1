@@ -14,6 +14,7 @@ import useAuth from "../hooks/use-auth";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import ErrorInput from "@/components/ErrorInput";
+import { Button } from "@/components/ui/button";
 
 // Color Booking.com
 const BOOKING_NAVY = "#003580";
@@ -57,9 +58,6 @@ export const RegisterPage = () => {
       },
     });
   };
-
-  const inputClass =
-    "h-11 rounded-[3px] border-[#868686] bg-white px-3 text-base shadow-none focus-visible:border-[#0071c2] focus-visible:ring-2 focus-visible:ring-[#0071c2]/30";
 
   const passwordToggleClass =
     "absolute right-3 top-1/2 -translate-y-1/2 text-[#595959] hover:text-[#1a1a1a]";
@@ -122,7 +120,6 @@ export const RegisterPage = () => {
                 type="text"
                 placeholder="Enter your full name"
                 autoComplete="name"
-                className={inputClass}
                 {...register("full_name")}
               />
 
@@ -140,7 +137,6 @@ export const RegisterPage = () => {
                 type="email"
                 placeholder="Enter your email address"
                 autoComplete="email"
-                className={inputClass}
                 {...register("email")}
               />
 
@@ -159,7 +155,6 @@ export const RegisterPage = () => {
                 placeholder="Enter your 10-digit phone number"
                 autoComplete="tel"
                 maxLength={10}
-                className={inputClass}
                 {...register("phone")}
               />
 
@@ -178,7 +173,7 @@ export const RegisterPage = () => {
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   autoComplete="new-password"
-                  className={`${inputClass} pr-11`}
+                  className={`pr-11`}
                   {...register("password")}
                 />
 
@@ -214,7 +209,7 @@ export const RegisterPage = () => {
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
-                  className={`${inputClass} pr-11`}
+                  className={`pr-11`}
                   {...register("confirm_password")}
                 />
 
@@ -240,10 +235,10 @@ export const RegisterPage = () => {
             </div>
 
             {/* Register button */}
-            <button
+            <Button
               type="submit"
               disabled={isPending}
-              className="h-11 w-full rounded-[3px] text-base font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-70 mt-2"
+              className="w-full text-base font-semibold mt-2"
               style={{ backgroundColor: BOOKING_BLUE }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = BOOKING_BLUE_HOVER;
@@ -253,7 +248,7 @@ export const RegisterPage = () => {
               }}
             >
               {isPending ? "Creating account..." : "Create account"}
-            </button>
+            </Button>
           </form>
 
           {/* Login link */}

@@ -1852,5 +1852,111 @@
         "processed_at": "Processed at"
       }
     }
+  },
+  "admin_dashboard": {
+    "title": "Admin dashboard",
+    "description": "Platform overview: users, hotels, bookings and revenue.",
+    "refresh": "Refresh",
+    "filters_title": "Date range",
+    "filter_from": "From date",
+    "filter_to": "To date",
+    "apply_filters": "Apply filters",
+    "clear_filters": "Clear filters",
+    "invalid_range": "The \"to\" date must be on or after the \"from\" date.",
+    "load_error": "Unable to load the admin dashboard. Please try again.",
+    "section_overview": "Overview",
+    "section_charts": "Charts",
+    "charts": {
+      "booking_trend": "Booking trend",
+      "revenue_trend": "Revenue trend",
+      "revenue_by_month": "Revenue by month",
+      "revenue_by_currency": "Revenue by currency",
+      "booking_status": "Booking status",
+      "payment_status": "Payment status",
+      "payment_method": "Payment method",
+      "successful_payments_by_currency": "Successful payments by currency",
+      "hotel_status": "Hotel status"
+    },
+    "payment_methods": {
+      "MOCK": "Mock",
+      "CASH": "Cash",
+      "STRIPE": "Card online",
+      "MOMO": "MoMo"
+    },
+    "kpi": {
+      "total_users": "Total users",
+      "total_customers": "Total customers",
+      "total_partners": "Total partners",
+      "total_hotels": "Total hotels",
+      "total_bookings": "Total bookings",
+      "period_bookings": "Bookings in period",
+      "pending_bookings": "Pending bookings",
+      "confirmed_bookings": "Confirmed bookings",
+      "completed_bookings": "Completed bookings",
+      "cancelled_bookings": "Cancelled bookings",
+      "period_successful_payments": "Successful payments in period",
+      "revenue": "Revenue"
+    },
+    "recent_bookings_title": "Recent bookings",
+    "top_hotels_title": "Top hotels",
+    "top_hotels_bookings": "bookings",
+    "view_all_bookings": "View all bookings",
+    "view_all_hotels": "View all hotels",
+    "empty_title": "No data available",
+    "empty_description": "No data is available for the selected filters.",
+    "not_available": "N/A"
+  },
+  "partner_dashboard": {
+    "title": "Partner dashboard",
+    "description": "Overview of the hotels, bookings and revenue owned by the signed-in partner.",
+    "refresh": "Refresh",
+    "filters_title": "Date range",
+    "filter_from": "From date",
+    "filter_to": "To date",
+    "apply_filters": "Apply filters",
+    "clear_filters": "Clear filters",
+    "invalid_range": "The \"to\" date must be on or after the \"from\" date.",
+    "load_error": "Unable to load the partner dashboard. Please try again.",
+    "section_overview": "Overview",
+    "section_charts": "Charts",
+    "charts": {
+      "booking_trend": "Booking trend",
+      "revenue_trend": "Revenue trend",
+      "revenue_by_month": "Revenue by month",
+      "revenue_by_currency": "Revenue by currency",
+      "booking_status": "Booking status",
+      "payment_status": "Payment status",
+      "payment_method": "Payment method",
+      "successful_payments_by_currency": "Successful payments by currency",
+      "hotel_status": "Hotel status",
+      "hotel_performance": "Hotel performance"
+    },
+    "payment_methods": {
+      "MOCK": "Mock",
+      "CASH": "Cash",
+      "STRIPE": "Card online",
+      "MOMO": "MoMo"
+    },
+    "kpi": {
+      "total_hotels": "Total hotels",
+      "active_hotels": "Active hotels",
+      "total_bookings": "Total bookings",
+      "period_bookings": "Bookings in period",
+      "pending_bookings": "Pending bookings",
+      "confirmed_bookings": "Confirmed bookings",
+      "completed_bookings": "Completed bookings",
+      "cancelled_bookings": "Cancelled bookings",
+      "period_successful_payments": "Successful payments in period",
+      "revenue": "Revenue"
+    },
+    "recent_bookings_title": "Recent bookings",
+    "top_hotels_title": "Top hotels",
+    "top_hotels_bookings": "bookings",
+    "view_all_bookings": "View all bookings",
+    "view_all_hotels": "View all hotels",
+    "hotel_performance_bookings": "bookings",
+    "empty_title": "No data available",
+    "empty_description": "No data is available for the selected filters.",
+    "not_available": "N/A"
   }
 }

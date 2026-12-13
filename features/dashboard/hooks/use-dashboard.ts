@@ -6,23 +6,19 @@ import { PartnerDashboardQuery } from "../types/partner-dashboard.type";
 export const ADMIN_DASHBOARD_QUERY_KEY = "admin-dashboard";
 export const PARTNER_DASHBOARD_QUERY_KEY = "partner-dashboard";
 
-export const useDashboard = () => {
-  // Admin dashboard
-  const useAdminDashboard = (query?: AdminDashboardQuery) =>
-    useQuery({
-      queryKey: [ADMIN_DASHBOARD_QUERY_KEY, query],
-      queryFn: () => dashboardApi.getAdminDashboard(query),
-    });
+export const useAdminDashboard = (query?: AdminDashboardQuery) =>
+  useQuery({
+    queryKey: [ADMIN_DASHBOARD_QUERY_KEY, query],
+    queryFn: () => dashboardApi.getAdminDashboard(query),
+  });
 
-  // Partner dashboard
-  const usePartnerDashboard = (query?: PartnerDashboardQuery) =>
-    useQuery({
-      queryKey: [PARTNER_DASHBOARD_QUERY_KEY, query],
-      queryFn: () => dashboardApi.getPartnerDashboard(query),
-    });
+export const usePartnerDashboard = (query?: PartnerDashboardQuery) =>
+  useQuery({
+    queryKey: [PARTNER_DASHBOARD_QUERY_KEY, query],
+    queryFn: () => dashboardApi.getPartnerDashboard(query),
+  });
 
-  return {
-    useAdminDashboard,
-    usePartnerDashboard,
-  };
-};
+export const useDashboard = () => ({
+  useAdminDashboard,
+  usePartnerDashboard,
+});

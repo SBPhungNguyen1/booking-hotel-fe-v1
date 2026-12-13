@@ -1,5 +1,5 @@
-import React from "react";
+import AdminDashboardPage from "@/features/admin-dashboard/components/AdminDashboardPage";
 
-export default function Dashboard() {
-  return <div> Dashboard </div>;
+export default function AdminDashboard() {
+  return <AdminDashboardPage />;
 }

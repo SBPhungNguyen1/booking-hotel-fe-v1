@@ -1852,5 +1852,111 @@
         "processed_at": "Ngày xử lý"
       }
     }
+  },
+  "admin_dashboard": {
+    "title": "Bảng điều khiển quản trị",
+    "description": "Tổng quan nền tảng: người dùng, khách sạn, đặt phòng và doanh thu.",
+    "refresh": "Làm mới",
+    "filters_title": "Khoảng ngày",
+    "filter_from": "Từ ngày",
+    "filter_to": "Đến ngày",
+    "apply_filters": "Áp dụng bộ lọc",
+    "clear_filters": "Xóa bộ lọc",
+    "invalid_range": "Ngày \"đến\" phải lớn hơn hoặc bằng ngày \"từ\".",
+    "load_error": "Không thể tải bảng điều khiển quản trị. Vui lòng thử lại.",
+    "section_overview": "Tổng quan",
+    "section_charts": "Biểu đồ",
+    "charts": {
+      "booking_trend": "Xu hướng đặt phòng",
+      "revenue_trend": "Xu hướng doanh thu",
+      "revenue_by_month": "Doanh thu theo tháng",
+      "revenue_by_currency": "Doanh thu theo loại tiền tệ",
+      "booking_status": "Trạng thái đặt phòng",
+      "payment_status": "Trạng thái thanh toán",
+      "payment_method": "Phương thức thanh toán",
+      "successful_payments_by_currency": "Thanh toán thành công theo loại tiền tệ",
+      "hotel_status": "Trạng thái khách sạn"
+    },
+    "payment_methods": {
+      "MOCK": "Thanh toán thử nghiệm",
+      "CASH": "Tiền mặt",
+      "STRIPE": "Thẻ trực tuyến",
+      "MOMO": "MoMo"
+    },
+    "kpi": {
+      "total_users": "Tổng số người dùng",
+      "total_customers": "Tổng số khách hàng",
+      "total_partners": "Tổng số đối tác",
+      "total_hotels": "Tổng số khách sạn",
+      "total_bookings": "Tổng số đặt phòng",
+      "period_bookings": "Đặt phòng trong khoảng thời gian",
+      "pending_bookings": "Đặt phòng đang chờ",
+      "confirmed_bookings": "Đặt phòng đã xác nhận",
+      "completed_bookings": "Đặt phòng đã hoàn tất",
+      "cancelled_bookings": "Đặt phòng đã hủy",
+      "period_successful_payments": "Thanh toán thành công trong khoảng thời gian",
+      "revenue": "Doanh thu"
+    },
+    "recent_bookings_title": "Đặt phòng gần đây",
+    "top_hotels_title": "Top khách sạn",
+    "top_hotels_bookings": "đặt phòng",
+    "view_all_bookings": "Xem tất cả đặt phòng",
+    "view_all_hotels": "Xem tất cả khách sạn",
+    "empty_title": "Không có dữ liệu",
+    "empty_description": "Không có dữ liệu cho khoảng ngày đã chọn.",
+    "not_available": "N/A"
+  },
+  "partner_dashboard": {
+    "title": "Bảng điều khiển đối tác",
+    "description": "Tổng quan các khách sạn, đặt phòng và doanh thu do đối tác đăng nhập sở hữu.",
+    "refresh": "Làm mới",
+    "filters_title": "Khoảng ngày",
+    "filter_from": "Từ ngày",
+    "filter_to": "Đến ngày",
+    "apply_filters": "Áp dụng bộ lọc",
+    "clear_filters": "Xóa bộ lọc",
+    "invalid_range": "Ngày \"đến\" phải lớn hơn hoặc bằng ngày \"từ\".",
+    "load_error": "Không thể tải bảng điều khiển đối tác. Vui lòng thử lại.",
+    "section_overview": "Tổng quan",
+    "section_charts": "Biểu đồ",
+    "charts": {
+      "booking_trend": "Xu hướng đặt phòng",
+      "revenue_trend": "Xu hướng doanh thu",
+      "revenue_by_month": "Doanh thu theo tháng",
+      "revenue_by_currency": "Doanh thu theo loại tiền tệ",
+      "booking_status": "Trạng thái đặt phòng",
+      "payment_status": "Trạng thái thanh toán",
+      "payment_method": "Phương thức thanh toán",
+      "successful_payments_by_currency": "Thanh toán thành công theo loại tiền tệ",
+      "hotel_status": "Trạng thái khách sạn",
+      "hotel_performance": "Hiệu suất khách sạn"
+    },
+    "payment_methods": {
+      "MOCK": "Thanh toán thử nghiệm",
+      "CASH": "Tiền mặt",
+      "STRIPE": "Thẻ trực tuyến",
+      "MOMO": "MoMo"
+    },
+    "kpi": {
+      "total_hotels": "Tổng số khách sạn",
+      "active_hotels": "Khách sạn đang hoạt động",
+      "total_bookings": "Tổng số đặt phòng",
+      "period_bookings": "Đặt phòng trong khoảng thời gian",
+      "pending_bookings": "Đặt phòng đang chờ",
+      "confirmed_bookings": "Đặt phòng đã xác nhận",
+      "completed_bookings": "Đặt phòng đã hoàn tất",
+      "cancelled_bookings": "Đặt phòng đã hủy",
+      "period_successful_payments": "Thanh toán thành công trong khoảng thời gian",
+      "revenue": "Doanh thu"
+    },
+    "recent_bookings_title": "Đặt phòng gần đây",
+    "top_hotels_title": "Top khách sạn",
+    "top_hotels_bookings": "đặt phòng",
+    "view_all_bookings": "Xem tất cả đặt phòng",
+    "view_all_hotels": "Xem tất cả khách sạn",
+    "hotel_performance_bookings": "đặt phòng",
+    "empty_title": "Không có dữ liệu",
+    "empty_description": "Không có dữ liệu cho khoảng ngày đã chọn.",
+    "not_available": "N/A"
   }
 }
