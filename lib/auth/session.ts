@@ -65,6 +65,10 @@ export const PROTECTED_AREAS: ProtectedArea[] = [
   { prefix: "/admin", roles: ["ADMIN"] },
   { prefix: "/partner", roles: ["PARTNER"] },
   { prefix: "/customer", roles: ["CUSTOMER"] },
+  { prefix: "/account", roles: ["ADMIN", "PARTNER", "CUSTOMER"] },
+  // Stripe redirects customers back to the backend-configured
+  // STRIPE_SUCCESS_URL / STRIPE_CANCEL_URL paths, outside /customer.
+  { prefix: "/bookings/payment", roles: ["CUSTOMER"] },
 ];
 
 // ========================

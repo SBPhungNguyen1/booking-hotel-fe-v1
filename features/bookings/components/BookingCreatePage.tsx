@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -68,7 +68,46 @@ export default function BookingCreatePage() {
       : undefined,
   });
 
-  const quote = quoteMutation.isSuccess ? quoteMutation.data?.data : undefined;
+  // The page instance is preserved across client-side navigations that only
+  // change search params (e.g. back/forward to a previous create URL), while
+  // RHF applies defaultValues only on mount. Re-sync the intent fields
+  // whenever the URL intent changes so the submitted payload can never carry
+  // dates/items from a previous attempt; typed guest details are preserved.
+  const syncedParamsRef = useRef(searchParamsString);
+
+  useEffect(() => {
+    if (syncedParamsRef.current === searchParamsString) return;
+    syncedParamsRef.current = searchParamsString;
+
+    if (!intent) return;
+
+    const guestValues = form.getValues([
+      "guest_name",
+      "guest_email",
+      "guest_phone",
+      "special_requests",
+    ]);
+
+    form.reset({
+      ...intent.quote,
+      guest_name: guestValues[0] ?? "",
+      guest_email: guestValues[1] ?? "",
+      guest_phone: guestValues[2] ?? "",
+      special_requests: guestValues[3] ?? "",
+    });
+  }, [intent, searchParamsString, form]);
+
+  // Only expose the quote that was requested for the current intent. A quote
+  // from a previous set of URL params must never be displayed or submitted.
+  const quoteForCurrentIntent =
+    quoteMutation.isSuccess &&
+    quoteMutation.variables &&
+    JSON.stringify(quoteMutation.variables) ===
+      JSON.stringify(intent?.quote)
+      ? quoteMutation.data?.data
+      : undefined;
+
+  const quote = quoteForCurrentIntent;
   const isQuotePending = quoteMutation.isPending;
   const isCreatePending = createMutation.isPending;
   const canSubmit = Boolean(quote?.is_available) && !isCreatePending;
@@ -99,8 +138,14 @@ export default function BookingCreatePage() {
     const specialRequests = values.special_requests?.trim();
 
     try {
+      // Intent fields always come from the current URL intent, never from
+      // possibly-stale form state. Only guest fields are taken from the form.
+      // No prices are sent: the backend calculates and persists all amounts.
       const response = await createMutation.mutateAsync({
-        ...values,
+        ...intent.quote,
+        guest_name: values.guest_name,
+        guest_email: values.guest_email,
+        guest_phone: values.guest_phone,
         special_requests: specialRequests ? specialRequests : undefined,
       });
 

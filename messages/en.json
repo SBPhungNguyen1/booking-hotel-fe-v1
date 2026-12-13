@@ -1284,6 +1284,10 @@
       "cancellation_fee": "Cancellation fee",
       "refundable_amount": "Refundable amount",
       "payment_status": "Payment status",
+      "payment_method": "Payment method",
+      "amount": "Amount",
+      "paid_at": "Paid at",
+      "transaction_reference": "Transaction reference",
       "booking_status": "Booking status",
       "created_at": "Created at",
       "guest_name": "Guest name",
@@ -1389,6 +1393,52 @@
       "confirm": "Yes, cancel booking",
       "cancelling": "Cancelling...",
       "success": "Booking cancelled successfully."
+    },
+    "payment": {
+      "title": "Payment",
+      "description": "Your booking is saved. Choose how you would like to pay; the amount below is set by the property.",
+      "method_label": "Payment method",
+      "methods": {
+        "CASH": "Cash at the property",
+        "STRIPE": "Card online"
+      },
+      "method_cash_hint": "Your booking is confirmed and you pay in cash when you arrive. The payment stays pending until the property collects it — this does not mean you have already paid.",
+      "method_stripe_hint": "Continue to secure online card payment. Your booking is confirmed only after the payment provider confirms the payment.",
+      "total_to_pay": "Total to pay",
+      "amount_note": "The amount and currency are determined by the property.",
+      "initiate": "Initiate payment",
+      "initiating": "Processing...",
+      "cash_success": "Cash payment selected. Please pay at the property when you arrive.",
+      "cash_pending_notice": "You chose to pay at the property. Your booking is confirmed, but payment is still pending until the property collects the cash.",
+      "stripe_pending_notice": "An online payment is in progress for this booking. If you did not finish it, you can continue to the payment page.",
+      "pending_notice": "A payment is in progress for this booking.",
+      "continue_stripe": "Continue to online payment",
+      "already_paid_notice": "This booking has been paid.",
+      "expired_notice": "This booking has expired and can no longer be paid for.",
+      "not_payable_notice": "This booking can no longer be paid for in its current status.",
+      "history_title": "Payment history",
+      "no_payments": "No payment attempts yet.",
+      "load_payments_error": "Could not load payment information. Please try again.",
+      "missing_payment_url": "The payment provider did not return a payment link. Please try again."
+    },
+    "payment_result": {
+      "success_title": "Payment successful",
+      "success_description": "Your payment has been confirmed by the payment provider.",
+      "pending_title": "Confirming your payment",
+      "pending_description": "We are waiting for the payment provider to confirm your payment. This page updates automatically — please do not pay again.",
+      "pending_still": "Your payment is still being confirmed. You can refresh the status manually, or check again later from the booking detail.",
+      "failed_title": "Payment was not completed",
+      "failed_description": "The payment provider reported that this payment did not succeed. If the booking is still payable, you can try paying again from the booking detail.",
+      "refunded_title": "Payment refunded",
+      "refunded_description": "This payment was refunded. Please check the booking detail for the current status.",
+      "cancel_title": "Checkout cancelled",
+      "cancel_description": "You cancelled or did not complete the online checkout. Cancelling does not by itself mean the payment failed — the status shown below is the one recorded by the backend.",
+      "unknown_title": "We could not verify this payment here",
+      "unknown_description": "We could not link this return to a payment. Please open your booking from My bookings to see its current payment status.",
+      "load_error": "Could not load the latest payment status. Please try again.",
+      "refresh_status": "Refresh status",
+      "view_booking": "View booking detail",
+      "go_my_bookings": "Go to My bookings"
     },
     "validation": {
       "guest_name_required": "Guest name is required.",
@@ -1537,6 +1587,37 @@
       "cannot_complete": "Completion unavailable",
       "cannot_complete_hint": "This booking cannot be marked as completed in its current state."
     },
+    "payments": {
+      "title": "Payments",
+      "description": "Payments recorded for this booking. Confirm a cash payment once it has been received from the customer.",
+      "loading": "Loading payments...",
+      "load_error": "Could not load payments for this booking. Please try again.",
+      "empty_title": "No payments yet",
+      "empty_description": "No payment records are available for this booking.",
+      "fields": {
+        "payment_method": "Payment method",
+        "amount": "Amount",
+        "currency": "Currency",
+        "payment_status": "Payment status",
+        "transaction_reference": "Transaction reference",
+        "created_at": "Created at",
+        "paid_at": "Paid at",
+        "collected_at": "Collected at",
+        "failure_reason": "Failure reason"
+      },
+      "methods": {
+        "CASH": "Cash",
+        "STRIPE": "Card online",
+        "MOMO": "MoMo"
+      },
+      "confirm_cash": "Confirm Cash",
+      "confirm_cash_title": "Confirm cash payment?",
+      "confirm_cash_description": "Confirm that this cash payment has been received and should be marked as successful.",
+      "confirm_cash_confirm": "Confirm cash collected",
+      "confirm_cash_confirming": "Confirming...",
+      "confirm_cash_success": "Cash payment confirmed successfully.",
+      "confirm_cash_error": "Could not confirm this cash payment. Please try again."
+    },
     "quote": {
       "nights_count": "{count} nights",
       "guests_summary": "{adults, plural, =1 {1 adult} other {# adults}} · {children, plural, =1 {1 child} other {# children}}"
@@ -1646,6 +1727,37 @@
       "confirm": "Yes, cancel booking",
       "cancelling": "Cancelling...",
       "success": "Booking cancelled successfully."
+    },
+    "payments": {
+      "title": "Payments",
+      "description": "Payments recorded for this booking. Confirm a cash payment once you have collected the money from the customer.",
+      "loading": "Loading payments...",
+      "load_error": "Could not load payments for this booking. Please try again.",
+      "empty_title": "No payments yet",
+      "empty_description": "No payment records are available for this booking.",
+      "fields": {
+        "payment_method": "Payment method",
+        "amount": "Amount",
+        "currency": "Currency",
+        "payment_status": "Payment status",
+        "transaction_reference": "Transaction reference",
+        "created_at": "Created at",
+        "paid_at": "Paid at",
+        "collected_at": "Collected at",
+        "failure_reason": "Failure reason"
+      },
+      "methods": {
+        "CASH": "Cash",
+        "STRIPE": "Card online",
+        "MOMO": "MoMo"
+      },
+      "confirm_cash": "Confirm Cash",
+      "confirm_cash_title": "Confirm cash payment?",
+      "confirm_cash_description": "Confirm that you have received this cash payment from the customer. This action will update the payment status.",
+      "confirm_cash_confirm": "Confirm cash collected",
+      "confirm_cash_confirming": "Confirming...",
+      "confirm_cash_success": "Cash payment confirmed successfully.",
+      "confirm_cash_error": "Could not confirm this cash payment. Please try again."
     }
   }
 }

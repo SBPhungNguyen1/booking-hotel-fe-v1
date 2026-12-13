@@ -41,6 +41,7 @@ import {
 import CancellationPolicySnapshot from "@/features/bookings/components/CancellationPolicySnapshot";
 
 import { usePartnerBooking } from "../hooks/use-partner-booking";
+import PartnerBookingPayments from "@/features/partner-payments/components/PartnerBookingPayments";
 import PartnerBookingCancelDialog from "./PartnerBookingCancelDialog";
 
 const PARTNER_BOOKINGS_URI = "/partner/bookings";
@@ -288,6 +289,11 @@ export default function PartnerBookingDetailPage() {
               </div>
             )}
           </DetailSection>
+
+          <PartnerBookingPayments
+            bookingId={booking.id}
+            bookingStatus={booking.status}
+          />
 
           <DetailSection
             icon={<ShieldCheck className="h-5 w-5 text-[#0071c2]" />}

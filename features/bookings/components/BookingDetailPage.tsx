@@ -26,6 +26,7 @@ import {
   getStayNights,
 } from "@/features/room-availability/utils/room-availability-format";
 import BookingItemsSection from "@/features/booking-items/components/BookingItemsSection";
+import BookingPaymentSection from "@/features/payments/components/BookingPaymentSection";
 
 import { useBooking } from "../hooks/use-booking";
 import {
@@ -369,6 +370,8 @@ export default function BookingDetailPage() {
               </div>
             </dl>
           </DetailSection>
+
+          <BookingPaymentSection booking={booking} />
         </div>
       </div>
 
