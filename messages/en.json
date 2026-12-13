@@ -1587,6 +1587,37 @@
       "cannot_complete": "Completion unavailable",
       "cannot_complete_hint": "This booking cannot be marked as completed in its current state."
     },
+    "payments": {
+      "title": "Payments",
+      "description": "Payments recorded for this booking. Confirm a cash payment once it has been received from the customer.",
+      "loading": "Loading payments...",
+      "load_error": "Could not load payments for this booking. Please try again.",
+      "empty_title": "No payments yet",
+      "empty_description": "No payment records are available for this booking.",
+      "fields": {
+        "payment_method": "Payment method",
+        "amount": "Amount",
+        "currency": "Currency",
+        "payment_status": "Payment status",
+        "transaction_reference": "Transaction reference",
+        "created_at": "Created at",
+        "paid_at": "Paid at",
+        "collected_at": "Collected at",
+        "failure_reason": "Failure reason"
+      },
+      "methods": {
+        "CASH": "Cash",
+        "STRIPE": "Card online",
+        "MOMO": "MoMo"
+      },
+      "confirm_cash": "Confirm Cash",
+      "confirm_cash_title": "Confirm cash payment?",
+      "confirm_cash_description": "Confirm that this cash payment has been received and should be marked as successful.",
+      "confirm_cash_confirm": "Confirm cash collected",
+      "confirm_cash_confirming": "Confirming...",
+      "confirm_cash_success": "Cash payment confirmed successfully.",
+      "confirm_cash_error": "Could not confirm this cash payment. Please try again."
+    },
     "quote": {
       "nights_count": "{count} nights",
       "guests_summary": "{adults, plural, =1 {1 adult} other {# adults}} · {children, plural, =1 {1 child} other {# children}}"
@@ -1696,6 +1727,37 @@
       "confirm": "Yes, cancel booking",
       "cancelling": "Cancelling...",
       "success": "Booking cancelled successfully."
+    },
+    "payments": {
+      "title": "Payments",
+      "description": "Payments recorded for this booking. Confirm a cash payment once you have collected the money from the customer.",
+      "loading": "Loading payments...",
+      "load_error": "Could not load payments for this booking. Please try again.",
+      "empty_title": "No payments yet",
+      "empty_description": "No payment records are available for this booking.",
+      "fields": {
+        "payment_method": "Payment method",
+        "amount": "Amount",
+        "currency": "Currency",
+        "payment_status": "Payment status",
+        "transaction_reference": "Transaction reference",
+        "created_at": "Created at",
+        "paid_at": "Paid at",
+        "collected_at": "Collected at",
+        "failure_reason": "Failure reason"
+      },
+      "methods": {
+        "CASH": "Cash",
+        "STRIPE": "Card online",
+        "MOMO": "MoMo"
+      },
+      "confirm_cash": "Confirm Cash",
+      "confirm_cash_title": "Confirm cash payment?",
+      "confirm_cash_description": "Confirm that you have received this cash payment from the customer. This action will update the payment status.",
+      "confirm_cash_confirm": "Confirm cash collected",
+      "confirm_cash_confirming": "Confirming...",
+      "confirm_cash_success": "Cash payment confirmed successfully.",
+      "confirm_cash_error": "Could not confirm this cash payment. Please try again."
     }
   }
 }

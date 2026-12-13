@@ -37,21 +37,12 @@ import {
 import CancellationPolicySnapshot from "@/features/bookings/components/CancellationPolicySnapshot";
 
 import { useAdminBooking } from "@/features/admin-bookings/hooks/use-admin-booking";
+import AdminBookingPayments from "@/features/admin-payment/components/AdminBookingPayments";
 import type { BookingCreateData } from "@/features/bookings/types/booking.type";
 import { availableTargetStatuses } from "@/features/admin-bookings/utils/admin-booking-eligibility";
 import AdminBookingUpdateStatusDialog from "../booking-status/AdminBookingUpdateStatusDialog";
 
 const ADMIN_BOOKINGS_URI = "/admin/bookings";
-
-interface PaymentRecord {
-  id?: string;
-  amount?: string;
-  currency?: string;
-  status?: string;
-  payment_method?: string;
-  transaction_id?: string;
-  paid_at?: string;
-}
 
 function DetailSection({
   icon,
@@ -158,9 +149,6 @@ export default function AdminBookingDetailPage() {
   const partnerName = booking.partners?.[0]?.business_name;
   const nights = getStayNights(booking.check_in_date, booking.check_out_date);
   const targets = availableTargetStatuses(booking);
-  const payments: PaymentRecord[] = Array.isArray(booking.payments)
-    ? (booking.payments as PaymentRecord[])
-    : [];
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6">
@@ -212,6 +200,11 @@ export default function AdminBookingDetailPage() {
             currency={booking.currency}
             initialItems={booking.items}
             title={t("detail.booking_items")}
+          />
+
+          <AdminBookingPayments
+            bookingId={booking.id}
+            bookingStatus={booking.status}
           />
 
           <DetailSection
@@ -429,107 +422,6 @@ export default function AdminBookingDetailPage() {
                 <dd>{booking.currency}</dd>
               </div>
             </dl>
-          </DetailSection>
-
-          <DetailSection
-            icon={<Wallet className="h-5 w-5 text-[#0071c2]" />}
-            title={t("detail.payment_information")}
-          >
-            {payments.length === 0 ? (
-              <p className="text-sm text-[#595959] dark:text-gray-400">
-                {t("detail.no_payments")}
-              </p>
-            ) : (
-              <div className="space-y-3">
-                {payments.map((payment, index) => (
-                  <article
-                    key={
-                      payment.id ??
-                      payment.transaction_id ??
-                      `payment-${index}`
-                    }
-                    className="rounded-md border border-[#e7e7e7] bg-white p-3 dark:border-white/10 dark:bg-[#1c1f26]"
-                  >
-                    <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-sm">
-                      {payment.id && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {tc("fields.id")}
-                          </dt>
-                          <dd className="font-mono text-xs">
-                            {payment.id}
-                          </dd>
-                        </>
-                      )}
-                      {payment.amount && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {t("detail.fields.subtotal")}
-                          </dt>
-                          <dd className="font-medium text-[#1a1a1a] dark:text-gray-50">
-                            {formatBookingMoney(
-                              payment.amount,
-                              payment.currency ?? booking.currency
-                            )}
-                          </dd>
-                        </>
-                      )}
-                      {payment.status && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {t("detail.fields.payment_status")}
-                          </dt>
-                          <dd>
-                            <PaymentStatusBadge status={payment.status} />
-                          </dd>
-                        </>
-                      )}
-                      {payment.payment_method && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {t("detail.fields.payment_method")}
-                          </dt>
-                          <dd className="text-[#1a1a1a] dark:text-gray-50">
-                            {payment.payment_method}
-                          </dd>
-                        </>
-                      )}
-                      {payment.transaction_id && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {t("detail.fields.transaction_id")}
-                          </dt>
-                          <dd className="font-mono text-xs">
-                            {payment.transaction_id}
-                          </dd>
-                        </>
-                      )}
-                      {payment.paid_at && (
-                        <>
-                          <dt className="text-[#595959] dark:text-gray-400">
-                            {t("detail.fields.paid_at")}
-                          </dt>
-                          <dd className="text-[#1a1a1a] dark:text-gray-50">
-                            {formatBookingDateTime(payment.paid_at, locale)}
-                          </dd>
-                        </>
-                      )}
-                    </dl>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#e7e7e7] pt-2 text-sm text-[#595959] dark:text-gray-400 dark:border-white/10">
-              <dt>{t("detail.fields.payment_status")}</dt>
-              <dd>
-                {booking.payment_status ? (
-                  <PaymentStatusBadge status={booking.payment_status} />
-                ) : (
-                  EMPTY_VALUE
-                )}
-              </dd>
-            </div>
           </DetailSection>
         </div>
       </div>
