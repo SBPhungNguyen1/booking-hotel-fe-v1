@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { formatAvailabilityDate } from "@/features/room-availability/utils/room-availability-format";
+import BookingPaymentSection from "@/features/payments/components/BookingPaymentSection";
 
 import { useBooking } from "../hooks/use-booking";
 import { formatBookingMoney } from "../utils/booking-format";
@@ -155,17 +156,36 @@ export default function BookingSuccessPage() {
           <h2 className="text-xs font-semibold uppercase tracking-wide text-[#595959] dark:text-gray-400">
             {t("success.selected_rooms")}
           </h2>
-          <ul className="mt-2 space-y-1.5 text-sm">
-            {booking.items.map((item) => (
+          <ul className="mt-2 space-y-3 text-sm">
+            {(booking.items ?? []).map((item) => (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-2"
+                className="flex flex-wrap items-start justify-between gap-2"
               >
-                <span className="font-medium text-[#262626] dark:text-gray-200">
-                  {item.room_name_snapshot} × {item.quantity}
+                <span className="min-w-0">
+                  <span className="block font-medium text-[#262626] dark:text-gray-200">
+                    {item.room_name_snapshot}
+                  </span>
+                  <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[#595959] dark:text-gray-400">
+                    <span>
+                      {t("fields.quantity")}: {item.quantity}
+                    </span>
+                    <span>
+                      {t("fields.unit_price")}:{" "}
+                      {formatBookingMoney(
+                        item.unit_price_snapshot,
+                        booking.currency
+                      )}
+                    </span>
+                  </span>
                 </span>
-                <span className="font-semibold text-[#1a1a1a] dark:text-gray-50">
-                  {formatBookingMoney(item.subtotal, booking.currency)}
+                <span className="text-right">
+                  <span className="block text-xs text-[#595959] dark:text-gray-400">
+                    {t("fields.subtotal")}
+                  </span>
+                  <span className="font-semibold text-[#1a1a1a] dark:text-gray-50">
+                    {formatBookingMoney(item.subtotal, booking.currency)}
+                  </span>
                 </span>
               </li>
             ))}
@@ -181,6 +201,10 @@ export default function BookingSuccessPage() {
           </div>
         </div>
       </section>
+
+      <div className="mt-6">
+        <BookingPaymentSection booking={booking} />
+      </div>
 
       <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-center">
         <Button
