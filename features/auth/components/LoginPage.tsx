@@ -55,13 +55,8 @@ export const LoginPage = () => {
           response.data.refresh_token
         );
 
-        // Warm the Proxy's verification cache before navigating. If it fails,
-        // the Proxy verifies the access token itself, so the login still
-        // works.
         await SessionService.establish(response.data.access_token);
 
-        // Optional internal return destination (e.g. a booking in progress).
-        // The Proxy still enforces role access for the target area.
         const returnUrl = new URLSearchParams(window.location.search).get(
           "returnUrl"
         );

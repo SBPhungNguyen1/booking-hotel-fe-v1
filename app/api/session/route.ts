@@ -10,9 +10,6 @@ import {
 const isSameOrigin = (request: NextRequest) => {
   const origin = request.headers.get("origin");
 
-  // Non-browser clients may omit Origin. When it is present it must match the
-  // app origin, otherwise a third-party page could set or clear the session
-  // cache for a visitor.
   if (!origin) return true;
 
   try {
@@ -22,13 +19,6 @@ const isSameOrigin = (request: NextRequest) => {
   }
 };
 
-/**
- * Caches a *verified* session for the Proxy after login, OAuth callback and
- * token refresh. The access token is verified exactly like the Proxy does:
- * locally when the shared JWT secret is configured, otherwise through the
- * backend. Roles are only returned for a token the backend (or the secret)
- * vouches for.
- */
 export async function POST(request: NextRequest) {
   if (!isSameOrigin(request)) {
     return NextResponse.json({ message: "Forbidden" }, { status: 403 });

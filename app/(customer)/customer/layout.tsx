@@ -17,7 +17,7 @@ export default async function CustomerLayout({ children }: CustomerLayoutProps) 
 
   return (
     <div className="flex min-h-svh flex-col bg-white dark:bg-[#14181f]">
-      <PublicHotelTopBar />
+      <PublicHotelTopBar showCustomerNav />
 
       <main className="min-w-0 flex-1">{children}</main>
 

@@ -14,6 +14,7 @@ import {
   Settings,
   Settings2,
   Star,
+  Undo2,
   Users,
 } from "lucide-react";
 
@@ -46,6 +47,7 @@ import { cn } from "@/lib/utils";
 
 import type { LucideIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import useAuth from "@/features/auth/hooks/use-auth";
 import { AuthService } from "@/api/auth-service";
@@ -75,6 +77,16 @@ const navMain: NavItem[] = [
   {
     title: "Dashboard",
     href: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "Admin Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "Partner Dashboard",
+    href: "/partner/dashboard",
     icon: LayoutDashboard,
   },
   {
@@ -227,6 +239,31 @@ type AppSidebarProps = {
 export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const tRefund = useTranslations("admin_refund");
+  const tAdminReview = useTranslations("admin_reviews");
+  const tPartnerReview = useTranslations("partner_reviews");
+
+  const navItems: NavItem[] = [
+    navMain[0],
+    navMain[1],
+    navMain[2],
+    {
+      title: tAdminReview("nav_title"),
+      href: "/admin/reviews",
+      icon: Star,
+    },
+    {
+      title: tPartnerReview("nav_title"),
+      href: "/partner/reviews",
+      icon: Star,
+    },
+    {
+      title: tRefund("title"),
+      href: "/admin/refunds",
+      icon: Undo2,
+    },
+    ...navMain.slice(3),
+  ];
 
   const { isMobile, setOpenMobile } = useSidebar();
 
@@ -299,7 +336,7 @@ export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navMain.map((item) =>
+              {navItems.map((item) =>
                 item.items ? (
                   <NavCollapsibleItem key={item.href} item={item} />
                 ) : (

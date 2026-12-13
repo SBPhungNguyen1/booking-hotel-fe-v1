@@ -38,6 +38,7 @@ import CancellationPolicySnapshot from "@/features/bookings/components/Cancellat
 
 import { useAdminBooking } from "@/features/admin-bookings/hooks/use-admin-booking";
 import AdminBookingPayments from "@/features/admin-payment/components/AdminBookingPayments";
+import AdminBookingRefunds from "@/features/refunds/components/AdminBookingRefunds";
 import type { BookingCreateData } from "@/features/bookings/types/booking.type";
 import { availableTargetStatuses } from "@/features/admin-bookings/utils/admin-booking-eligibility";
 import AdminBookingUpdateStatusDialog from "../booking-status/AdminBookingUpdateStatusDialog";
@@ -206,6 +207,8 @@ export default function AdminBookingDetailPage() {
             bookingId={booking.id}
             bookingStatus={booking.status}
           />
+
+          <AdminBookingRefunds bookingId={booking.id} />
 
           <DetailSection
             icon={<ShieldCheck className="h-5 w-5 text-[#0071c2]" />}
