@@ -1759,5 +1759,98 @@
       "confirm_cash_success": "Cash payment confirmed successfully.",
       "confirm_cash_error": "Could not confirm this cash payment. Please try again."
     }
+  },
+  "admin_refund": {
+    "title": "Refund management",
+    "description": "View and manage refund requests. Confirm manual refunds or reconcile online refunds with the payment provider.",
+    "refresh": "Refresh",
+    "load_error": "Unable to load the refund list. Please try again.",
+    "filters_title": "Search & filter",
+    "filter_status": "Refund status",
+    "filter_payment_id": "Payment ID",
+    "filter_booking_id": "Booking ID",
+    "all_statuses": "All statuses",
+    "apply_filters": "Apply filters",
+    "refund_id": "Refund ID",
+    "booking_id": "Booking ID",
+    "payment_id": "Payment ID",
+    "amount": "Amount",
+    "status": {
+      "PENDING": "Pending",
+      "PROCESSING": "Processing",
+      "SUCCEEDED": "Succeeded",
+      "FAILED": "Failed"
+    },
+    "reason": "Reason",
+    "requested_at": "Requested at",
+    "processed_at": "Processed at",
+    "action": "Action",
+    "view_details": "View details",
+    "detail": {
+      "back_to_refunds": "Back to refunds",
+      "overview": "Refund overview",
+      "related_records": "Booking & payment",
+      "provider_information": "Provider information",
+      "timeline": "Timeline",
+      "load_error": "Unable to load this refund. Please try again.",
+      "not_found": "Refund information could not be found.",
+      "fields": {
+        "refund_id": "Refund ID",
+        "booking_id": "Booking ID",
+        "payment_id": "Payment ID",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "Status",
+        "reason": "Reason",
+        "provider_refund_id": "Provider refund ID",
+        "failure_reason": "Failure reason",
+        "requested_at": "Requested at",
+        "processed_at": "Processed at",
+        "failed_at": "Failed at",
+        "processed_by_id": "Processed by",
+        "created_at": "Created at",
+        "updated_at": "Last updated"
+      }
+    },
+    "confirm": {
+      "action": "Confirm refund",
+      "title": "Confirm refund manually",
+      "description": "Confirm that this refund has been paid out manually. A manual reference is required and the refund status will be updated from the backend response.",
+      "manual_reference": "Manual reference",
+      "manual_reference_placeholder": "Enter the manual refund reference",
+      "manual_reference_required": "Please enter a manual reference.",
+      "confirm": "Confirm refund",
+      "confirming": "Confirming...",
+      "success": "Refund confirmation submitted. Current status: {status}."
+    },
+    "retry": {
+      "action": "Retry refund",
+      "title": "Retry this refund?",
+      "description": "Retrying may submit the refund request to the payment provider again. Only continue if the previous attempt definitively failed and no successful refund has been received.",
+      "confirm": "Retry refund",
+      "retrying": "Retrying...",
+      "success": "Refund retry submitted. Current status: {status}."
+    },
+    "refresh_status": {
+      "action": "Refresh refund status",
+      "title": "Refresh refund status",
+      "description": "Check the current status of this refund with the payment provider and reconcile it with the latest provider state. A successful refresh request does not by itself mean the refund succeeded.",
+      "confirm": "Refresh status",
+      "refreshing": "Refreshing...",
+      "success": "Refund status refreshed. Current status: {status}."
+    },
+    "booking_history": {
+      "title": "Refund history",
+      "description": "Refunds recorded for this booking.",
+      "loading": "Loading refunds...",
+      "load_error": "Could not load refunds for this booking. Please try again.",
+      "empty_title": "No refunds yet",
+      "empty_description": "No refund records are available for this booking.",
+      "fields": {
+        "reason": "Reason",
+        "requested_at": "Requested at",
+        "processed_at": "Processed at"
+      }
+    }
   }
 }

@@ -1759,5 +1759,98 @@
       "confirm_cash_success": "Đã xác nhận thanh toán tiền mặt thành công.",
       "confirm_cash_error": "Không thể xác nhận khoản thanh toán tiền mặt này. Vui lòng thử lại."
     }
+  },
+  "admin_refund": {
+    "title": "Quản lý hoàn tiền",
+    "description": "Xem và quản lý các yêu cầu hoàn tiền. Xác nhận hoàn tiền thủ công hoặc đối soát hoàn tiền trực tuyến với nhà cung cấp thanh toán.",
+    "refresh": "Làm mới",
+    "load_error": "Không thể tải danh sách hoàn tiền. Vui lòng thử lại.",
+    "filters_title": "Tìm kiếm & lọc",
+    "filter_status": "Trạng thái hoàn tiền",
+    "filter_payment_id": "Mã thanh toán",
+    "filter_booking_id": "Mã đặt phòng",
+    "all_statuses": "Tất cả trạng thái",
+    "apply_filters": "Áp dụng bộ lọc",
+    "refund_id": "Mã hoàn tiền",
+    "booking_id": "Mã đặt phòng",
+    "payment_id": "Mã thanh toán",
+    "amount": "Số tiền",
+    "status": {
+      "PENDING": "Đang chờ",
+      "PROCESSING": "Đang xử lý",
+      "SUCCEEDED": "Đã hoàn thành",
+      "FAILED": "Thất bại"
+    },
+    "reason": "Lý do",
+    "requested_at": "Ngày yêu cầu",
+    "processed_at": "Ngày xử lý",
+    "action": "Hành động",
+    "view_details": "Xem chi tiết",
+    "detail": {
+      "back_to_refunds": "Quay lại danh sách hoàn tiền",
+      "overview": "Tổng quan hoàn tiền",
+      "related_records": "Đặt phòng & thanh toán",
+      "provider_information": "Thông tin nhà cung cấp",
+      "timeline": "Dòng thời gian",
+      "load_error": "Không thể tải khoản hoàn tiền này. Vui lòng thử lại.",
+      "not_found": "Không tìm thấy thông tin hoàn tiền.",
+      "fields": {
+        "refund_id": "Mã hoàn tiền",
+        "booking_id": "Mã đặt phòng",
+        "payment_id": "Mã thanh toán",
+        "amount": "Số tiền",
+        "currency": "Loại tiền tệ",
+        "status": "Trạng thái",
+        "reason": "Lý do",
+        "provider_refund_id": "Mã hoàn tiền của nhà cung cấp",
+        "failure_reason": "Lý do thất bại",
+        "requested_at": "Ngày yêu cầu",
+        "processed_at": "Ngày xử lý",
+        "failed_at": "Ngày thất bại",
+        "processed_by_id": "Người xử lý",
+        "created_at": "Ngày tạo",
+        "updated_at": "Cập nhật lần cuối"
+      }
+    },
+    "confirm": {
+      "action": "Xác nhận hoàn tiền",
+      "title": "Xác nhận hoàn tiền thủ công",
+      "description": "Xác nhận rằng khoản hoàn tiền này đã được chi trả thủ công. Cần có mã tham chiếu thủ công và trạng thái hoàn tiền sẽ được cập nhật từ phản hồi của hệ thống.",
+      "manual_reference": "Mã tham chiếu thủ công",
+      "manual_reference_placeholder": "Nhập mã tham chiếu hoàn tiền thủ công",
+      "manual_reference_required": "Vui lòng nhập mã tham chiếu thủ công.",
+      "confirm": "Xác nhận hoàn tiền",
+      "confirming": "Đang xác nhận...",
+      "success": "Đã gửi xác nhận hoàn tiền. Trạng thái hiện tại: {status}."
+    },
+    "retry": {
+      "action": "Thử lại hoàn tiền",
+      "title": "Thử lại khoản hoàn tiền này?",
+      "description": "Việc thử lại có thể gửi lại yêu cầu hoàn tiền tới nhà cung cấp thanh toán. Chỉ tiếp tục nếu lần thử trước đã thất bại rõ ràng và chưa nhận được khoản hoàn tiền thành công.",
+      "confirm": "Thử lại hoàn tiền",
+      "retrying": "Đang thử lại...",
+      "success": "Đã gửi yêu cầu thử lại hoàn tiền. Trạng thái hiện tại: {status}."
+    },
+    "refresh_status": {
+      "action": "Làm mới trạng thái hoàn tiền",
+      "title": "Làm mới trạng thái hoàn tiền",
+      "description": "Kiểm tra trạng thái hiện tại của khoản hoàn tiền này với nhà cung cấp thanh toán và đối soát với trạng thái mới nhất từ nhà cung cấp. Yêu cầu làm mới thành công tự nó không có nghĩa là khoản hoàn tiền đã thành công.",
+      "confirm": "Làm mới trạng thái",
+      "refreshing": "Đang làm mới...",
+      "success": "Đã làm mới trạng thái hoàn tiền. Trạng thái hiện tại: {status}."
+    },
+    "booking_history": {
+      "title": "Lịch sử hoàn tiền",
+      "description": "Các khoản hoàn tiền đã ghi nhận cho đặt phòng này.",
+      "loading": "Đang tải các khoản hoàn tiền...",
+      "load_error": "Không thể tải các khoản hoàn tiền cho đặt phòng này. Vui lòng thử lại.",
+      "empty_title": "Chưa có khoản hoàn tiền",
+      "empty_description": "Chưa có bản ghi hoàn tiền nào cho đặt phòng này.",
+      "fields": {
+        "reason": "Lý do",
+        "requested_at": "Ngày yêu cầu",
+        "processed_at": "Ngày xử lý"
+      }
+    }
   }
 }
