@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import PublicHotelRoomsPreview from "@/features/public-rooms/components/PublicHotelRoomsPreview";
+import PublicHotelReviews from "@/features/public-reviews/components/PublicHotelReviews";
 
 import usePublicHotel from "../hooks/use-public-hotel";
 import {
@@ -151,6 +152,8 @@ export default function PublicHotelDetailPage() {
             isLoading={amenitiesLoading && amenities.length === 0}
             isError={amenitiesError && amenities.length === 0}
           />
+
+          <PublicHotelReviews hotelId={hotel.id} />
 
           <PublicHotelLocation hotel={hotel} />
         </div>

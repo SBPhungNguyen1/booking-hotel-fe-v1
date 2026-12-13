@@ -27,6 +27,7 @@ import {
 } from "@/features/room-availability/utils/room-availability-format";
 import BookingItemsSection from "@/features/booking-items/components/BookingItemsSection";
 import BookingPaymentSection from "@/features/payments/components/BookingPaymentSection";
+import BookingReviewSection from "@/features/reviews/components/BookingReviewSection";
 
 import { useBooking } from "../hooks/use-booking";
 import {
@@ -139,6 +140,7 @@ export default function BookingDetailPage() {
   const partnerName = booking.partners?.[0]?.business_name;
   const nights = getStayNights(booking.check_in_date, booking.check_out_date);
   const cancellable = isBookingCancellable(booking);
+  const isCompleted = booking.status?.trim().toUpperCase() === "COMPLETED";
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6">
@@ -175,6 +177,8 @@ export default function BookingDetailPage() {
           </Button>
         )}
       </div>
+
+      {isCompleted && <BookingReviewSection booking={booking} />}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 space-y-5">

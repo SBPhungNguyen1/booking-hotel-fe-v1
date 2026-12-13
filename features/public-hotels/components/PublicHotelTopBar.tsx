@@ -6,13 +6,18 @@ import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { CircleFlag } from "react-circle-flags";
-import { Moon, Sun } from "lucide-react";
+import { CalendarDays, Moon, Star, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useLangStore } from "@/stores/use-lang-store";
 
-export default function PublicHotelTopBar() {
+export default function PublicHotelTopBar({
+  showCustomerNav = false,
+}: {
+  showCustomerNav?: boolean;
+}) {
   const t = useTranslations("public_hotel");
+  const tCustomer = useTranslations("customer_reviews");
   const tc = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
@@ -35,6 +40,8 @@ export default function PublicHotelTopBar() {
   };
 
   const isHotelsActive = pathname.startsWith("/hotels");
+  const isBookingsActive = pathname.startsWith("/customer/bookings");
+  const isReviewsActive = pathname.startsWith("/customer/reviews");
 
   return (
     <header className="sticky top-0 z-40 bg-[#003580] text-white shadow-sm">
@@ -58,6 +65,42 @@ export default function PublicHotelTopBar() {
           >
             {t("nav_hotels")}
           </Link>
+
+          {showCustomerNav && (
+            <>
+              <Link
+                href="/customer/bookings"
+                aria-current={isBookingsActive ? "page" : undefined}
+                aria-label={tCustomer("nav_bookings")}
+                className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-2 text-sm font-semibold transition-colors sm:px-3 ${
+                  isBookingsActive
+                    ? "bg-white/15 text-white"
+                    : "text-white/85 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <CalendarDays className="h-4 w-4 sm:hidden" />
+                <span className="hidden sm:inline">
+                  {tCustomer("nav_bookings")}
+                </span>
+              </Link>
+
+              <Link
+                href="/customer/reviews"
+                aria-current={isReviewsActive ? "page" : undefined}
+                aria-label={tCustomer("nav_my_reviews")}
+                className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-2 text-sm font-semibold transition-colors sm:px-3 ${
+                  isReviewsActive
+                    ? "bg-white/15 text-white"
+                    : "text-white/85 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <Star className="h-4 w-4 sm:hidden" />
+                <span className="hidden sm:inline">
+                  {tCustomer("nav_my_reviews")}
+                </span>
+              </Link>
+            </>
+          )}
 
           <Button
             type="button"

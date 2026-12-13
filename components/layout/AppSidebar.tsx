@@ -240,11 +240,23 @@ export function AppSidebar({ user = defaultUser }: AppSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const tRefund = useTranslations("admin_refund");
+  const tAdminReview = useTranslations("admin_reviews");
+  const tPartnerReview = useTranslations("partner_reviews");
 
   const navItems: NavItem[] = [
     navMain[0],
     navMain[1],
     navMain[2],
+    {
+      title: tAdminReview("nav_title"),
+      href: "/admin/reviews",
+      icon: Star,
+    },
+    {
+      title: tPartnerReview("nav_title"),
+      href: "/partner/reviews",
+      icon: Star,
+    },
     {
       title: tRefund("title"),
       href: "/admin/refunds",
