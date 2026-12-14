@@ -26,7 +26,9 @@ export function NotFoundContent() {
         </p>
       </div>
 
-      <Button render={<Link href="/" />}>Back to home</Button>
+      <Button nativeButton={false} render={<Link href="/" />}>
+        Back to home
+      </Button>
     </main>
   );
 }

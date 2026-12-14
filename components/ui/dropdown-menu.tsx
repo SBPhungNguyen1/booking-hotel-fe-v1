@@ -55,7 +55,41 @@ function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
+/**
+ * Non-interactive label/header for menu content.
+ *
+ * Base UI's `Menu.GroupLabel` is only valid inside `Menu.Group` because it
+ * registers itself with the parent group through `MenuGroupContext`. A plain
+ * menu header has no group to register with, so this wrapper must render a
+ * regular element instead. Use `DropdownMenuGroupLabel` inside a
+ * `DropdownMenuGroup` when an accessible group label is required.
+ */
 function DropdownMenuLabel({
+  className,
+  inset,
+  ...props
+}: React.ComponentProps<"div"> & {
+  inset?: boolean;
+}) {
+  return (
+    <div
+      data-slot="dropdown-menu-label"
+      data-inset={inset}
+      className={cn(
+        "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Accessible label for a `DropdownMenuGroup`. Must be rendered inside
+ * `DropdownMenuGroup`/`DropdownMenuRadioGroup`, which provide the required
+ * `MenuGroupContext`.
+ */
+function DropdownMenuGroupLabel({
   className,
   inset,
   ...props
@@ -64,7 +98,7 @@ function DropdownMenuLabel({
 }) {
   return (
     <MenuPrimitive.GroupLabel
-      data-slot="dropdown-menu-label"
+      data-slot="dropdown-menu-group-label"
       data-inset={inset}
       className={cn(
         "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
@@ -258,6 +292,7 @@ export {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuGroupLabel,
   DropdownMenuLabel,
   DropdownMenuItem,
   DropdownMenuCheckboxItem,

@@ -9,6 +9,7 @@ import { CircleFlag } from "react-circle-flags";
 import {
   Building2,
   CalendarDays,
+  ChevronDown,
   LayoutDashboard,
   LogOut,
   Moon,
@@ -34,7 +35,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useLangStore } from "@/stores/use-lang-store";
-import { getRoleFlags } from "@/lib/auth/roles";
+import {
+  getEffectiveRole,
+  getEffectiveRoleDestination,
+  getRoleFlags,
+} from "@/lib/auth/roles";
 import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
 import { useLogout } from "@/features/auth/hooks/use-auth";
 import {
@@ -100,6 +105,17 @@ export function PublicHeader() {
     isPartner ? ta("role_partner") : null,
     isCustomer ? ta("role_customer") : null,
   ].filter((label): label is string => Boolean(label));
+
+  // Multi-role users keep every role for authorization, but the header exposes
+  // a single primary destination using the ADMIN > PARTNER > CUSTOMER priority.
+  const effectiveRole = getEffectiveRole(roles);
+  const roleDestination = getEffectiveRoleDestination(roles);
+  const isCustomerPrimary = effectiveRole === "CUSTOMER";
+  const RoleActionIcon = isCustomerPrimary ? Building2 : LayoutDashboard;
+  const roleActionLabel = isCustomerPrimary
+    ? ta("partner_registration")
+    : ta("go_to_dashboard");
+  const email = user?.email?.trim() ?? "";
 
   return (
     <header className="sticky top-0 z-40 bg-[#003580] text-white shadow-sm">
@@ -195,10 +211,10 @@ export function PublicHeader() {
                   <Button
                     type="button"
                     variant="ghost"
-                    className="ml-1 h-10 gap-2 rounded-full border border-white/20 bg-white/10 px-1.5 pr-3 hover:bg-white/20"
+                    className="ml-1 h-11 gap-2.5 rounded-full border border-white/25 bg-white/10 px-1.5 pr-2.5 text-white shadow-sm hover:bg-white/20 hover:text-white focus-visible:ring-white/50 sm:pr-3"
                     aria-label={ta("account_menu")}
                   >
-                    <Avatar size="sm" className="size-7">
+                    <Avatar size="sm" className="size-8">
                       {user?.avatar_url ? (
                         <AvatarImage src={user.avatar_url} alt="" />
                       ) : null}
@@ -206,9 +222,22 @@ export function PublicHeader() {
                         {initials}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="hidden max-w-28 truncate text-sm font-semibold sm:inline">
-                      {displayName}
+
+                    <span className="hidden min-w-0 flex-col items-start text-left sm:flex">
+                      <span className="max-w-36 truncate text-sm font-semibold leading-tight">
+                        {displayName || ta("account")}
+                      </span>
+                      {email ? (
+                        <span className="max-w-36 truncate text-[11px] font-normal leading-tight text-white/70">
+                          {email}
+                        </span>
+                      ) : null}
                     </span>
+
+                    <ChevronDown
+                      className="size-4 shrink-0 text-white/75"
+                      aria-hidden="true"
+                    />
                   </Button>
                 }
               />
@@ -216,19 +245,34 @@ export function PublicHeader() {
               <DropdownMenuContent
                 side="bottom"
                 align="end"
-                className="w-64 min-w-64"
+                sideOffset={8}
+                className="w-72 min-w-72 rounded-xl p-1.5 shadow-xl"
               >
-                <DropdownMenuLabel className="space-y-1 px-2 py-2">
-                  <span className="block truncate text-sm font-semibold text-foreground">
-                    {displayName || ta("account")}
-                  </span>
-                  {user?.email ? (
-                    <span className="block truncate text-xs font-normal text-muted-foreground">
-                      {user.email}
-                    </span>
-                  ) : null}
+                <DropdownMenuLabel className="space-y-2.5 px-2 py-2">
+                  <div className="flex items-center gap-3">
+                    <Avatar size="lg" className="size-10">
+                      {user?.avatar_url ? (
+                        <AvatarImage src={user.avatar_url} alt="" />
+                      ) : null}
+                      <AvatarFallback className="bg-muted text-sm font-semibold text-muted-foreground">
+                        {initials}
+                      </AvatarFallback>
+                    </Avatar>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {displayName || ta("account")}
+                      </p>
+                      {email ? (
+                        <p className="truncate text-xs font-normal text-muted-foreground">
+                          {email}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
                   {roleLabels.length > 0 ? (
-                    <span className="flex flex-wrap gap-1 pt-1">
+                    <div className="flex flex-wrap gap-1">
                       {roleLabels.map((label) => (
                         <span
                           key={label}
@@ -237,29 +281,25 @@ export function PublicHeader() {
                           {label}
                         </span>
                       ))}
-                    </span>
+                    </div>
                   ) : null}
                 </DropdownMenuLabel>
 
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="my-1.5" />
 
-                {/* Portals are role-gated. Multi-role users see every portal
-                    they can access without duplicating the customer links. */}
-                {isAdmin ? (
-                  <DropdownMenuItem render={<Link href="/admin/dashboard" />}>
-                    <LayoutDashboard className="h-4 w-4" />
-                    {ta("admin_portal")}
+                {roleDestination ? (
+                  <DropdownMenuItem
+                    render={<Link href={roleDestination} />}
+                    className="h-9 gap-2 rounded-md px-2"
+                  >
+                    <RoleActionIcon className="size-4" />
+                    {roleActionLabel}
                   </DropdownMenuItem>
                 ) : null}
 
-                {isPartner ? (
-                  <DropdownMenuItem render={<Link href="/partner/dashboard" />}>
-                    <Building2 className="h-4 w-4" />
-                    {ta("partner_portal")}
-                  </DropdownMenuItem>
+                {roleDestination ? (
+                  <DropdownMenuSeparator className="my-1.5" />
                 ) : null}
-
-                {isAdmin || isPartner ? <DropdownMenuSeparator /> : null}
 
                 {/* Customer links are already in the desktop nav; expose them
                     here for the compact mobile layout. */}
@@ -267,17 +307,19 @@ export function PublicHeader() {
                   <div className="sm:hidden">
                     <DropdownMenuItem
                       render={<Link href="/customer/bookings" />}
+                      className="h-9 gap-2 rounded-md px-2"
                     >
-                      <CalendarDays className="h-4 w-4" />
+                      <CalendarDays className="size-4" />
                       {t("nav_bookings")}
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       render={<Link href="/customer/reviews" />}
+                      className="h-9 gap-2 rounded-md px-2"
                     >
-                      <Star className="h-4 w-4" />
+                      <Star className="size-4" />
                       {t("nav_my_reviews")}
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
+                    <DropdownMenuSeparator className="my-1.5" />
                   </div>
                 ) : null}
 
@@ -285,19 +327,21 @@ export function PublicHeader() {
                   <>
                     <DropdownMenuItem
                       render={<Link href="/account/profile" />}
+                      className="h-9 gap-2 rounded-md px-2"
                     >
-                      <User className="h-4 w-4" />
+                      <User className="size-4" />
                       {ta("profile")}
                     </DropdownMenuItem>
 
                     <DropdownMenuItem
                       render={<Link href="/account/change-password" />}
+                      className="h-9 gap-2 rounded-md px-2"
                     >
-                      <Settings className="h-4 w-4" />
+                      <Settings className="size-4" />
                       {ta("change_password")}
                     </DropdownMenuItem>
 
-                    <DropdownMenuSeparator />
+                    <DropdownMenuSeparator className="my-1.5" />
                   </>
                 ) : null}
 
@@ -305,8 +349,9 @@ export function PublicHeader() {
                   variant="destructive"
                   disabled={isLoggingOut}
                   onClick={() => logout()}
+                  className="h-9 gap-2 rounded-md px-2"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="size-4" />
                   {ta("logout")}
                 </DropdownMenuItem>
               </DropdownMenuContent>

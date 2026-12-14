@@ -6,10 +6,8 @@ import {
   Building2,
   Calendar,
   ChevronRight,
-  ChevronsUpDown,
   CreditCard,
   LayoutDashboard,
-  LogOut,
   MessageSquare,
   RefreshCw,
   Settings,
@@ -36,27 +34,12 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
 import { cn } from "@/lib/utils";
 import { isNavigationItemActive } from "@/lib/navigation";
 import type { LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useAuthSession } from "@/features/auth/hooks/use-auth-session";
-import { useLogout } from "@/features/auth/hooks/use-auth";
-import {
-  getUserDisplayName,
-  getUserInitials,
-} from "@/features/auth/utils/auth-user";
+import { SidebarUserMenu } from "./SidebarUserMenu";
 
 type NavSubItem = {
   title: string;
@@ -240,27 +223,12 @@ function NavCollapsibleItem({ item }: { item: NavItem }) {
 
 export function AdminSidebar({ user }: { user?: SidebarUser }) {
   const pathname = usePathname();
-  const ta = useTranslations("auth_menu");
-
   const { isMobile, setOpenMobile } = useSidebar();
-
-  const { status, user: sessionUser } = useAuthSession();
-  const { logout, isPending: isLoggingOut } = useLogout();
-
-  const displayName = user?.name ?? getUserDisplayName(sessionUser);
-  const displayEmail = user?.email ?? sessionUser?.email ?? "";
-  const initials = user
-    ? user.name.slice(0, 2).toUpperCase()
-    : getUserInitials(sessionUser);
 
   const handleNavigate = () => {
     if (isMobile) {
       setOpenMobile(false);
     }
-  };
-
-  const handleLogout = () => {
-    logout();
   };
 
   return (
@@ -319,75 +287,7 @@ export function AdminSidebar({ user }: { user?: SidebarUser }) {
       <SidebarFooter className="border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <SidebarMenuButton
-                    size="lg"
-                    tooltip={displayName || ta("account")}
-                    className="hover:bg-sidebar-accent"
-                  >
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
-                      {status === "loading" ? (
-                        <Skeleton className="size-6 rounded-full" />
-                      ) : (
-                        initials
-                      )}
-                    </div>
-
-                    <div className="grid flex-1 text-left text-sm leading-tight">
-                      {status === "loading" ? (
-                        <>
-                          <Skeleton className="h-3.5 w-24" />
-                          <Skeleton className="mt-1 h-3 w-32" />
-                        </>
-                      ) : (
-                        <>
-                          <span className="truncate font-semibold">
-                            {displayName || ta("account")}
-                          </span>
-
-                          {displayEmail ? (
-                            <span className="truncate text-xs text-muted-foreground">
-                              {displayEmail}
-                            </span>
-                          ) : null}
-                        </>
-                      )}
-                    </div>
-
-                    <ChevronsUpDown className="ml-auto size-4" />
-                  </SidebarMenuButton>
-                }
-              />
-
-              <DropdownMenuContent
-                side="top"
-                align="start"
-                className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
-              >
-                <DropdownMenuItem render={<Link href="/account/profile" />}>
-                  <Settings2 />
-                  {ta("profile")}
-                </DropdownMenuItem>
-
-                <DropdownMenuItem render={<Link href="/account/change-password" />}>
-                  <Settings />
-                  {ta("change_password")}
-                </DropdownMenuItem>
-
-                <DropdownMenuSeparator />
-
-                <DropdownMenuItem
-                  variant="destructive"
-                  disabled={isLoggingOut}
-                  onClick={handleLogout}
-                >
-                  <LogOut />
-                  {ta("logout")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <SidebarUserMenu user={user} />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

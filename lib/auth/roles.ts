@@ -87,16 +87,55 @@ export const getRoleFlags = (roles: readonly AppRole[]): RoleFlags => ({
 });
 
 /**
- * Deterministic landing page for a role set. Multi-role users keep every role;
- * the portal switcher exposes the other portals, this only picks the first
- * accessible destination after sign-in.
+ * Single source of truth for the primary role shown in role-aware UI.
+ *
+ * `APP_ROLES` is deliberately ordered `ADMIN`, `PARTNER`, `CUSTOMER`, so the
+ * first matching role implements the business priority
+ * `ADMIN > PARTNER > CUSTOMER`. The input collection is never mutated and the
+ * full role list must still be used for authorization decisions.
+ */
+export const getEffectiveRole = (
+  roles: readonly AppRole[] | null | undefined
+): AppRole | null => {
+  if (!roles || roles.length === 0) return null;
+
+  return APP_ROLES.find((role) => roles.includes(role)) ?? null;
+};
+
+/**
+ * Primary destination for each effective role. Customers do not have a
+ * dashboard: their primary next step is the partner registration flow.
+ */
+export const ROLE_DESTINATIONS = {
+  ADMIN: "/admin/dashboard",
+  PARTNER: "/partner/dashboard",
+  CUSTOMER: "/customer/partner-register",
+} as const satisfies Record<AppRole, string>;
+
+export const getEffectiveRoleDestination = (
+  roles: readonly AppRole[] | null | undefined
+): string | null => {
+  const role = getEffectiveRole(roles);
+
+  return role ? ROLE_DESTINATIONS[role] : null;
+};
+
+/**
+ * Deterministic landing page after sign-in. This intentionally differs from
+ * `ROLE_DESTINATIONS` for customers, who land on their bookings instead of
+ * being pushed into the partner registration flow.
  */
 export const getDefaultLandingPath = (
   roles: readonly AppRole[]
 ): string => {
-  if (roles.includes("ADMIN")) return "/admin/dashboard";
-  if (roles.includes("PARTNER")) return "/partner/dashboard";
-  if (roles.includes("CUSTOMER")) return "/customer/bookings";
-
-  return "/";
+  switch (getEffectiveRole(roles)) {
+    case "ADMIN":
+      return ROLE_DESTINATIONS.ADMIN;
+    case "PARTNER":
+      return ROLE_DESTINATIONS.PARTNER;
+    case "CUSTOMER":
+      return "/customer/bookings";
+    default:
+      return "/";
+  }
 };
