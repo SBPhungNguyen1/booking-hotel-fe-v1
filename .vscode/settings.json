@@ -1,7 +1,5 @@
 {
-    "i18n-ally.localesPaths": [
-        "i18n",
-        "messages"
-    ],
-    "workbench.preferredHighContrastColorTheme": "Default High Contrast"
+  "i18n-ally.localesPaths": ["i18n", "messages"],
+  "workbench.preferredHighContrastColorTheme": "Default High Contrast",
+  "i18n-ally.keystyle": "nested"
 }

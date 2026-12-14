@@ -1,6 +1,32 @@
 type NavigationHandler = (path: string) => void;
 type RedirectListener = () => void;
 
+export type NavigationMatchItem = {
+  href: string;
+  items?: readonly NavigationMatchItem[];
+};
+
+/**
+ * Active-state matching for nested detail routes (`/partner/hotels/123` is
+ * active for `/partner/hotels`). Placeholder links (`#`) are never active.
+ */
+export const isNavigationPathActive = (
+  pathname: string,
+  href: string
+): boolean => {
+  if (!href || href === "#") return false;
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+
+export const isNavigationItemActive = (
+  pathname: string,
+  item: NavigationMatchItem
+): boolean =>
+  isNavigationPathActive(pathname, item.href) ||
+  (item.items?.some((child) => isNavigationItemActive(pathname, child)) ??
+    false);
+
 export type NavigateOptions = {
   /**
    * Load the destination as a new document instead of using the App Router.

@@ -1,5 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
+import { normalizeRoles } from "@/lib/auth/roles";
+
 // ========================
 // CONSTANTS
 // ========================
@@ -103,18 +105,12 @@ const decodeJwt = (token: string): JwtPayload | null => {
 };
 
 const extractRoles = (payload: JwtPayload): string[] => {
-  if (Array.isArray(payload.roles)) {
-    return payload.roles.filter(
-      (role): role is string => typeof role === "string" && role.length > 0
-    );
-  }
+  const roles = normalizeRoles(payload.roles);
 
   // Compatibility with tokens issued before roles became an array.
-  if (typeof payload.role === "string" && payload.role.length > 0) {
-    return [payload.role];
-  }
+  if (roles.length > 0) return roles;
 
-  return [];
+  return normalizeRoles(payload.role);
 };
 
 const toVerifiedSession = (payload: JwtPayload): VerifiedSession | null => {
@@ -130,8 +126,10 @@ const toVerifiedSession = (payload: JwtPayload): VerifiedSession | null => {
 
   const roles = extractRoles(payload);
 
-  if (roles.length === 0) return null;
-
+  // A verified token without roles is still an authenticated identity. The
+  // access matrix in `PROTECTED_AREAS` then denies every role-protected area
+  // instead of treating the user as signed out (which would loop them through
+  // /login).
   return { sub: payload.sub, roles, exp: payload.exp };
 };
 
@@ -222,6 +220,91 @@ export const verifyAccessToken = async (
 
   return { status: "valid", session, tokenHash: hashToken(token) };
 };
+
+// ========================
+// SERVER-SIDE TOKEN REFRESH
+// ========================
+
+export interface RefreshedTokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export type TokenRefreshResult =
+  | { status: "refreshed"; tokens: RefreshedTokens }
+  | { status: "invalid" }
+  | { status: "unavailable" };
+
+/**
+ * Exchanges a refresh token during a protected navigation. This lets a direct
+ * URL visit survive an expired access token without bouncing the user through
+ * /login first. The refreshed access token is still verified before access is
+ * granted.
+ */
+export const refreshTokensWithBackend = async (
+  refreshToken: string,
+  acceptLanguage = "en"
+): Promise<TokenRefreshResult> => {
+  if (!API_URL) return { status: "unavailable" };
+
+  try {
+    const response = await fetch(
+      `${API_URL.replace(/\/+$/, "")}/api/auth/refresh`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept-Language": acceptLanguage,
+        },
+        body: JSON.stringify({ refresh_token: refreshToken }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
+      }
+    );
+
+    if (response.status === 401 || response.status === 403) {
+      return { status: "invalid" };
+    }
+
+    if (!response.ok) {
+      return { status: "unavailable" };
+    }
+
+    const payload = (await response.json()) as {
+      data?: { access_token?: unknown; refresh_token?: unknown };
+    };
+
+    const accessToken = payload.data?.access_token;
+
+    if (typeof accessToken !== "string" || accessToken.length === 0) {
+      return { status: "invalid" };
+    }
+
+    const newRefreshToken =
+      typeof payload.data?.refresh_token === "string" &&
+      payload.data.refresh_token.length > 0
+        ? payload.data.refresh_token
+        : refreshToken;
+
+    return {
+      status: "refreshed",
+      tokens: { accessToken, refreshToken: newRefreshToken },
+    };
+  } catch {
+    return { status: "unavailable" };
+  }
+};
+
+/**
+ * Client-accessible authentication cookies (js-cookie writes the same
+ * attributes). Kept here so the Proxy/route handler and browser agree.
+ */
+export const authTokenCookieOptions = () => ({
+  httpOnly: false,
+  sameSite: "lax" as const,
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+});
 
 // ========================
 // SIGNED SESSION COOKIE

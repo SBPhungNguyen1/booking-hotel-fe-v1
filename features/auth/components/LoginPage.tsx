@@ -16,6 +16,14 @@ import Image from "next/image";
 import { AuthService } from "@/api/auth-service";
 import { SessionService } from "@/api/session-service";
 import { Button } from "@/components/ui/button";
+import { useQueryClient } from "@tanstack/react-query";
+import { getDefaultLandingPath } from "@/lib/auth/roles";
+import { sanitizeReturnUrl } from "@/lib/auth/routes";
+import {
+  buildUserFromAccessToken,
+  establishAuthSession,
+} from "../session/auth-session";
+import { toAuthUser } from "../utils/auth-user";
 
 // Color Booking.com
 const BOOKING_NAVY = "#003580";
@@ -27,6 +35,7 @@ const BACKGROUND_IMAGE =
 
 export const LoginPage = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [showPassword, setShowPassword] = useState(false);
 
   const { useAuthLogin } = useAuth();
@@ -50,34 +59,48 @@ export const LoginPage = () => {
       onSuccess: async (response) => {
         reset();
 
-        AuthService.saveTokens(
-          response.data.access_token,
-          response.data.refresh_token
+        const { access_token, refresh_token, user } = response.data;
+        const normalizedUser = toAuthUser(user);
+        const tokenUser = buildUserFromAccessToken(
+          access_token,
+          normalizedUser?.roles
         );
 
-        await SessionService.establish(response.data.access_token);
+        // The login response is authoritative for display fields, but roles can
+        // also live only in the JWT. Fall back to the token claims when the
+        // response omits them instead of treating the user as role-less.
+        const sessionUser = normalizedUser
+          ? {
+              ...normalizedUser,
+              roles:
+                normalizedUser.roles.length > 0
+                  ? normalizedUser.roles
+                  : (tokenUser?.roles ?? []),
+            }
+          : tokenUser;
+
+        if (!sessionUser) {
+          AuthService.clearSession();
+          return;
+        }
+
+        // Update tokens + normalized user immediately; the header switches
+        // from Login/Register to the account menu before navigation starts.
+        establishAuthSession(access_token, refresh_token, sessionUser);
+
+        await SessionService.establish(access_token);
+
+        // User-scoped caches from a previous account must not leak.
+        queryClient.clear();
 
         const returnUrl = new URLSearchParams(window.location.search).get(
           "returnUrl"
         );
+        const destination =
+          sanitizeReturnUrl(returnUrl, sessionUser.roles) ??
+          getDefaultLandingPath(sessionUser.roles);
 
-        if (
-          returnUrl &&
-          returnUrl.startsWith("/") &&
-          !returnUrl.startsWith("//")
-        ) {
-          router.push(returnUrl);
-          return;
-        }
-
-        const roles = response.data.user.roles.map((item) => item.name);
-
-        if (roles.includes("ADMIN")) {
-          router.push("/admin/dashboard");
-          return;
-        }
-
-        router.push("/");
+        router.replace(destination);
       },
       onError: (error) => {
         console.error("Login failed:", error);

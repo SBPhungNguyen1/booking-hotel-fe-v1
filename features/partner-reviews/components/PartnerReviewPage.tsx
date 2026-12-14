@@ -57,10 +57,7 @@ export default function PartnerReviewPage() {
     refetch: refetchHotels,
   } = useHotelPartnerList(PARTNER_HOTELS_QUERY);
 
-  const hotels = useMemo(
-    () => hotelsData?.data?.items ?? [],
-    [hotelsData]
-  );
+  const hotels = useMemo(() => hotelsData?.data?.items ?? [], [hotelsData]);
 
   const [selectedHotelId, setSelectedHotelId] = useState("");
   const [page, setPage] = useState(1);
@@ -194,7 +191,9 @@ export default function PartnerReviewPage() {
                     id="partner-reviews-hotel"
                     className="h-11 w-full bg-white dark:bg-[#252b36]"
                   >
-                    <SelectValue placeholder={t("select_hotel_placeholder")} />
+                    <SelectValue placeholder={t("select_hotel_placeholder")}>
+                      {hotels.find((hotel) => hotel.id === hotelId)?.name}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {hotels.map((hotel) => (

@@ -1,6 +1,4 @@
 "use client";
-
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
@@ -88,26 +86,6 @@ export default function PartnerRegisterPage() {
 
   return (
     <div className="flex min-h-svh flex-col bg-[#ebf3ff] dark:bg-[#0f172a]">
-      {/* Public header */}
-      <header className="bg-[#003580] text-white shadow-sm">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
-          <Link
-            href="/"
-            className="text-2xl font-bold tracking-tight text-white"
-          >
-            Booking
-            <span style={{ color: "#6bb9f0" }}>.com</span>
-          </Link>
-
-          <Link
-            href="/"
-            className="text-sm font-semibold text-white/90 transition-colors hover:text-white"
-          >
-            {t("home")}
-          </Link>
-        </div>
-      </header>
-
       <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-start lg:py-12">
         {/* Explanation */}
         <section className="text-[#1a1a1a] dark:text-gray-100">
@@ -258,9 +236,7 @@ export default function PartnerRegisterPage() {
 
                 {/* Tax code */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="tax_code">
-                    {tForm("tax_code")}
-                  </Label>
+                  <Label htmlFor="tax_code">{tForm("tax_code")}</Label>
 
                   <div className="relative">
                     <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#595959]" />
@@ -288,9 +264,7 @@ export default function PartnerRegisterPage() {
                   className="w-full text-base font-semibold text-white"
                   style={{ backgroundColor: BOOKING_BLUE }}
                 >
-                  {isPending
-                    ? t("submitting")
-                    : t("submit")}
+                  {isPending ? t("submitting") : t("submit")}
                 </Button>
 
                 <p className="text-center text-xs leading-relaxed text-[#595959] dark:text-gray-400">
@@ -301,10 +275,6 @@ export default function PartnerRegisterPage() {
           )}
         </section>
       </main>
-
-      <footer className="bg-[#003580] px-4 py-4 text-center text-xs text-white/80">
-        {tc("footer.copyright", { year: new Date().getFullYear() })}
-      </footer>
     </div>
   );
 }

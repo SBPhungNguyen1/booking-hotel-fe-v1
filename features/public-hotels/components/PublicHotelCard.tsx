@@ -15,16 +15,19 @@ import {
 } from "../utils/public-hotel-options";
 import PublicHotelImage from "./PublicHotelImage";
 import PublicHotelStars from "./PublicHotelStars";
+import { cn } from "cn";
 
 interface PublicHotelCardProps {
   hotel: HotelPublicItem;
   /** Search params (dates/guests) forwarded to the detail page. */
   detailQuery?: string;
+  layout?: "horizontal" | "vertical";
 }
 
 export default function PublicHotelCard({
   hotel,
   detailQuery,
+  layout = "horizontal",
 }: PublicHotelCardProps) {
   const t = useTranslations("public_hotel");
   const tType = useTranslations("hotel_type");
@@ -36,23 +39,42 @@ export default function PublicHotelCard({
     ? `/hotels/${hotel.slug}?${detailQuery}`
     : `/hotels/${hotel.slug}`;
 
-  const knownType = ["HOTEL", "RESORT", "VILLA", "APARTMENT", "HOSTEL", "GUESTHOUSE"].includes(
-    hotel.hotel_type
-  );
+  const knownType = [
+    "HOTEL",
+    "RESORT",
+    "VILLA",
+    "APARTMENT",
+    "HOSTEL",
+    "GUESTHOUSE",
+  ].includes(hotel.hotel_type);
+  const isVertical = layout === "vertical";
 
   return (
     <article className="overflow-hidden rounded-md border border-[#e7e7e7] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,53,128,0.14)] dark:border-white/10 dark:bg-[#1c1f26]">
-      <div className="flex flex-col sm:flex-row">
+      <div
+        className={cn(
+          "flex flex-col",
+          !isVertical && "sm:flex-row",
+          isVertical && "h-full"
+        )}
+      >
         {/* Image */}
         <Link
           href={detailHref}
-          className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#f2f2f2] sm:aspect-auto sm:h-auto sm:w-60 lg:w-72 dark:bg-white/5"
+          className={cn(
+            "relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#f2f2f2] dark:bg-white/5",
+            !isVertical && "sm:aspect-auto sm:h-auto sm:w-60 lg:w-72"
+          )}
           aria-label={hotel.name}
         >
           <PublicHotelImage
             src={thumbnail?.image_url}
             alt={t("image_alt", { name: hotel.name })}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 260px, 300px"
+            sizes={
+              isVertical
+                ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                : "(max-width: 640px) 100vw, (max-width: 1024px) 260px, 300px"
+            }
           />
         </Link>
 
@@ -74,7 +96,10 @@ export default function PublicHotelCard({
               </div>
 
               <h3 className="mt-1.5 text-lg font-bold leading-snug text-[#003580] dark:text-white">
-                <Link href={detailHref} className="hover:text-[#0071c2] hover:underline">
+                <Link
+                  href={detailHref}
+                  className="hover:text-[#0071c2] hover:underline"
+                >
                   {hotel.name}
                 </Link>
               </h3>
