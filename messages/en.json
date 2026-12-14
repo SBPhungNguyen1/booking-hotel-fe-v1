@@ -1448,7 +1448,6 @@
       "guest_phone_required": "Phone number is required."
     }
   },
-
   "admin_booking": {
     "title": "Booking management",
     "description": "View and manage all hotel bookings. Update booking status and review payment and cancellation details.",
@@ -1468,19 +1467,8 @@
     "all_statuses": "All statuses",
     "all_payment_statuses": "All payment statuses",
     "filters_title": "Search & filter",
-    "status": {
-      "PENDING": "Pending",
-      "CONFIRMED": "Confirmed",
-      "CANCELLED": "Cancelled",
-      "COMPLETED": "Completed",
-      "EXPIRED": "Expired"
-    },
-    "payment_status": {
-      "PENDING": "Payment pending",
-      "SUCCESS": "Paid",
-      "FAILED": "Payment failed",
-      "REFUNDED": "Refunded"
-    },
+    "status": "Status",
+    "payment_status": "Payment status",
     "apply_filters": "Apply filters",
     "clear_filters": "Clear filters",
     "invalid_range": "The \"from\" date must be on or before the \"to\" date.",
@@ -1498,8 +1486,6 @@
     "guests": "Guests",
     "stay_dates": "Stay dates",
     "total_amount": "Total",
-    "status": "Status",
-    "payment_status": "Payment status",
     "created_at": "Created at",
     "action": "Action",
     "view_details": "View details",
@@ -1534,9 +1520,9 @@
         "partner_name": "Partner business name",
         "partner_id": "Partner ID",
         "check_in_date": "Check-in date",
-      "check_out_date": "Check-out date",
-      "nights": "Nights",
-      "guests": "Guests",
+        "check_out_date": "Check-out date",
+        "nights": "Nights",
+        "guests": "Guests",
         "adults": "Adults",
         "children": "Children",
         "room_name": "Room",
@@ -1556,11 +1542,11 @@
         "new_status": "New status",
         "changed_by": "Changed by",
         "note": "Note",
-      "changed_at": "Changed at",
-      "payment_method": "Payment method",
-      "transaction_id": "Transaction ID",
-      "paid_at": "Paid at"
-    },
+        "changed_at": "Changed at",
+        "payment_method": "Payment method",
+        "transaction_id": "Transaction ID",
+        "paid_at": "Paid at"
+      },
       "not_available": "Not available",
       "no_items": "No booking items.",
       "no_payments": "No payment records.",
@@ -2103,6 +2089,7 @@
     }
   },
   "partner_reviews": {
+    "rating": "Rating",
     "nav_title": "Reviews",
     "title": "Review management",
     "description": "Read guest reviews for your hotels and reply on behalf of the property.",
@@ -2287,7 +2274,8 @@
     "save": "Save",
     "cancel": "Cancel",
     "saving": "Saving...",
-    "secure_connection": "Secure connection"
+    "secure_connection": "Secure connection",
+    "email_cannot_change": "Email cannot be changed"
   },
   "public_home": {
     "kicker": "Welcome to BookingHotel",

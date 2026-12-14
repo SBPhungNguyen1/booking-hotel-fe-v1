@@ -1448,7 +1448,6 @@
       "guest_phone_required": "Số điện thoại là bắt buộc."
     }
   },
-
   "admin_booking": {
     "title": "Quản lý đặt phòng",
     "description": "Xem và quản lý tất cả các đặt phòng khách sạn. Cập nhật trạng thái đặt phòng và xem xét chi tiết thanh toán và hủy phòng.",
@@ -1468,19 +1467,8 @@
     "all_statuses": "Tất cả trạng thái",
     "all_payment_statuses": "Tất cả trạng thái thanh toán",
     "filters_title": "Tìm kiếm & lọc",
-    "status": {
-      "PENDING": "Chờ xác nhận",
-      "CONFIRMED": "Đã xác nhận",
-      "CANCELLED": "Đã hủy",
-      "COMPLETED": "Hoàn thành",
-      "EXPIRED": "Hết hạn"
-    },
-    "payment_status": {
-      "PENDING": "Chờ thanh toán",
-      "SUCCESS": "Đã thanh toán",
-      "FAILED": "Thanh toán thất bại",
-      "REFUNDED": "Đã hoàn tiền"
-    },
+    "status": "Trạng thái",
+    "payment_status": "Trạng thái thanh toán",
     "apply_filters": "Áp dụng bộ lọc",
     "clear_filters": "Xóa bộ lọc",
     "invalid_range": "Ngày \"từ\" phải sớm hơn hoặc bằng ngày \"đến\".",
@@ -1498,8 +1486,6 @@
     "guests": "Khách",
     "stay_dates": "Ngày lưu trú",
     "total_amount": "Tổng cộng",
-    "status": "Trạng thái",
-    "payment_status": "Trạng thái thanh toán",
     "created_at": "Ngày tạo",
     "action": "Hành động",
     "view_details": "Xem chi tiết",
@@ -1534,9 +1520,9 @@
         "partner_name": "Tên doanh nghiệp đối tác",
         "partner_id": "Mã đối tác",
         "check_in_date": "Ngày nhận phòng",
-      "check_out_date": "Ngày trả phòng",
-      "nights": "Số đêm",
-      "guests": "Khách",
+        "check_out_date": "Ngày trả phòng",
+        "nights": "Số đêm",
+        "guests": "Khách",
         "adults": "Người lớn",
         "children": "Trẻ em",
         "room_name": "Phòng",
@@ -1556,11 +1542,11 @@
         "new_status": "Trạng thái mới",
         "changed_by": "Thay đổi bởi",
         "note": "Ghi chú",
-      "changed_at": "Thay đổi lúc",
-      "payment_method": "Phương thức thanh toán",
-      "transaction_id": "Mã giao dịch",
-      "paid_at": "Thời gian thanh toán"
-    },
+        "changed_at": "Thay đổi lúc",
+        "payment_method": "Phương thức thanh toán",
+        "transaction_id": "Mã giao dịch",
+        "paid_at": "Thời gian thanh toán"
+      },
       "not_available": "Không có",
       "no_items": "Không có chi tiết đặt phòng.",
       "no_payments": "Không có bản ghi thanh toán.",
@@ -2103,6 +2089,7 @@
     }
   },
   "partner_reviews": {
+    "rating": "Đánh giá",
     "nav_title": "Đánh giá",
     "title": "Quản lý đánh giá",
     "description": "Đọc đánh giá của khách cho khách sạn của bạn và phản hồi thay mặt cơ sở.",
@@ -2287,7 +2274,8 @@
     "save": "Lưu",
     "cancel": "Hủy",
     "saving": "Đang lưu...",
-    "secure_connection": "Kết nối an toàn"
+    "secure_connection": "Kết nối an toàn",
+    "email_cannot_change": "Không thể cập nhật email"
   },
   "public_home": {
     "kicker": "Chào mừng đến với BookingHotel",
