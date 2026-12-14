@@ -1,16 +1,12 @@
 "use client";
 
 import {
-  BedDouble,
   Building2,
   Calendar,
-  CalendarRange,
-  Hotel,
   KeyRound,
   LayoutDashboard,
   MessageSquare,
   Settings2,
-  Star,
   UserRound,
 } from "lucide-react";
 

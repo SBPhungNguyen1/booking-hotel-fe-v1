@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Eye, EyeOff } from "lucide-react";
-
+import { useCallback, useState } from "react";
 import { loginSchema, type loginFormValues } from "../types/auth.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
@@ -24,6 +23,8 @@ import {
   establishAuthSession,
 } from "../session/auth-session";
 import { toAuthUser } from "../utils/auth-user";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useTheme } from "next-themes";
 
 // Color Booking.com
 const BOOKING_NAVY = "#003580";
@@ -33,6 +34,9 @@ const BOOKING_BLUE_HOVER = "#00487a";
 const BACKGROUND_IMAGE =
   "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80";
 
+const SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+
 export const LoginPage = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -41,18 +45,30 @@ export const LoginPage = () => {
   const { useAuthLogin } = useAuth();
   const { mutate: login, isPending } = useAuthLogin();
 
+  const { resolvedTheme } = useTheme();
+  // Đổi key => widget Turnstile được tạo lại => có token mới
+  const [turnstileKey, setTurnstileKey] = useState(0);
+
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<loginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
+      turnstileToken: "",
     },
   });
+
+  // Token Turnstile chỉ dùng được 1 lần, nên cần reset sau mỗi lần submit thất bại
+  const resetTurnstile = useCallback(() => {
+    setTurnstileKey((key) => key + 1);
+    setValue("turnstileToken", "", { shouldValidate: false });
+  }, [setValue]);
 
   const onSubmit = (data: loginFormValues) => {
     login(data, {
@@ -66,31 +82,26 @@ export const LoginPage = () => {
           normalizedUser?.roles
         );
 
-        // The login response is authoritative for display fields, but roles can
-        // also live only in the JWT. Fall back to the token claims when the
-        // response omits them instead of treating the user as role-less.
         const sessionUser = normalizedUser
           ? {
               ...normalizedUser,
               roles:
                 normalizedUser.roles.length > 0
                   ? normalizedUser.roles
-                  : (tokenUser?.roles ?? []),
+                  : tokenUser?.roles ?? [],
             }
           : tokenUser;
 
         if (!sessionUser) {
           AuthService.clearSession();
+          resetTurnstile();
           return;
         }
 
-        // Update tokens + normalized user immediately; the header switches
-        // from Login/Register to the account menu before navigation starts.
         establishAuthSession(access_token, refresh_token, sessionUser);
 
         await SessionService.establish(access_token);
 
-        // User-scoped caches from a previous account must not leak.
         queryClient.clear();
 
         const returnUrl = new URLSearchParams(window.location.search).get(
@@ -104,6 +115,7 @@ export const LoginPage = () => {
       },
       onError: (error) => {
         console.error("Login failed:", error);
+        resetTurnstile();
       },
     });
   };
@@ -197,6 +209,35 @@ export const LoginPage = () => {
                 </button>
               </div>
               <ErrorInput inputError={errors.password} />
+            </div>
+
+            {/* Turnstile */}
+            <div className="space-y-1.5">
+              <div
+                role="group"
+                aria-label="Security verification"
+                className="overflow-hidden [&_iframe]:mx-auto [&_iframe]:block"
+              >
+                <Turnstile
+                  key={turnstileKey}
+                  siteKey={SITE_KEY}
+                  options={{
+                    language: "en",
+                    theme: resolvedTheme === "dark" ? "dark" : "light",
+                    size: "flexible",
+                  }}
+                  onSuccess={(value) =>
+                    setValue("turnstileToken", value, { shouldValidate: true })
+                  }
+                  onExpire={() =>
+                    setValue("turnstileToken", "", { shouldValidate: true })
+                  }
+                  onError={() =>
+                    setValue("turnstileToken", "", { shouldValidate: true })
+                  }
+                />
+              </div>
+              <ErrorInput inputError={errors.turnstileToken} />
             </div>
 
             {/* Remember me & Forgot password */}

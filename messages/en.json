@@ -2310,5 +2310,9 @@
     "final_title": "Ready to travel?",
     "final_desc": "Start your search and find your next stay in seconds.",
     "final_cta": "Explore hotels"
+  },
+  "index": {
+    "meta_title": "Booking Hotel",
+    "meta_description": "A platform for online hotel booking"
   }
 }

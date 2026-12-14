@@ -7,6 +7,7 @@ import { z } from "zod";
 export const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(3),
+  turnstileToken: z.string().min(1, "Please verify that you are human"),
 });
 
 export type loginFormValues = z.infer<typeof loginSchema>;
@@ -43,14 +44,6 @@ export interface LoginResponseData {
 
 export type LoginResponse = DataResponse<LoginResponseData>;
 
-// ========================
-// NORMALIZED FRONTEND SESSION
-// ========================
-
-/**
- * The single shape used by headers, sidebars and guards. Roles are normalized
- * once, at the session boundary, from either the login response or the JWT.
- */
 export interface AuthUser {
   id: string;
   email: string;
@@ -77,7 +70,8 @@ export const RegisterSchema = z.object({
   confirm_password: z.string().min(3),
   full_name: z.string().min(1),
   phone: z.string().min(10).max(10),
-  role: "CUSTOMER",
+  role: z.literal("CUSTOMER"),
+  turnstileToken: z.string().min(1, "Please verify that you are human"),
 });
 
 export type RegisterFormValues = z.infer<typeof RegisterSchema>;

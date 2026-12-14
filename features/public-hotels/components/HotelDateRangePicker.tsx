@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import {
   formatDateParam,
@@ -34,6 +35,10 @@ export default function HotelDateRangePicker({
 }: HotelDateRangePickerProps) {
   const t = useTranslations("public_hotel");
   const [open, setOpen] = useState(false);
+  // Two months side by side need ~36rem incl. dialog padding; below the
+  // `md` breakpoint (768px, also where the calendar switches months to a
+  // row) show a single month and let the user navigate between months.
+  const isMobile = useIsMobile();
 
   const from = parseDateParam(checkInDate);
   const to = parseDateParam(checkOutDate);
@@ -87,7 +92,7 @@ export default function HotelDateRangePicker({
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-md">
+        <DialogContent className="max-h-[92vh] w-[calc(100%-2rem)] overflow-y-auto rounded-md sm:max-w-md md:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-[#003580] dark:text-white">
               {t("select_dates")}
@@ -97,14 +102,15 @@ export default function HotelDateRangePicker({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex justify-center">
+          <div className="flex min-w-0 justify-center">
             <Calendar
               mode="range"
               selected={selected}
               onSelect={handleSelect}
               defaultMonth={from ?? today}
               disabled={{ before: today }}
-              numberOfMonths={2}
+              numberOfMonths={isMobile ? 1 : 2}
+              className="[--cell-size:--spacing(8)] sm:[--cell-size:--spacing(9)]"
             />
           </div>
 

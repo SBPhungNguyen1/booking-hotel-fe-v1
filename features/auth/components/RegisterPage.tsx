@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 import { RegisterSchema, type RegisterFormValues } from "../types/auth.type";
 
@@ -24,11 +25,16 @@ const BOOKING_BLUE_HOVER = "#00487a";
 const BACKGROUND_IMAGE =
   "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80";
 
+const SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+
 export const RegisterPage = () => {
   const router = useRouter();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  // Đổi key => widget Turnstile được tạo lại => có token mới
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const { useAuthRegister } = useAuth();
   const { mutate: registerUser, isPending } = useAuthRegister();
@@ -38,6 +44,7 @@ export const RegisterPage = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(RegisterSchema),
     defaultValues: {
@@ -47,14 +54,24 @@ export const RegisterPage = () => {
       full_name: "",
       phone: "",
       role: "CUSTOMER",
+      turnstileToken: "",
     },
   });
+
+  // Token Turnstile chỉ dùng được 1 lần, nên cần reset sau mỗi lần submit thất bại
+  const resetTurnstile = useCallback(() => {
+    setTurnstileKey((key) => key + 1);
+    setValue("turnstileToken", "", { shouldValidate: false });
+  }, [setValue]);
 
   const onSubmit = (data: RegisterFormValues) => {
     registerUser(data, {
       onSuccess: () => {
         reset();
         router.push("/login");
+      },
+      onError: () => {
+        resetTurnstile();
       },
     });
   };
@@ -232,6 +249,33 @@ export const RegisterPage = () => {
               </div>
 
               <ErrorInput inputError={errors.confirm_password} />
+            </div>
+
+            {/* Turnstile */}
+            <div className="space-y-1.5">
+              <div className="w-full [&_iframe]:!w-full">
+                <Turnstile
+                  key={turnstileKey}
+                  siteKey={SITE_KEY}
+                  className="w-full"
+                  options={{
+                    language: "en",
+                    theme: "light",
+                    size: "flexible",
+                  }}
+                  onSuccess={(value) =>
+                    setValue("turnstileToken", value, { shouldValidate: true })
+                  }
+                  onExpire={() =>
+                    setValue("turnstileToken", "", { shouldValidate: true })
+                  }
+                  onError={() =>
+                    setValue("turnstileToken", "", { shouldValidate: true })
+                  }
+                />
+              </div>
+
+              <ErrorInput inputError={errors.turnstileToken} />
             </div>
 
             {/* Register button */}
