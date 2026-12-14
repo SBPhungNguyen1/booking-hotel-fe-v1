@@ -1,53 +1,3 @@
-// "use client";
-
-// import { useEffect, useRef } from "react";
-// import { useRouter } from "next/navigation";
-// import { AuthService } from "@/api/auth-service";
-
-// // Điền theo RoleEnum của backend. Role đứng trước có độ ưu tiên cao hơn.
-// const ROLE_REDIRECTS: { role: string; path: string }[] = [
-//   { role: "ADMIN", path: "/admin" },
-//   { role: "MANAGER", path: "/manager" },
-//   { role: "CUSTOMER", path: "/" },
-// ];
-// const DEFAULT_PATH = "/";
-
-// const getRedirectPath = (roles: string[]) =>
-//   ROLE_REDIRECTS.find((item) => roles.includes(item.role))?.path ??
-//   DEFAULT_PATH;
-
-// export default function GoogleCallbackPage() {
-//   const router = useRouter();
-//   // React StrictMode chạy effect 2 lần ở dev, mà hash bị xóa sau lần đầu.
-//   const handled = useRef(false);
-
-//   useEffect(() => {
-//     if (handled.current) return;
-//     handled.current = true;
-
-//     const params = new URLSearchParams(window.location.hash.slice(1));
-//     const accessToken = params.get("access_token");
-//     const refreshToken = params.get("refresh_token");
-//     const roles = params.get("roles")?.split(",").filter(Boolean) ?? [];
-
-//     window.history.replaceState(null, "", window.location.pathname);
-
-//     if (!accessToken || !refreshToken) {
-//       router.replace("/login?error=oauth_failed");
-//       return;
-//     }
-
-//     AuthService.saveTokens(accessToken, refreshToken);
-//     router.replace(getRedirectPath(roles));
-//   }, [router]);
-
-//   return (
-//     <main className="flex min-h-dvh items-center justify-center">
-//       <p className="text-sm text-muted-foreground">Signing you in...</p>
-//     </main>
-//   );
-// }
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -56,24 +6,18 @@ import { Loader2, ShieldCheck, CircleAlert, ArrowLeft } from "lucide-react";
 
 import { AuthService } from "@/api/auth-service";
 import { SessionService } from "@/api/session-service";
-
-const ROLE_REDIRECTS: { role: string; path: string }[] = [
-  { role: "ADMIN", path: "/admin/dashboard" },
-  { role: "PARTNER", path: "/partner/dashboard" },
-  { role: "CUSTOMER", path: "/" },
-];
-
-const DEFAULT_PATH = "/";
-
-const getRedirectPath = (roles: string[]) =>
-  ROLE_REDIRECTS.find((item) => roles.includes(item.role))?.path ??
-  DEFAULT_PATH;
+import { getDefaultLandingPath, normalizeRoles } from "@/lib/auth/roles";
+import { sanitizeReturnUrl } from "@/lib/auth/routes";
+import {
+  buildUserFromAccessToken,
+  establishAuthSession,
+} from "@/features/auth/session/auth-session";
 
 export default function GoogleCallbackPage() {
   const router = useRouter();
   const handled = useRef(false);
 
-  const [error] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (handled.current) return;
@@ -84,23 +28,42 @@ export default function GoogleCallbackPage() {
 
       const accessToken = params.get("access_token");
       const refreshToken = params.get("refresh_token");
-      const roles = params.get("roles")?.split(",").filter(Boolean) ?? [];
+      const oauthRoles = normalizeRoles(
+        params.get("roles")?.split(",").filter(Boolean) ?? []
+      );
 
       window.history.replaceState(null, "", window.location.pathname);
 
       if (!accessToken || !refreshToken) {
-        router.replace("/login?error=oauth_failed");
+        setError(true);
         return;
       }
 
       try {
-        AuthService.saveTokens(accessToken, refreshToken);
+        const sessionUser =
+          buildUserFromAccessToken(accessToken, oauthRoles) ?? {
+            id: "",
+            email: "",
+            full_name: "",
+            avatar_url: null,
+            roles: oauthRoles,
+          };
+
+        establishAuthSession(accessToken, refreshToken, sessionUser);
         await SessionService.establish(accessToken);
-        router.replace(getRedirectPath(roles));
+
+        const returnUrl = new URLSearchParams(window.location.search).get(
+          "returnUrl"
+        );
+        const destination =
+          sanitizeReturnUrl(returnUrl, sessionUser.roles) ??
+          getDefaultLandingPath(sessionUser.roles);
+
+        router.replace(destination);
       } catch (error) {
         console.error("Failed to save OAuth tokens:", error);
-        AuthService.clearTokens();
-        router.replace("/login?error=oauth_failed");
+        AuthService.clearSession();
+        setError(true);
       }
     };
 

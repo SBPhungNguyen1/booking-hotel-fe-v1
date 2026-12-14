@@ -5,7 +5,10 @@ import { ApiError } from "@/lib/errors";
 import { useLangStore } from "@/stores/use-lang-store";
 
 import { AuthService } from "./auth-service";
-import { SessionService } from "./session-service";
+import {
+  getPendingTokenRefresh,
+  refreshAccessToken,
+} from "./token-refresh";
 
 // ========================
 // TYPES
@@ -23,15 +26,8 @@ type InternalCustomConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
 };
 
-interface RefreshTokenResponse {
-  data?: {
-    access_token?: string;
-    refresh_token?: string;
-  };
-}
-
 // ========================
-// AXIOS INSTANCES
+// AXIOS INSTANCE
 // ========================
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -42,16 +38,9 @@ const axiosClient = axios.create({
   timeout: TIMEOUT,
 });
 
-const axiosRefreshClient = axios.create({
-  baseURL: BASE_URL,
-  timeout: TIMEOUT,
-});
-
 // ========================
 // CONSTANTS
 // ========================
-
-const REFRESH_TOKEN_URI = "/api/auth/refresh";
 
 // Endpoints that must not send the access token.
 const NO_AUTH_HEADER_ENDPOINTS = [
@@ -67,14 +56,6 @@ const NO_REFRESH_ENDPOINTS = [...NO_AUTH_HEADER_ENDPOINTS, "/auth/logout"];
 // Authentication endpoints must never be redirected on 403: they describe a
 // failed sign-in/logout attempt, not a forbidden page.
 const NO_FORBIDDEN_REDIRECT_ENDPOINTS = NO_REFRESH_ENDPOINTS;
-
-// ========================
-// REFRESH TOKEN LOCK
-// ========================
-
-// Every concurrent 401 awaits this single promise instead of rotating the
-// refresh token multiple times.
-let refreshPromise: Promise<string> | null = null;
 
 // ========================
 // HELPERS
@@ -110,8 +91,10 @@ const isOnAuthPage = () => {
 const handleForbidden = () => {
   if (isOnAuthPage()) return;
 
-  if (refreshPromise) {
-    void refreshPromise.then(
+  const pendingRefresh = getPendingTokenRefresh();
+
+  if (pendingRefresh) {
+    void pendingRefresh.then(
       () => redirectTo("/404", { replaceDocument: true }),
       () => undefined
     );
@@ -178,63 +161,6 @@ const parseErrorMessage = (error: AxiosError): string => {
   }
 
   return error.message || "Error occurred";
-};
-
-// ========================
-// REFRESH ACCESS TOKEN
-// ========================
-
-const refreshAccessToken = (): Promise<string> => {
-  // Reuse the in-flight refresh request.
-  if (refreshPromise) {
-    return refreshPromise;
-  }
-
-  refreshPromise = (async () => {
-    try {
-      const refreshToken = AuthService.getRefreshToken();
-
-      if (!refreshToken) {
-        throw new ApiError("No refresh token", 401);
-      }
-
-      const { data } = await axiosRefreshClient.post<RefreshTokenResponse>(
-        REFRESH_TOKEN_URI,
-        {
-          refresh_token: refreshToken,
-        },
-        {
-          headers: {
-            "Accept-Language": getLanguage(),
-          },
-        }
-      );
-
-      const newAccessToken = data?.data?.access_token;
-
-      if (!newAccessToken) {
-        throw new ApiError("Invalid refresh token response", 401);
-      }
-
-      const newRefreshToken = data.data?.refresh_token ?? refreshToken;
-
-      AuthService.saveTokens(newAccessToken, newRefreshToken);
-
-      void SessionService.establish(newAccessToken);
-
-      return newAccessToken;
-    } catch (error) {
-      handleSessionExpired();
-
-      throw error instanceof ApiError
-        ? error
-        : new ApiError("Your session has expired. Please sign in again.", 401);
-    }
-  })().finally(() => {
-    refreshPromise = null;
-  });
-
-  return refreshPromise;
 };
 
 // ========================
@@ -326,7 +252,7 @@ axiosClient.interceptors.response.use(
         originalRequest._retry = true;
 
         try {
-          const newAccessToken = await refreshAccessToken();
+          const newAccessToken = await refreshAccessToken(getLanguage());
 
           originalRequest.headers.set(
             "Authorization",
@@ -335,6 +261,17 @@ axiosClient.interceptors.response.use(
 
           return axiosClient(originalRequest);
         } catch (refreshError) {
+          const refreshStatus =
+            refreshError instanceof ApiError
+              ? refreshError.statusCode
+              : undefined;
+
+          // A network/unavailable refresh is not proof that the session is
+          // invalid. Only an explicit 401/403 ends the session.
+          if (refreshStatus === 401 || refreshStatus === 403) {
+            handleSessionExpired();
+          }
+
           return Promise.reject(refreshError);
         }
       }

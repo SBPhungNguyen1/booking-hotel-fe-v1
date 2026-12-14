@@ -1,4 +1,5 @@
 import { DataResponse } from "@/types/data-response.type";
+import type { AppRole } from "@/lib/auth/roles";
 import { z } from "zod";
 
 // POST /api/auth/login
@@ -11,7 +12,7 @@ export const loginSchema = z.object({
 export type loginFormValues = z.infer<typeof loginSchema>;
 
 // res
-interface LoginRoleData {
+export interface LoginRoleData {
   id: string;
   created_at: string;
   updated_at: string;
@@ -20,25 +21,53 @@ interface LoginRoleData {
   description: string;
 }
 
-interface LoginResponseData {
+export interface LoginResponseUser {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+  email: string;
+  full_name: string;
+  phone: string | null;
+  avatar_url: string | null;
+  is_email_verified: boolean;
+  is_active: boolean;
+  roles: LoginRoleData[];
+}
+
+export interface LoginResponseData {
   access_token: string;
   refresh_token: string;
-  user: {
-    id: string;
-    created_at: string;
-    updated_at: string;
-    deleted_at: string | null;
-    email: string;
-    full_name: string;
-    phone: string;
-    avatar_url: string | null;
-    is_email_verified: boolean;
-    is_active: boolean;
-    roles: LoginRoleData[];
-  };
+  user: LoginResponseUser;
 }
 
 export type LoginResponse = DataResponse<LoginResponseData>;
+
+// ========================
+// NORMALIZED FRONTEND SESSION
+// ========================
+
+/**
+ * The single shape used by headers, sidebars and guards. Roles are normalized
+ * once, at the session boundary, from either the login response or the JWT.
+ */
+export interface AuthUser {
+  id: string;
+  email: string;
+  full_name: string;
+  avatar_url: string | null;
+  roles: AppRole[];
+}
+
+export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
+
+export interface AuthSession {
+  status: AuthStatus;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  user: AuthUser | null;
+  roles: AppRole[];
+}
 
 // POST /api/auth/register
 // req

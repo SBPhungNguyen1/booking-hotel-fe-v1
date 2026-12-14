@@ -1,4 +1,4 @@
-import type { ColumnDef } from "@tanstack/react-table";
+﻿import type { ColumnDef } from "@tanstack/react-table";
 import dayjs from "dayjs";
 
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { tableFeaturesConfig } from "@/components/table/config/table-features";
 import TableHeaderColumn from "@/components/table/TableHeaderColumn";
 import TableHeaderLeftColumn from "@/components/table/TableHeaderLeftColumn";
 
-function ActionsCell({ user }: { user: UserData }) {
+function ActionsCell() {
   const t = useTranslations("common");
 
   return (
@@ -83,9 +83,9 @@ export const columns: ColumnDef<typeof tableFeaturesConfig, UserData>[] = [
 
     header: () => <TableHeaderColumn text="action" />,
 
-    cell: ({ row }) => (
+    cell: () => (
       <div className="m-2 flex w-full justify-center">
-        <ActionsCell user={row.original} />
+        <ActionsCell />
       </div>
     ),
   },

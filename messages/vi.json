@@ -2,7 +2,9 @@
   "common": {
     "nav": {
       "dashboard": "Trang chủ",
-      "home": "Trang chủ"
+      "home": "Trang chủ",
+      "login": "Đăng nhập",
+      "register": "Đăng ký"
     },
     "actions": {
       "add": "Thêm",
@@ -2150,5 +2152,90 @@
         "reply_required": "Vui lòng viết phản hồi trước khi gửi."
       }
     }
+  },
+  "public_header": {
+    "nav_hotels": "Khách sạn",
+    "nav_login": "Đăng nhập",
+    "nav_register": "Đăng ký",
+    "nav_bookings": "Đặt phòng của tôi",
+    "nav_my_reviews": "Đánh giá của tôi"
+  },
+  "auth_menu": {
+    "account": "Tài khoản",
+    "account_menu": "Menu tài khoản",
+    "loading_session": "Đang tải tài khoản của bạn...",
+    "profile": "Hồ sơ",
+    "change_password": "Đổi mật khẩu",
+    "logout": "Đăng xuất",
+    "admin_portal": "Cổng quản trị",
+    "partner_portal": "Cổng đối tác",
+    "role_admin": "Quản trị viên",
+    "role_partner": "Đối tác",
+    "role_customer": "Khách hàng"
+  },
+  "customer_header": {
+    "nav_hotels": "Khách sạn",
+    "nav_bookings": "Đặt phòng của tôi",
+    "nav_my_reviews": "Đánh giá của tôi",
+    "nav_profile": "Hồ sơ",
+    "nav_change_password": "Đổi mật khẩu",
+    "nav_logout": "Đăng xuất",
+    "account_menu": "Menu tài khoản"
+  },
+  "public_footer": {
+    "description": "Nền tảng đáng tin cậy để đặt khách sạn, khu nghỉ dưỡng và lưu trú độc đáo trên toàn cầu.",
+    "explore": "Khám phá",
+    "nav_hotels": "Khách sạn",
+    "nav_search_hotels": "Tìm khách sạn",
+    "support": "Hỗ trợ",
+    "help_center": "Trung tâm hỗ trợ",
+    "contact_us": "Liên hệ",
+    "account": "Tài khoản",
+    "nav_my_bookings": "Đặt phòng của tôi",
+    "terms_of_service": "Điều khoản dịch vụ",
+    "privacy_policy": "Chính sách bảo mật"
+  },
+  "admin_sidebar": {
+    "overview": "Tổng quan",
+    "management": "Quản lý",
+    "finance": "Tài chính",
+    "engagement": "Tương tác",
+    "account": "Tài khoản",
+    "dashboard": "Bảng điều khiển",
+    "users": "Người dùng",
+    "partners": "Đối tác",
+    "hotels": "Khách sạn",
+    "categories": "Danh mục",
+    "amenities": "Tiện nghi",
+    "cancellation_policies": "Chính sách hủy",
+    "bookings": "Đặt phòng",
+    "payments": "Thanh toán",
+    "refunds": "Hoàn tiền",
+    "reviews": "Đánh giá",
+    "profile": "Hồ sơ",
+    "change_password": "Đổi mật khẩu"
+  },
+  "admin_header": {
+    "title": "Bảng quản trị"
+  },
+  "partner_sidebar": {
+    "overview": "Tổng quan",
+    "hotel_operations": "Vận hành khách sạn",
+    "reservations": "Đặt phòng",
+    "finance": "Tài chính",
+    "engagement": "Tương tác",
+    "account": "Tài khoản",
+    "dashboard": "Bảng điều khiển",
+    "hotels": "Khách sạn",
+    "rooms": "Phòng",
+    "room_inventory": "Tồn kho phòng",
+    "bookings": "Đặt phòng",
+    "payments": "Thanh toán",
+    "reviews": "Đánh giá",
+    "profile": "Hồ sơ",
+    "change_password": "Đổi mật khẩu"
+  },
+  "partner_header": {
+    "title": "Cổng đối tác"
   }
 }

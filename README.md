@@ -63,7 +63,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```text
 app/                 Next.js App Router routes and layouts
   (auth)/            Authentication route group
-  (index)/           Dashboard route group
+  (public)/          Storefront, homepage and shared account routes
+  (customer)/        Customer bookings/reviews area
+  (admin)/           Admin portal (ADMIN only)
+  (partner)/         Partner portal (PARTNER only)
 features/            Feature modules (currently empty)
 components/          Shared components
   ui/                Reusable UI primitives

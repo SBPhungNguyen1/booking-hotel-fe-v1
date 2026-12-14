@@ -2,7 +2,9 @@
   "common": {
     "nav": {
       "dashboard": "Dashboard",
-      "home": "Home Page"
+      "home": "Home Page",
+      "login": "Sign in",
+      "register": "Sign up"
     },
     "actions": {
       "add": "Add",
@@ -2150,5 +2152,90 @@
         "reply_required": "Please write a reply before submitting."
       }
     }
+  },
+  "public_header": {
+    "nav_hotels": "Hotels",
+    "nav_login": "Sign in",
+    "nav_register": "Sign up",
+    "nav_bookings": "My Bookings",
+    "nav_my_reviews": "My Reviews"
+  },
+  "auth_menu": {
+    "account": "Account",
+    "account_menu": "Account menu",
+    "loading_session": "Loading your account...",
+    "profile": "Profile",
+    "change_password": "Change Password",
+    "logout": "Log out",
+    "admin_portal": "Admin Portal",
+    "partner_portal": "Partner Portal",
+    "role_admin": "Admin",
+    "role_partner": "Partner",
+    "role_customer": "Customer"
+  },
+  "customer_header": {
+    "nav_hotels": "Hotels",
+    "nav_bookings": "My Bookings",
+    "nav_my_reviews": "My Reviews",
+    "nav_profile": "Profile",
+    "nav_change_password": "Change Password",
+    "nav_logout": "Log out",
+    "account_menu": "Account menu"
+  },
+  "public_footer": {
+    "description": "Your trusted platform for booking hotels, resorts, and unique stays worldwide.",
+    "explore": "Explore",
+    "nav_hotels": "Hotels",
+    "nav_search_hotels": "Search Hotels",
+    "support": "Support",
+    "help_center": "Help Center",
+    "contact_us": "Contact Us",
+    "account": "Account",
+    "nav_my_bookings": "My Bookings",
+    "terms_of_service": "Terms of Service",
+    "privacy_policy": "Privacy Policy"
+  },
+  "admin_sidebar": {
+    "overview": "Overview",
+    "management": "Management",
+    "finance": "Finance",
+    "engagement": "Engagement",
+    "account": "Account",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "partners": "Partners",
+    "hotels": "Hotels",
+    "categories": "Categories",
+    "amenities": "Amenities",
+    "cancellation_policies": "Cancellation Policies",
+    "bookings": "Bookings",
+    "payments": "Payments",
+    "refunds": "Refunds",
+    "reviews": "Reviews",
+    "profile": "Profile",
+    "change_password": "Change Password"
+  },
+  "admin_header": {
+    "title": "Admin Panel"
+  },
+  "partner_sidebar": {
+    "overview": "Overview",
+    "hotel_operations": "Hotel Operations",
+    "reservations": "Reservations",
+    "finance": "Finance",
+    "engagement": "Engagement",
+    "account": "Account",
+    "dashboard": "Dashboard",
+    "hotels": "Hotels",
+    "rooms": "Rooms",
+    "room_inventory": "Room Inventory",
+    "bookings": "Bookings",
+    "payments": "Payments",
+    "reviews": "Reviews",
+    "profile": "Profile",
+    "change_password": "Change Password"
+  },
+  "partner_header": {
+    "title": "Partner Portal"
   }
 }

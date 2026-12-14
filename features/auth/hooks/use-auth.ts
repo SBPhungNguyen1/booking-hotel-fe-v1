@@ -1,4 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+
 import type {
   loginFormValues,
   RegisterFormValues,
@@ -7,6 +9,8 @@ import type {
 
 import authApi from "../api/auth.api";
 import { showErrorToast } from "@/utils/show-error-toast";
+import { AuthService } from "@/api/auth-service";
+import { clearAuthSession } from "../session/auth-session";
 
 const useAuth = () => {
   // POST /api/auth/login
@@ -38,6 +42,36 @@ const useAuth = () => {
     useAuthRegister,
     useAuthLogout,
   };
+};
+
+/**
+ * Single logout path used by every header/sidebar. It invalidates user-scoped
+ * query caches, clears the normalized session store and tokens immediately,
+ * and only then navigates to /login.
+ */
+export const useLogout = () => {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: LogoutRequest) => authApi.logout(data),
+  });
+
+  const logout = (options: { redirectTo?: string } = {}) => {
+    const refreshToken = AuthService.getRefreshToken();
+
+    // End the local session and update every header/sidebar immediately. The
+    // backend logout call is best-effort and must not delay the UI.
+    clearAuthSession();
+    queryClient.clear();
+    router.replace(options.redirectTo ?? "/login");
+
+    if (refreshToken) {
+      mutate({ refresh_token: refreshToken });
+    }
+  };
+
+  return { logout, isPending };
 };
 
 export default useAuth;
