@@ -4,6 +4,16 @@ The frontend application (`booking-hotel-fe-v1`) for a hotel booking system, bui
 
 **Target users:** guests browsing and booking hotels, customers managing bookings and reviews, partners managing hotels, rooms, inventory and bookings, and administrators operating and moderating the platform.
 
+### Demo Accounts
+
+Try the application: [Booking Hotel – Live Website](https://booking-hotel-omega-drab.vercel.app/)
+
+| Role     | Email                     | Password          |
+| -------- | ------------------------- | ----------------- |
+| Admin    | admin@bookinghotel.com    | _Not public_      |
+| Partner  | partner@bookinghotel.com  | `Partner@123456`  |
+| Customer | customer@bookinghotel.com | `Customer@123456` |
+
 ## Features
 
 ### Public storefront
@@ -93,11 +103,13 @@ Screenshots are not committed yet. Place image files in a `screenshots/` directo
 
 ![Admin user management](screenshots/admin-user-management.png)
 
+![Admin hotel management](screenshots/admin-hotel-management.png)
+
 ![Admin booking management](screenshots/admin-booking-management.png)
 
-## Tech Stack
+![Admin booking management](screenshots/admin-cancellation-policies.png)
 
-Versions below match `package.json` (pinned versions shown exactly; caret ranges shown as declared).
+## Tech Stack
 
 | Category             | Technologies                                                                                             |
 | -------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -116,6 +128,7 @@ Versions below match `package.json` (pinned versions shown exactly; caret ranges
 | Dates                | date-fns ^4.4.0, dayjs ^1.11.23, react-day-picker ^10.0.2                                                |
 | Utilities            | js-cookie ^3.0.8 (auth token cookies)                                                                    |
 | Code quality         | ESLint ^10 with `eslint-config-next` 16.5.0, TypeScript checks, Husky ^9.1.7                             |
+| Bot protection       | Cloudflare Turnstile                                                                                     |
 
 ## Getting Started
 
