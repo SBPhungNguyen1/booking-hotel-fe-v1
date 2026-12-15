@@ -58,7 +58,6 @@ export const RegisterPage = () => {
     },
   });
 
-  // Token Turnstile chỉ dùng được 1 lần, nên cần reset sau mỗi lần submit thất bại
   const resetTurnstile = useCallback(() => {
     setTurnstileKey((key) => key + 1);
     setValue("turnstileToken", "", { shouldValidate: false });

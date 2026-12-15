@@ -10,6 +10,7 @@
     "prepare": "husky",
     "typegen": "next typegen",
     "type-check": "tsc --noEmit",
+    "test": "node --test tests/partner-registration.test.mts",
     "check:ci": "pnpm install --frozen-lockfile && pnpm lint && pnpm typegen && pnpm type-check && pnpm build && git diff --check"
   },
   "dependencies": {

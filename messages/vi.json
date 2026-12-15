@@ -404,6 +404,13 @@
     "success_description": "Đăng ký đối tác của bạn đã được gửi thành công. Bạn có thể tiếp tục sử dụng Booking.com.",
     "success_toast": "Đăng ký đối tác của bạn đã được gửi thành công.",
     "back_home": "Về trang chủ",
+    "go_to_partner_portal": "Đến Cổng Đối tác",
+    "sync_warning_title": "Đăng ký thành công, phiên chưa được cập nhật",
+    "sync_warning_description": "Đăng ký đối tác của bạn đã được tạo thành công, nhưng chúng tôi không thể cập nhật phiên hiện tại với quyền đối tác mới. Vui lòng thử đồng bộ phiên lại hoặc đăng nhập lại — đừng gửi lại biểu mẫu đăng ký.",
+    "sync_warning_toast": "Đăng ký đối tác thành công, nhưng phiên của bạn chưa được cập nhật. Vui lòng thử lại hoặc đăng nhập lại.",
+    "retry_sync": "Thử đồng bộ phiên lại",
+    "retrying_sync": "Đang cập nhật phiên...",
+    "sign_in_again": "Đăng nhập lại",
     "error": "Không thể gửi đăng ký đối tác. Vui lòng kiểm tra thông tin và thử lại.",
     "terms_hint": "Khi gửi biểu mẫu này, bạn xác nhận rằng thông tin doanh nghiệp đã cung cấp là chính xác."
   },

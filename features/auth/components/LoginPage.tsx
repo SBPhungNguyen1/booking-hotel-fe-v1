@@ -46,7 +46,6 @@ export const LoginPage = () => {
   const { mutate: login, isPending } = useAuthLogin();
 
   const { resolvedTheme } = useTheme();
-  // Đổi key => widget Turnstile được tạo lại => có token mới
   const [turnstileKey, setTurnstileKey] = useState(0);
 
   const {
@@ -64,7 +63,6 @@ export const LoginPage = () => {
     },
   });
 
-  // Token Turnstile chỉ dùng được 1 lần, nên cần reset sau mỗi lần submit thất bại
   const resetTurnstile = useCallback(() => {
     setTurnstileKey((key) => key + 1);
     setValue("turnstileToken", "", { shouldValidate: false });

@@ -8,7 +8,9 @@ import type {
 } from "../types/partner.type";
 
 import partnerApi from "../api/partner.api";
+import { registerPartnerAndSyncSession } from "../utils/partner-registration";
 import { showErrorToast } from "@/utils/show-error-toast";
+import { refreshAuthSession } from "@/features/auth/session/auth-session";
 
 const PARTNER_QUERY_KEY = "partners";
 
@@ -32,10 +34,22 @@ const usePartner = () => {
     });
   };
 
-  // POST /api/partners
+  // POST /api/partners, then POST /api/auth/refresh so the promoted
+  // PARTNER role (alongside the preserved CUSTOMER role) issued by the
+  // backend is reflected in the session without logging out and back in.
+  // A creation failure rejects (no refresh, existing error toast); a
+  // refresh failure resolves with `sessionSynced: false` because the
+  // Partner Profile was already created.
   const usePartnerCreate = () => {
     return useMutation({
-      mutationFn: (data: PartnerCreateFormValues) => partnerApi.create(data),
+      mutationFn: (data: PartnerCreateFormValues) =>
+        registerPartnerAndSyncSession(
+          {
+            createPartner: partnerApi.create,
+            refreshSession: refreshAuthSession,
+          },
+          data
+        ),
 
       onSuccess: () => {
         queryClient.invalidateQueries({

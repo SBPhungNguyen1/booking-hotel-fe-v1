@@ -81,6 +81,42 @@ export const clearAuthSession = () => {
   useAuthStore.getState().setUnauthenticated();
 };
 
+/**
+ * Forces a token refresh and synchronizes the store with the refreshed
+ * session. Unlike `syncAuthSession`, this refreshes even when the current
+ * access token is still valid, because its role claims may be stale (for
+ * example after a CUSTOMER registers as a Partner and the backend adds the
+ * PARTNER role in the database). Roles always come from the backend-issued
+ * refreshed token, never from local assumptions.
+ *
+ * `refreshAccessToken` is single-flight, persists the rotated tokens,
+ * re-establishes the HttpOnly proxy session and notifies `AuthProvider`.
+ * This helper then persists the user snapshot derived from the new token
+ * and updates the Zustand store synchronously. A failed refresh leaves any
+ * existing session untouched (except for the 401/403 case already handled
+ * inside `refreshAccessToken`) and rejects so callers can offer recovery.
+ */
+export const refreshAuthSession = async (): Promise<AuthUser> => {
+  const accessToken = await refreshAccessToken(getLanguage());
+
+  const claims = decodeAccessToken(accessToken);
+
+  if (!claims || claims.exp === null || claims.exp * 1000 <= Date.now()) {
+    throw new ApiError("Unable to refresh the session", 401);
+  }
+
+  const user = buildUserFromAccessToken(accessToken);
+
+  if (!user) {
+    throw new ApiError("Unable to refresh the session", 401);
+  }
+
+  AuthService.saveUser(user);
+  useAuthStore.getState().setAuthenticated(user);
+
+  return user;
+};
+
 let syncPromise: Promise<void> | null = null;
 
 /**

@@ -404,6 +404,13 @@
     "success_description": "Your partner registration has been submitted successfully. You can now continue to Booking.com.",
     "success_toast": "Your partner registration has been submitted successfully.",
     "back_home": "Back to home",
+    "go_to_partner_portal": "Go to Partner Portal",
+    "sync_warning_title": "Registration successful, session not updated",
+    "sync_warning_description": "Your partner registration was created successfully, but we could not update your current session with the new partner access. Please retry the session synchronization or sign in again — do not submit the registration form again.",
+    "sync_warning_toast": "Partner registration succeeded, but your session could not be updated. Please retry or sign in again.",
+    "retry_sync": "Retry session sync",
+    "retrying_sync": "Updating session...",
+    "sign_in_again": "Sign in again",
     "error": "Unable to submit your partner registration. Please check your details and try again.",
     "terms_hint": "By submitting this form, you confirm that the business information provided is accurate."
   },

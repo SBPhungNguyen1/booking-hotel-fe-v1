@@ -1,9 +1,11 @@
 "use client";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  AlertTriangle,
   Building2,
   CheckCircle2,
   FileText,
@@ -17,8 +19,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import ErrorInput from "@/components/ErrorInput";
 import { toast } from "@/components/ui/toast";
+import { refreshAuthSession } from "@/features/auth/session/auth-session";
+import { getDefaultLandingPath } from "@/lib/auth/roles";
 
 import usePartner from "../hooks/use-partner";
+import { syncPartnerSession } from "../utils/partner-registration";
 import {
   PartnerCreateSchema,
   type PartnerCreateFormValues,
@@ -39,7 +44,12 @@ export default function PartnerRegisterPage() {
     isPending,
     isSuccess,
     isError,
+    data: registrationResult,
   } = usePartnerCreate();
+
+  const [isRetryingSync, setIsRetryingSync] = useState(false);
+  const isSessionSyncFailed =
+    isSuccess && registrationResult?.sessionSynced === false;
 
   const {
     register,
@@ -59,14 +69,50 @@ export default function PartnerRegisterPage() {
 
   const onSubmit = (data: PartnerCreateFormValues) => {
     createPartner(data, {
-      onSuccess: () => {
+      onSuccess: (result) => {
+        if (result.sessionSynced) {
+          toast.add({
+            type: "success",
+            description: t("success_toast"),
+            priority: "high",
+          });
+          router.replace(getDefaultLandingPath(result.user.roles));
+          return;
+        }
+
         toast.add({
-          type: "success",
-          description: t("success_toast"),
+          type: "warning",
+          description: t("sync_warning_toast"),
           priority: "high",
         });
       },
     });
+  };
+
+  const handleRetrySync = async () => {
+    setIsRetryingSync(true);
+
+    try {
+      const sync = await syncPartnerSession(refreshAuthSession);
+
+      if (!sync.sessionSynced) {
+        toast.add({
+          type: "warning",
+          description: t("sync_warning_toast"),
+          priority: "high",
+        });
+        return;
+      }
+
+      toast.add({
+        type: "success",
+        description: t("success_toast"),
+        priority: "high",
+      });
+      router.replace(getDefaultLandingPath(sync.user.roles));
+    } finally {
+      setIsRetryingSync(false);
+    }
   };
 
   const steps = [
@@ -136,7 +182,39 @@ export default function PartnerRegisterPage() {
 
         {/* Form / success */}
         <section className="w-full rounded-md bg-white p-5 shadow-[0_4px_18px_rgba(0,53,128,0.12)] dark:bg-[#1c1f26] sm:p-6">
-          {isSuccess ? (
+          {isSessionSyncFailed ? (
+            <div className="flex flex-col items-center py-6 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#fff4e0] text-[#7a5b00]">
+                <AlertTriangle className="h-8 w-8" />
+              </div>
+
+              <h2 className="mt-4 text-xl font-bold text-[#003580] dark:text-white">
+                {t("sync_warning_title")}
+              </h2>
+
+              <p className="mt-2 text-sm leading-relaxed text-[#595959] dark:text-gray-400">
+                {t("sync_warning_description")}
+              </p>
+
+              <Button
+                type="button"
+                onClick={handleRetrySync}
+                disabled={isRetryingSync}
+                className="mt-6 w-full bg-[#0071c2] text-white hover:bg-[#005999]"
+              >
+                {isRetryingSync ? t("retrying_sync") : t("retry_sync")}
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.push("/login")}
+                className="mt-3 w-full"
+              >
+                {t("sign_in_again")}
+              </Button>
+            </div>
+          ) : isSuccess ? (
             <div className="flex flex-col items-center py-6 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e6f4e7] text-[#008009]">
                 <CheckCircle2 className="h-8 w-8" />
@@ -152,10 +230,16 @@ export default function PartnerRegisterPage() {
 
               <Button
                 type="button"
-                onClick={() => router.push("/")}
+                onClick={() =>
+                  router.push(
+                    registrationResult?.sessionSynced
+                      ? getDefaultLandingPath(registrationResult.user.roles)
+                      : "/"
+                  )
+                }
                 className="mt-6 w-full bg-[#0071c2] text-white hover:bg-[#005999]"
               >
-                {t("back_home")}
+                {t("go_to_partner_portal")}
               </Button>
             </div>
           ) : (
