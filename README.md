@@ -65,8 +65,6 @@ Try the application: [Booking Hotel – Live Website](https://booking-hotel-omeg
 
 ## Screenshots
 
-Screenshots are not committed yet. Place image files in a `screenshots/` directory at the repository root using the paths below; they will render automatically once the files are added.
-
 ### Public storefront
 
 ![Landing page](screenshots/landing.png)
@@ -134,8 +132,8 @@ Screenshots are not committed yet. Place image files in a `screenshots/` directo
 
 ### Prerequisites
 
-- Node.js 22 (the version used in CI; there is no `.nvmrc`/`engines` field in this repo)
-- pnpm 10.30.2 (declared via `packageManager` in `package.json`; enable it with Corepack if needed: `corepack enable`)
+- Node.js 22
+- pnpm 10.30.2
 - A running instance of the backend API (the frontend expects its base URL in `NEXT_PUBLIC_API_URL`)
 
 ### Installation
